@@ -4,7 +4,7 @@
 [![Status](https://img.shields.io/badge/Status-Production--Ready%20Architecture-emerald.svg)](https://github.com/Samrude1/Agentic-Architect)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue.svg)](https://www.typescriptlang.org/)
-[![Tests](https://img.shields.io/badge/Tests-60%20Passing%20(100%25)-brightgreen.svg)](./tests/)
+[![Tests](https://img.shields.io/badge/Tests-64%20Passing%20(100%25)-brightgreen.svg)](./tests/)
 [![Security](https://img.shields.io/badge/Security-OWASP%20Grade%20A-brightgreen.svg)](./.agents/blueprint/SECURITY_AUDIT.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
@@ -35,7 +35,7 @@
 
 ## ✨ Key Features
 
-- **🧠 AI Architecture Generation**: Paste a prompt or drop a spec document (`.pdf`, `.txt`, `.md`) and the AI agent automatically generates a structured 4-tier architecture diagram with layered nodes and annotated edges.
+- **🧠 AI Architecture Generation**: Paste a prompt or drop a spec document (`.pdf`, `.txt`, `.md`, up to 10 MB) to automatically persist a new project and generate a structured 4-tier architecture diagram with layered nodes and annotated edges.
 - **🎨 Interactive Visual Canvas**: Explore your architecture on a React Flow canvas with animated signal edges, auto-layout across Client → API Gateway → Services → Data tiers, and one-click node inspection.
 - **🔍 Node Inspector & AI Audit**: Click any canvas node to edit its title, tech tags, and read AI-generated Finnish/English descriptions. Trigger per-node or full-system AI architecture audits.
 - **💬 Co-Pilot AI Chat**: An embedded streaming chat assistant (powered by Vercel AI SDK + OpenRouter) lets you iterate on the architecture in natural language — _"Add a Redis cache layer"_ and the canvas updates live.
@@ -48,7 +48,7 @@
 - **📦 Turnkey Project Handover & Zero-Config Packaging (.ZIP)**: Complete final-step handover delivering an independent, turnkey Next.js 15 App Router codebase. Download a complete `.zip` package with zero-config SQLite defaults (`DATABASE_URL="file:./dev.db"` pre-configured in `.env`), shared TypeScript contracts (`src/types/index.ts`), Prisma singleton, autoprefixer, 4 KPI cards, and single-command startup (`npm run setup` -> `prisma db push && dev`), or scaffold missing files directly to a local project directory.
 - **🛡️ Two-Step Safe Disk Writer & Diff Preview**: Zero blind overwrites — every file write triggers an interactive line-by-line Diff modal (`+` additions, `-` deletions, line counts) for full user approval before touching the disk.
 - **📦 Automatic Safety Backups (`.agentic-backup/`)**: When overwriting existing code, a timestamped snapshot is automatically created under `.agentic-backup/` before the write proceeds.
-- **🔒 Path Sandboxing & Bounds Security**: Enforced server-side path allowlists and canonical containment checks prevent path traversal attacks beyond the user's selected Homebase directory.
+- **🔒 Path Sandboxing & Bounds Security**: Enforced server-side path allowlists, canonical containment checks, validated audit cache IDs (`resolveSafeAuditCachePath`), and strict `/api/chat` JSON/payload validation prevent path traversal and malformed-input attacks beyond the user's selected Homebase directory.
 - **📤 Multi-Format Diagram Export**: One-click export of the canvas to PNG (2× retina), SVG vector, and Mermaid.js markdown (`.mmd` / `.md`).
 - **🔒 Quality Suite**: Built-in one-click OWASP Security Check and Code Optimization audit with an interactive scorecard modal.
 - **💾 Project Persistence & Auto-Resume**: Save, load, and manage architecture sessions in a local SQLite database. Seamlessly resumes your active project upon refresh or reload.
@@ -67,7 +67,7 @@
 | **Database ORM** | Prisma v7 + libSQL (SQLite) | Local project persistence schema |
 | **Validation** | Zod v4 | End-to-end type-safe payload validation |
 | **PDF Parsing** | `pdf-parse` v2 | Spec document ingestion from `.pdf` files |
-| **Testing** | Vitest v5 + Testing Library | 52 unit & security tests (12 suites, 100% pass) |
+| **Testing** | Vitest v5 + Testing Library | 64 unit & security tests (14 suites, 100% pass) |
 | **Language** | TypeScript (strict) | Full type safety across frontend and backend |
 
 ---
@@ -133,7 +133,7 @@ Ensure the following are installed on your local machine:
 | `build` | `npm run build` | Produces optimized production build |
 | `start` | `npm run start` | Runs the production server locally |
 | `lint` | `npm run lint` | Runs ESLint static analysis across the codebase |
-| `test` | `npm run test` | Runs Vitest unit & security test suite (52 tests, 100% passing) |
+| `test` | `npm run test` | Runs Vitest unit & security test suite (64 tests, 14 suites, 100% passing) |
 | `test:watch` | `npm run test:watch` | Runs Vitest in interactive watch mode |
 
 ---
@@ -149,8 +149,10 @@ User / Architect
     ├── React Flow Architecture Canvas      ← Visual Diagram Engine
     ├── Node Detail Inspector & Editor      ← Live Node State Management
     ├── Chat Sidebar (Vercel AI SDK)        ← Co-Pilot Streaming (Ihminen ⟷ Agentti)
-    │       └── /api/chat Route
-    │               └── Architecture Agent Engine (OpenRouter)
+    │       └── /api/chat Route             ← Zod Payload Validation & Modular Engine
+    │               ├── OpenRouter LLM & Tool Calling
+    │               ├── Fallback Handlers   (src/lib/chat/fallback-handlers.ts)
+    │               └── Remediation Templates (src/lib/codegen/remediation-templates.ts)
     ├── Codegen Server Actions
     │       ├── AI Prisma Schema Generator  ← Data Gate 1
     │       ├── API Route Handler Generator ← Data Gate 2
@@ -181,7 +183,7 @@ For deployment runbooks, emergency rollback procedures, and secret rotation step
 | **Data Gate 1: Prisma DB Schema** | 🟢 Stable | Schema generation, relations & sandboxed disk writer |
 | **Data Gate 2: Next.js API Routes** | 🟢 Stable | Type-safe Route Handlers & Zod validation generation |
 | **Data Gate 3: React 19 UI Dashboards** | 🟢 Stable | Feature dashboard components with Tailwind CSS |
-| **Dogfooding & Quality Harness** | 🟢 Stable | 52/52 Vitest suites passing, OWASP Grade A (95/100) |
+| **Dogfooding & Quality Harness** | 🟢 Stable | 64/64 Vitest tests (14 suites) passing, OWASP Grade A (95/100) |
 | **Automated End-to-End Tests** | ⚪ Planned | Full Playwright autonomous agent-in-the-loop repair cycle |
 
 ---
