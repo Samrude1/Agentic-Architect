@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "./ui/button";
 import { parseUploadedFile } from "@/app/actions/file-parser";
+import { createProject } from "@/app/actions/project";
 import { Sparkles, FileText, Upload, Loader2, X } from "lucide-react";
 
 export function IdeaInputForm() {
@@ -48,14 +49,27 @@ export function IdeaInputForm() {
     e.preventDefault();
     if (!prompt.trim() && !extractedText.trim()) return;
 
-    startTransition(() => {
-      let combined = prompt.trim();
-      if (extractedText.trim()) {
-        combined += `\n\n--- SISÄLTÖ TIEDOSTOSTA (${file?.name}) ---\n${extractedText.trim()}`;
-      }
+    setParseError(null);
+    startTransition(async () => {
+      try {
+        let combined = prompt.trim();
+        if (extractedText.trim()) {
+          combined += `\n\n--- SISÄLTÖ TIEDOSTOSTA (${file?.name}) ---\n${extractedText.trim()}`;
+        }
 
-      const encoded = encodeURIComponent(combined);
-      router.push(`/playground?prompt=${encoded}`);
+        const rawTitle =
+          file?.name.replace(/\.[^.]+$/, "") ||
+          prompt.trim().split(/\r?\n/)[0]?.slice(0, 60) ||
+          "Uusi Arkkitehtuuriprojekti";
+        const projectName = rawTitle.trim() || "Uusi Arkkitehtuuriprojekti";
+
+        const project = await createProject(projectName, combined);
+        router.push(`/playground?projectId=${project.id}`);
+      } catch (err: unknown) {
+        const message =
+          err instanceof Error ? err.message : "Projektin luominen epäonnistui.";
+        setParseError(message);
+      }
     });
   };
 

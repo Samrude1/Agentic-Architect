@@ -12,7 +12,7 @@ interface PlaygroundPageProps {
 
 export default async function PlaygroundPage({ searchParams }: PlaygroundPageProps) {
   const resolvedSearchParams = await searchParams;
-  let projectId = resolvedSearchParams.projectId;
+  const projectId = resolvedSearchParams.projectId;
   const promptParam = resolvedSearchParams.prompt || "";
 
   // If no projectId and no prompt were given, auto-resume the latest active project

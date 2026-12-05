@@ -61,4 +61,15 @@ describe("parseUploadedFile", () => {
       "Tiedostomuotoa ei tueta. Käytä .pdf, .txt tai .md -tiedostoa."
     );
   });
+
+  it("throws an error when file exceeds 10 MB size limit", async () => {
+    const file = new File(["x"], "huge.txt", { type: "text/plain" });
+    Object.defineProperty(file, "size", { value: 11 * 1024 * 1024 });
+    const formData = new FormData();
+    formData.append("file", file);
+
+    await expect(parseUploadedFile(formData)).rejects.toThrow(
+      "Tiedosto on liian suuri (enimmäiskoko 10 Mt)."
+    );
+  });
 });

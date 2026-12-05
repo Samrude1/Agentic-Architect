@@ -567,40 +567,6 @@ export function PlaygroundWorkspace({
     }
   }, [currentProjectId]);
 
-  // Safe action triggers requiring user confirmation for new LLM runs
-  const triggerSecurityCheck = () => {
-    setConfirmDialog({
-      open: true,
-      title: "Haluatko suorittaa uuden tietoturvatarkastuksen?",
-      description:
-        "Tämä toiminto suorittaa automatisoidun OWASP-tietoturva-analyysin nykyiselle arkkitehtuurille, tietokantamallille ja taustajärjestelmän API-koodille.",
-      confirmLabel: "Kyllä, suorita uusi tarkistus",
-      variant: "purple",
-      icon: <ShieldCheck className="h-5 w-5" />,
-      consequences: [
-        "Analysoi autentikaation, syötevalidoinnit ja tietoturvariskit",
-        "Ei tee muutoksia koodiisi eikä kirjoita tiedostoja levylle ilman lupaasi",
-      ],
-      onConfirm: async () => {
-        setConfirmDialog((prev) => ({ ...prev, isLoading: true }));
-        try {
-          const report = await runSecurityAudit(
-            currentProjectId,
-            JSON.stringify({ nodes, edges }),
-            prismaSchema,
-            apiCode
-          );
-          setAuditReport(report);
-          setConfirmDialog((prev) => ({ ...prev, open: false, isLoading: false }));
-          setIsAuditModalOpen(true);
-        } catch (err) {
-          console.error("Security audit failed:", err);
-          setConfirmDialog((prev) => ({ ...prev, isLoading: false }));
-        }
-      },
-    });
-  };
-
   // Click handler: opens cached/saved report instantly at 0 token cost, or triggers audit if none exists
   const handleSecurityClick = async () => {
     if (isAuditingSecurity) return;

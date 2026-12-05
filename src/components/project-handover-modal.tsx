@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -20,7 +19,6 @@ import {
   Loader2,
   AlertCircle,
   CheckCircle2,
-  ExternalLink,
   Layers,
   Sparkles,
   Database,
@@ -30,8 +28,6 @@ import {
 import {
   buildProjectZipBase64,
   scaffoldProjectTargetFolder,
-  inspectTargetProject,
-  type TargetProjectInspection,
   type ProjectScaffoldOptions,
 } from "@/app/actions/handover";
 import type { TechStackProfile } from "@/app/actions/tech-stack";
@@ -72,8 +68,6 @@ export function ProjectHandoverModal({
     writtenCount?: number;
     error?: string;
   } | null>(null);
-  const [inspection, setInspection] = useState<TargetProjectInspection | null>(null);
-  const [isInspecting, setIsInspecting] = useState(false);
 
   // Clean slug for display
   const cleanSlug = (projectName || "projekti")
@@ -81,27 +75,6 @@ export function ProjectHandoverModal({
     .replace(/[^a-z0-9_-]/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "") || "projekti";
-
-  // Re-inspect target project folder when dialog opens
-  useEffect(() => {
-    if (open && targetPath) {
-      let isMounted = true;
-      setIsInspecting(true);
-      inspectTargetProject(targetPath)
-        .then((res) => {
-          if (isMounted) setInspection(res);
-        })
-        .catch(() => {
-          if (isMounted) setInspection(null);
-        })
-        .finally(() => {
-          if (isMounted) setIsInspecting(false);
-        });
-      return () => {
-        isMounted = false;
-      };
-    }
-  }, [open, targetPath]);
 
   const copyToClipboard = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
@@ -173,10 +146,6 @@ export function ProjectHandoverModal({
           success: true,
           writtenCount: res.writtenFiles?.length || 0,
         });
-        // Refresh inspection
-        if (targetPath) {
-          inspectTargetProject(targetPath).then(setInspection);
-        }
       }
     } catch (err) {
       setScaffoldResult({

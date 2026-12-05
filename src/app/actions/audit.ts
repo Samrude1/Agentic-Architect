@@ -2,9 +2,22 @@
 
 import fs from "fs";
 import path from "path";
-import OpenAI from "openai";
 import { prisma } from "@/lib/prisma";
 import { writeProjectFileToDisk } from "@/app/actions/codegen";
+import { validateProjectTargetPath } from "@/lib/path-security";
+
+function resolveSafeAuditCachePath(projectId: string, type: "security" | "optimization"): string | null {
+  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(projectId)) {
+    return null;
+  }
+  const cacheDir = path.resolve(process.cwd(), ".audit-cache");
+  const cacheFile = path.resolve(cacheDir, `${projectId}-${type}.json`);
+  const rel = path.relative(cacheDir, cacheFile);
+  if (rel.startsWith("..") || path.isAbsolute(rel)) {
+    return null;
+  }
+  return cacheFile;
+}
 
 export interface AuditFinding {
   id: string;
@@ -568,10 +581,13 @@ export async function writeAuditReportToDiskAction(
 
 async function saveAuditReportToCache(projectId: string, report: AuditReport) {
   if (!projectId || !report) return;
+  const cacheFile = resolveSafeAuditCachePath(projectId, report.type);
+  if (!cacheFile) {
+    console.warn("Invalid projectId for audit cache:", projectId);
+    return;
+  }
   try {
-    const cacheDir = path.resolve(process.cwd(), ".audit-cache");
-    await fs.promises.mkdir(cacheDir, { recursive: true });
-    const cacheFile = path.resolve(cacheDir, `${projectId}-${report.type}.json`);
+    await fs.promises.mkdir(path.dirname(cacheFile), { recursive: true });
     await fs.promises.writeFile(cacheFile, JSON.stringify(report, null, 2), "utf-8");
   } catch (err) {
     console.warn("Could not save audit report to cache:", err);
@@ -685,9 +701,13 @@ export async function getLatestAuditReportAction(
     return { success: false, error: "Projektin id puuttuu." };
   }
 
+  const cacheFile = resolveSafeAuditCachePath(projectId, type);
+  if (!cacheFile) {
+    return { success: false, error: "Virheellinen projektin tunniste." };
+  }
+
   // 1. Check local cache file (.audit-cache/<projectId>-<type>.json)
   try {
-    const cacheFile = path.resolve(process.cwd(), ".audit-cache", `${projectId}-${type}.json`);
     if (fs.existsSync(cacheFile)) {
       const data = await fs.promises.readFile(cacheFile, "utf-8");
       const report = JSON.parse(data) as AuditReport;
@@ -704,17 +724,20 @@ export async function getLatestAuditReportAction(
     });
 
     if (project?.targetPath) {
-      const docFileName =
-        type === "security" ? "docs/SECURITY_AUDIT.md" : "docs/OPTIMIZATION_REPORT.md";
-      const docFile = path.resolve(project.targetPath, docFileName);
+      const targetVal = validateProjectTargetPath(project.targetPath);
+      if (targetVal.isValid && targetVal.normalizedPath) {
+        const docFileName =
+          type === "security" ? "docs/SECURITY_AUDIT.md" : "docs/OPTIMIZATION_REPORT.md";
+        const docFile = path.resolve(targetVal.normalizedPath, docFileName);
 
-      if (fs.existsSync(docFile)) {
-        const mdContent = await fs.promises.readFile(docFile, "utf-8");
-        const parsedReport = await parseAuditReportMarkdown(mdContent, type);
-        if (parsedReport) {
-          // Cache it for fast retrieval next time
-          await saveAuditReportToCache(projectId, parsedReport);
-          return { success: true, report: parsedReport };
+        if (fs.existsSync(docFile)) {
+          const mdContent = await fs.promises.readFile(docFile, "utf-8");
+          const parsedReport = await parseAuditReportMarkdown(mdContent, type);
+          if (parsedReport) {
+            // Cache it for fast retrieval next time
+            await saveAuditReportToCache(projectId, parsedReport);
+            return { success: true, report: parsedReport };
+          }
         }
       }
     }

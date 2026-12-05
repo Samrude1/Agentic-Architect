@@ -209,6 +209,13 @@ describe("Quality & Security Audit Suite (Option A)", () => {
       expect(res.success).toBe(false);
       expect(res.error).toContain("Projektin id puuttuu");
     });
+
+    it("rejects path traversal projectId values", async () => {
+      const { getLatestAuditReportAction } = await import("@/app/actions/audit");
+      const res = await getLatestAuditReportAction("../../etc/passwd", "security");
+      expect(res.success).toBe(false);
+      expect(res.error).toContain("Virheellinen projektin tunniste");
+    });
   });
 });
 

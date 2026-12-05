@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
-import { CheckCircle2, ShieldAlert, Sparkles, FileCode2 } from "lucide-react";
+import { CheckCircle2, ShieldAlert, Sparkles } from "lucide-react";
 
 interface ChatMarkdownProps {
   content: string;

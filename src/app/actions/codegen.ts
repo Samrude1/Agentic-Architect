@@ -258,7 +258,7 @@ export async function generateUiComponentsForProject(
         },
       });
 
-      const typesContract = generateTypeScriptContracts({
+      const typesContract = await generateTypeScriptContracts({
         prismaSchema: prismaSchema || undefined,
       });
 

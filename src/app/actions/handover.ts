@@ -7,7 +7,6 @@ import { prisma } from "@/lib/prisma";
 import {
   validateProjectTargetPath,
   validateProjectScaffoldWritePath,
-  ALLOWED_SCAFFOLD_PATHS,
 } from "@/lib/path-security";
 import type { TechStackProfile } from "@/app/actions/tech-stack";
 
@@ -56,7 +55,7 @@ function cleanSlug(name?: string): string {
 /**
  * Extracts Prisma models and generates clean TypeScript interfaces (src/types/index.ts).
  */
-export function generateTypeScriptContracts(options: ProjectScaffoldOptions): string {
+export async function generateTypeScriptContracts(options: ProjectScaffoldOptions): Promise<string> {
   const schema = options.prismaSchema || "";
   const models: string[] = [];
 
@@ -452,7 +451,7 @@ Avaa selain osoitteessa **[http://localhost:3000](http://localhost:3000)**! 🎉
     "postcss.config.mjs": postcssConfig,
     "tailwind.config.ts": tailwindConfig,
     "src/lib/prisma.ts": prismaClient,
-    "src/types/index.ts": generateTypeScriptContracts(options),
+    "src/types/index.ts": await generateTypeScriptContracts(options),
     "src/app/globals.css": globalsCss,
     "src/app/layout.tsx": layoutTsx,
     "src/app/page.tsx": pageTsx,

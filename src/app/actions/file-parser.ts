@@ -2,10 +2,16 @@
 
 import { PDFParse } from "pdf-parse";
 
+const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
+
 export async function parseUploadedFile(formData: FormData): Promise<{ text: string; fileName: string }> {
   const file = formData.get("file") as File | null;
   if (!file) {
     throw new Error("No file provided.");
+  }
+
+  if (file.size > MAX_FILE_SIZE_BYTES) {
+    throw new Error("Tiedosto on liian suuri (enimmäiskoko 10 Mt).");
   }
 
   const fileName = file.name;
