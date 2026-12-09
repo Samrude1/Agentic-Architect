@@ -39,7 +39,7 @@ flowchart TD
     Gates["🛡️ 3 Laatuporttia (Data Gates)<br/>🗄️ Skeema · 🔌 API · 🖼️ UI"]
     Diff["💾 Diff-esikatselu & Turvalevykirjoitus<br/>Path Containment + Varmuuskopiot"]
 
-    Code["🚀 Lopputulos: Tuotantovalmis Järjestelmä<br/>Next.js 16 · Strict TS · 50 Testiä (A-luokka)"]
+    Code["🚀 Lopputulos: Tuotantovalmis Järjestelmä<br/>Next.js 16 · Strict TS · 83 Testiä (A-luokka)"]
 
     PRD ==> Canvas
     P1 -.->|Valvoo standardeja| Canvas
@@ -124,7 +124,7 @@ Pilari II kääntää abstraktit vaatimukset tarkastettavaksi järjestelmäksi j
 
 Pilari I ja Pilari II eivät ole erillisiä konsepteja, vaan muodostavat suljetun kehityskehän:
 * **Pilari II (Agentic Architect) on rakennettu, auditoitu ja testattu Pilari I:n (Development System) sääntöjen ja agenttityökalujen avulla.**
-* Yli 15 300 riviä strict TypeScriptiä, 50 automaattista Vitest-yksikkötestiä ja virheetön tuotantokäännös saavutettiin ilman arkkitehtuurin murenemista juuri siksi, että taustakehys valvoi jokaista koodaustapahtumaa.
+* Yli 15 300 riviä strict TypeScriptiä, 83 automaattista Vitest-yksikkötestiä ja virheetön tuotantokäännös saavutettiin ilman arkkitehtuurin murenemista juuri siksi, että taustakehys valvoi jokaista koodaustapahtumaa.
 
 ---
 
@@ -152,7 +152,7 @@ Agentic Architectin levykirjoitusarkkitehtuuri perustuu viiteen itsenäiseen suo
 
 | Laatu- ja Turvamittari            | Tila / Tulos                             | Varmennusmenetelmä                   |
 | :-------------------------------- | :--------------------------------------- | :----------------------------------- |
-| **Yksikkö- ja Integraatiotestit** | 50 testiä, 11 testisettiä, 100 % läpäisy | Vitest v5 automaatiotesteissä        |
+| **Yksikkö- ja Integraatiotestit** | 83 testiä, 19 testisettiä, 100 % läpäisy | Vitest v5 automaatiotesteissä        |
 | **Staattinen Tyyppianalyysi**     | 0 virhettä (`tsc --noEmit`)              | TypeScript 5.8 Strict Mode           |
 | **Lint & Tyylisäännöt**           | 0 virhettä, 0 varoitusta                 | ESLint 9 Flat Config                 |
 | **OWASP Top 10 Auditointi**       | Arvosana A (95 / 100 pistettä)           | Sisäänrakennettu tietoturva-agentti  |
@@ -197,7 +197,7 @@ Kokonaisuus on rakennettu modernille, tuotantotestatulle web-arkkitehtuurille:
 
 | Vaihe                 | Ominaisuus                                 | Kuvaus & Liiketoiminta-arvo                                                                                             |
 | :-------------------- | :----------------------------------------- | :---------------------------------------------------------------------------------------------------------------------- |
-| **Nykytila (Valmis)** | **Deterministinen MVP & Laatuportit**      | 4-tasoinen kangas, Zod-laatuportit, turvalevykirjoitus, 50 testiä, A-tietoturva.                                        |
+| **Nykytila (Valmis)** | **Deterministinen MVP & Laatuportit**      | 4-tasoinen kangas, Zod-laatuportit, turvalevykirjoitus, 83 testiä, A-tietoturva.                                        |
 | **Q3/2026**           | **Autonominen E2E-korjaussykli**           | Playwright-integraatio: agentti ajaa selaintestit, havaitsee visuaaliset/loogiset viat ja korjaa koodin itsenäisesti.   |
 | **Q4/2026**           | **LangGraph Multi-Agent -orkestrointi**    | Roolitetut agentit (Data-insinööri, UI-suunnittelija, SecOps) työskentelevät rinnakkain yhteistä arkkitehtuuria vasten. |
 | **2027**              | **Pilvipohjainen Sandpack / WebContainer** | Täysin selainpohjainen suoritusympäristö reaaliaikaiseen koodin esikatseluun ennen paikallista vientiä.                 |

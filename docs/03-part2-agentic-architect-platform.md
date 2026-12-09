@@ -254,9 +254,9 @@ Työkalu kirjoittaa käyttäjän tiedostojärjestelmään, joten tietoturva on s
 | **Saavutettavuus**               | Radix UI -dialogit (`DialogTitle`/`DialogDescription`), näkyvät fokusindikaattorit, korkeakontrastinen teema |
 | **Koodikanta**                   | ~15 300 riviä TypeScriptiä, 52 commitia                                                                      |
 
-**Testikattavuus painottuu riskialueisiin:** polkuturvallisuus ja path traversal, dokumenttien jäsennys, arkkitehtuurimoottorin tasojako, API- ja UI-koodigenerointi, teknologiapäättely, Mermaid-vienti ja auditointiraporttien välimuisti.
+**Testikattavuus painottuu riskialueisiin:** polkuturvallisuus ja path traversal, dokumenttien jäsennys, arkkitehtuurimoottorin tasojako, API- ja UI-koodigenerointi, teknologiapäättely, Mermaid-vienti, auditointiraporttien välimuisti, projektieristys, natiivi kansioselain ja suorituskykyoptimoinnit (**83 yksikkötestiä, 19 testisettiä, 100 % läpäisy**).
 
-**Refaktorointi on osa prosessia:** Monoliittinen 1 170-rivinen työtilakomponentti pilkottiin 7 alikomponentiksi, ja 600 riviä generaattorilogiikkaa eriytettiin omaksi moduulikseen (`codegen.ts` 1 060 → 460 riviä).
+**Refaktorointi on osa prosessia:** Monoliittiset tiedostot pilkottiin modulaarisiksi (`playground-workspace.tsx` ~1 330 → 759 riviä, `audit.ts` 768 → 185 riviä, `handover.ts` 757 → 266 riviä, `codegen.ts` 1 060 → 460 riviä) ja erotettiin puhtaisiin hookeihin, palveluihin ja `canvas-topology.ts`-moduuliin.
 
 ---
 
