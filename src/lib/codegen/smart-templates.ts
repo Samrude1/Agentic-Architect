@@ -319,9 +319,23 @@ export default function ${entityName}Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"ALL" | "PENDING" | "IN_PROGRESS" | "COMPLETED">("ALL");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<${entityName}Item | null>(null);
   const [newTitle, setNewTitle] = useState("");
   const [newDescription, setNewDescription] = useState("");
 ${hasOrders ? '  const [newAmount, setNewAmount] = useState("100");\n' : ""}  const [isPending, startTransition] = useTransition();
+
+  React.useEffect(() => {
+    fetch("/api/endpoints")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json?.data && Array.isArray(json.data) && json.data.length > 0) {
+          setItems(json.data);
+        }
+      })
+      .catch(() => {
+        // Offline / local mock fallback remains active
+      });
+  }, []);
 
   // Filter items
   const filteredItems = items.filter((item) => {
@@ -360,22 +374,26 @@ ${hasOrders ? '      setNewAmount("100");\n' : ""}      setIsModalOpen(false);
   };
 
   const handleToggleStatus = (id: string) => {
+    const getNextStatus = (status: ${entityName}Item["status"]): ${entityName}Item["status"] =>
+      status === "PENDING"
+        ? "IN_PROGRESS"
+        : status === "IN_PROGRESS"
+        ? "COMPLETED"
+        : "PENDING";
+
     setItems((prev) =>
-      prev.map((item) => {
-        if (item.id !== id) return item;
-        const nextStatus: ${entityName}Item["status"] =
-          item.status === "PENDING"
-            ? "IN_PROGRESS"
-            : item.status === "IN_PROGRESS"
-            ? "COMPLETED"
-            : "PENDING";
-        return { ...item, status: nextStatus };
-      })
+      prev.map((item) =>
+        item.id === id ? { ...item, status: getNextStatus(item.status) } : item
+      )
+    );
+    setSelectedItem((prev) =>
+      prev && prev.id === id ? { ...prev, status: getNextStatus(prev.status) } : prev
     );
   };
 
   const handleDelete = (id: string) => {
     setItems((prev) => prev.filter((i) => i.id !== id));
+    setSelectedItem((prev) => (prev && prev.id === id ? null : prev));
   };
 
   return (
@@ -480,11 +498,15 @@ ${hasOrders ? '      setNewAmount("100");\n' : ""}      setIsModalOpen(false);
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-zinc-800/30 transition-colors"
+                onClick={() => setSelectedItem(item)}
+                className="p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-zinc-800/30 transition-colors cursor-pointer"
               >
                 <div className="flex items-start space-x-3.5 min-w-0">
                   <button
-                    onClick={() => handleToggleStatus(item.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleToggleStatus(item.id);
+                    }}
                     className={\`mt-0.5 w-5 h-5 rounded-lg border flex items-center justify-center transition-all \${
                       item.status === "COMPLETED"
                         ? "bg-emerald-500 border-emerald-500 text-black"
@@ -524,7 +546,10 @@ ${hasOrders ? '      setNewAmount("100");\n' : ""}      setIsModalOpen(false);
                   </span>
 
                   <button
-                    onClick={() => handleDelete(item.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDelete(item.id);
+                    }}
                     className="p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
                     title="Delete item"
                   >
@@ -593,6 +618,60 @@ ${hasOrders ? '      setNewAmount("100");\n' : ""}      setIsModalOpen(false);
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* Master-Detail Inspection Modal */}
+      {selectedItem && (
+        <div
+          onClick={() => setSelectedItem(null)}
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <span className="text-[11px] font-mono text-zinc-500">ID: {selectedItem.id}</span>
+                <h2 className="text-lg font-bold text-white">{selectedItem.title}</h2>
+              </div>
+              <button
+                onClick={() => setSelectedItem(null)}
+                aria-label="Close details"
+                className="text-zinc-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30 font-semibold">
+                {selectedItem.status.replace("_", " ")}
+              </span>
+              <span className="text-zinc-400">Created: {selectedItem.createdAt}</span>
+${hasOrders ? '              {selectedItem.amount !== undefined && (\n                <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-semibold">\n                  Amount: ${selectedItem.amount}\n                </span>\n              )}\n' : ""}            </div>
+
+            <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 leading-relaxed">
+              {selectedItem.description || "No additional description provided."}
+            </div>
+
+            <div className="flex items-center justify-end space-x-2 pt-3 border-t border-zinc-800">
+              <button
+                type="button"
+                onClick={() => handleToggleStatus(selectedItem.id)}
+                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl transition-all"
+              >
+                Cycle Status
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedItem(null)}
+                className="px-4 py-2 text-xs text-zinc-300 hover:text-white bg-zinc-800 hover:bg-zinc-700 rounded-xl"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}

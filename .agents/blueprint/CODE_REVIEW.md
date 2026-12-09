@@ -1,55 +1,196 @@
 # Code Review & Quality Report (CODE_REVIEW.md)
 
-This report documents code quality audits, performance grades, security posture, accessibility compliance, style consistency, and refactoring achievements for **Agentic Architect** following the Step 4 Canvas Export Suite, Data Gate 3 UI Generator, and Next.js 16.3.5 security hardening.
+This report documents the comprehensive `/app-review` quality, performance, security, accessibility, SEO, architecture, and test coverage audit for **Agentic Architect** (updated **2026-12-09** following verified PulseDesk Zero-Config turnkey export testing).
 
 ---
 
 ## 1. Scorecard & Health Summary
 
-| Metric | Grade | Assessment & Key Findings |
+| Category | Grade | Assessment & Key Findings |
 | :--- | :---: | :--- |
-| **Performance (Core Web Vitals)** | **A** | Turbopack compilation under 16s, optimized server actions, tree-shaking with Lucide React, client-side dynamic exports, 0 render blocking issues. |
-| **Security (OWASP Top 10)** | **A+** | Next.js upgraded to 16.3.5 (mitigating SSRF/RCE CVEs), full HTTP security headers (CSP, X-Frame-Options, HSTS, Permissions-Policy), strict `path.relative` path traversal mitigation, Zod schema validations on API payloads, zero hardcoded secrets. |
-| **Accessibility (WCAG 2.1 AA)** | **A** | Accessible Radix UI Dialog primitives with required `DialogTitle` & `DialogDescription`, visible focus indicators, high-contrast dark palette, accessible button labels and states. |
-| **SEO & Document Structure** | **A-** | Semantic Next.js layout, descriptive title/meta tags, standard OpenGraph metadata. Single `<h1>` on main view. |
-| **Architecture & Modularity** | **A-** | Clean separation of concerns: Server Actions (`actions/`), pure export utilities (`lib/mermaid-export.ts`), and modular UI dialogs (`components/`). *Recommendation*: split `playground-workspace.tsx` (1172 lines) into tab subcomponents. |
-| **Test Coverage** | **A** | 34 automated unit, security, and export tests across 9 test files in Vitest (100% pass rate). |
-| **Code Quality & Style Compliance**| **A+** | Zero ESLint errors or warnings (`npm run lint` passes with exit code 0). Zero TypeScript errors (`tsc --noEmit` passes). Strict adherence to `.agents/blueprint/STYLE_GUIDE.md` design tokens and Finnish UI copy. |
-| **Overall Health** | **A** | **Production Ready** with multi-format export (PNG/SVG/Mermaid), 3-gate fullstack generation pipeline (Prisma, API, UI), safety confirmation gates, and high security posture. |
+| **1. Performance (Core Web Vitals & DX)** | **A** | Clean server actions, Turbopack compilation, lazy-loaded workspace modals (`next/dynamic`) & memoized `canvasToMermaid` in `playground-workspace.tsx`. Remaining: dual OpenAI SDKs (`@ai-sdk/openai` + `openai`) & dev packages (`shadcn`, `@types/*`) in `dependencies`; Vitest spawns `jsdom` 15x. |
+| **2. Security (OWASP Top 10)** | **A** | Strong path-traversal & allowlist guards (`src/lib/path-security.ts`), automatic `.agentic-backup/` snapshots, `ConfirmActionDialog` safety gates, Zod payload validation, zero hardcoded secrets, Next.js `16.3.5`. Minor hardening: gate `'unsafe-eval'` out of production CSP in `next.config.ts` and cap `/api/chat` payload array/message sizes. |
+| **3. Accessibility (WCAG 2.1 AA)** | **B+** | Solid Base-UI/Radix dialog primitives and readable font sizing in `src/app/globals.css`, but `<html lang="en">` mismatches Finnish UI (`src/app/layout.tsx:28`), workspace tabs lack `role="tablist"` / `role="tab"` / `aria-selected`, `<main>` landmark is missing on `/` and `/projects/[id]`, some icon-only buttons lack `aria-label`, and `NodeInspector` labels lack `htmlFor`/`id`. |
+| **4. SEO & Metadata** | **B+** | Root metadata is present with a single `<h1>` per view, but OpenGraph/Twitter metadata is missing, `/projects/[id]` lacks dynamic `generateMetadata`, and `src/app/projects/[id]/page.tsx:31,55` skips from `<h1>` to `<h3>`. |
+| **5. Architecture & Pipeline Consistency** | **A-** | **Batch A Resolved (2026-12-09)**: Co-Pilot `PATCHED_PRISMA_SCHEMA` & `OPTIMIZED_PRISMA_SCHEMA` aligned to Zero-Config `sqlite`, `OPTIMIZED_UI_CODE` & `smart-templates.ts` updated with Master-Detail modal parity + resilient fetch, and hardcoded `"PulseDeskin"` strings removed. Remaining: extract hooks from `playground-workspace.tsx` (~1,340 lines) to `< 500` lines. |
+| **6. Code Quality & Style Compliance** | **A-** | `npm run lint` (0 warnings) & `npx tsc --noEmit` (0 errors) pass cleanly. Minor drift: 8 `no-explicit-any` suppressions in `src/app/api/chat/route.ts`, inline hex/rgba highlight styles in `src/components/architecture-canvas.tsx:87-88`, and `.agents/blueprint/STYLE_GUIDE.md` still documents legacy hex/BEM classes (`.btn-primary`) instead of the active Tailwind v4 + OKLCH token system in `src/app/globals.css`. |
+| **7. Test Coverage** | **A** | **68/68 unit & security tests passing across 15 test suites** (including `remediation-templates.test.ts` SQLite & Master-Detail contracts). Missing: `@testing-library/react` component tests and E2E browser smoke tests. |
+| **Overall Health** | **A** | **Production Ready & Batch A Fine-Tuned** — Zero-Config SQLite consistency verified end-to-end across Co-Pilot remediation, optimization, and handover. |
 
 ---
 
-## 2. Key Audit Highlights & Validations
+## 2. Verified Baseline Diagnostics (2026-12-09)
 
-### A. Strict Type Safety & Clean Linter Pass
-- **Linter Status**: `npm run lint` executed with **0 errors and 0 warnings**.
-- **Typecheck Status**: `npx tsc --noEmit` completed with **0 errors**.
-- **Result**: All exports, props interfaces (`ExportModalProps`, `NodeLike`, `EdgeLike`), and caught error types use strict typing (`unknown` + `instanceof Error`).
-
-### B. Canvas Export Suite Validation (`src/lib/mermaid-export.ts` & `src/components/export-modal.tsx`)
-- **Mermaid Sanitization**: Tested against arbitrary strings, markdown special characters (`[]`, `{}`, `""`), and multiline descriptions.
-- **Memory Management**: Client-side text downloads in `downloadTextFile` cleanly call `URL.revokeObjectURL(url)`. Image exports via `html-to-image` use base64 data URLs without persistent heap leaks.
-- **DOM Stability**: Export functions filter out `.react-flow__controls` and attribution overlays to produce clean architectural graphics.
-
-### C. Build & Turbopack Compilation Verification
-- **Verification**: Executed `npm run build` on Next.js 16.3.5 (Turbopack).
-- **Results**:
-  - Production build compiled successfully in 16.2 seconds.
-  - TypeScript passed in 6.3 seconds.
-  - 6 application routes prerendered without hydration issues or SSR errors.
-
-### D. Automated Test Suite Validation
-- **Verification**: Executed `npm test` with Vitest 5.0.0.
-- **Results**:
-  - 9 test files, 34 tests passing, 0 failures.
-  - Full test coverage of security bounds, document parsing, API codegen, UI codegen, tech inference, and Mermaid export.
+- **Linter (`npm run lint`)**: Passed with **0 errors and 0 warnings** (exit code 0).
+- **Typecheck (`npx tsc --noEmit`)**: Passed with **0 errors** (exit code 0).
+- **Automated Tests (`npx vitest run`)**: **14 test files, 64/64 tests passed** (20.56s total; 70% / 61.55s cumulative spent initializing `jsdom` 14 times).
+- **Turnkey Export Verification**: PulseDesk exported via the Zero-Config `.zip` / scaffold pipeline and verified runnable out-of-the-box.
 
 ---
 
-## 3. Technical Debt & Refactoring Recommendations
+## 3. Priority Findings & Before/After Refactoring Snippets
 
-1. **Modularize `playground-workspace.tsx`** *(Low Priority / Code Ergonomics)*:
-   - File length is currently 1,172 lines.
-   - Recommended refactoring: Extract the 4 view tabs (`CanvasTab`, `Gate1SchemaTab`, `Gate2ApiTab`, `Gate3UiTab`) into dedicated subcomponents under `src/components/workspace/` to reduce coordinator component size.
-2. **Next.js CSP Policy Tightening** *(Production Hardening)*:
-   - `next.config.ts` currently allows `'unsafe-inline'` and `'unsafe-eval'` in `script-src` to accommodate React Flow canvas evaluation and dev tools. When deploying to strict enterprise production environments, evaluate transitioning to nonces or SRI hashes.
+### 1. ~~[P1 - Pipeline Consistency] Align Co-Pilot Remediation Schemas with Zero-Config SQLite~~ *(Resolved 2026-12-09)*
+**Location**: `src/lib/codegen/remediation-templates.ts` (lines `10-13`, `55-58`, `193-196`, `236-239`)  
+**Issue**: `PATCHED_PRISMA_SCHEMA` and `OPTIMIZED_PRISMA_SCHEMA` still hardcode `provider = "postgresql"` and PostgreSQL-only `@db.Text` column types. Applying Co-Pilot security remediation or optimization causes `handover.ts` to generate a PostgreSQL `DATABASE_URL` and fails `npx prisma db push` against SQLite.
+
+**Before:**
+```prisma
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+// ...
+model Account {
+  refresh_token String? @db.Text
+  access_token  String? @db.Text
+  id_token      String? @db.Text
+}
+```
+
+**After:**
+```prisma
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+// ...
+model Account {
+  refresh_token String?
+  access_token  String?
+  id_token      String?
+}
+```
+
+---
+
+### 2. ~~[P1 - Coordinator Decoupling & Domain String Leak] Dynamic Project Name, Lazy Modals & Memoized Mermaid~~ *(Resolved 2026-12-09)*
+**Location**: `src/components/playground-workspace.tsx` (lines `20-24`, `611`, `650`, `1290`)  
+**Issue**: Optimization prompts hardcode `"PulseDeskin"` regardless of the open project, 5 heavy modals are eagerly bundled, and `canvasToMermaid(nodes, edges, ...)` runs synchronously on every render.
+
+**Before:**
+```tsx
+import { ExportModal } from "@/components/export-modal";
+import { ProjectHandoverModal } from "@/components/project-handover-modal";
+// ...
+setOptimizingStatus("Käynnistetään optimointityökalu ja luetaan PulseDeskin tiedostot...");
+// ...
+<ProjectHandoverModal
+  mermaidDiagram={canvasToMermaid(nodes, edges, { title: currentProjectName })}
+/>
+```
+
+**After:**
+```tsx
+import dynamic from "next/dynamic";
+
+const ExportModal = dynamic(() => import("@/components/export-modal").then((m) => m.ExportModal));
+const ProjectHandoverModal = dynamic(() =>
+  import("@/components/project-handover-modal").then((m) => m.ProjectHandoverModal)
+);
+
+// Inside component:
+const projectLabel = currentProjectName?.trim() || "projektin";
+setOptimizingStatus(`Käynnistetään optimointityökalu ja luetaan kohteen ${projectLabel} tiedostot...`);
+
+const mermaidDiagram = useMemo(
+  () => (isHandoverModalOpen ? canvasToMermaid(nodes, edges, { title: currentProjectName }) : ""),
+  [isHandoverModalOpen, nodes, edges, currentProjectName]
+);
+```
+
+---
+
+### 3. [P2 - Performance & Dependencies] Clean `package.json` & Speed Up Vitest 10x
+**Location**: `package.json` (`dependencies`), `vitest.config.mts` (`test.environment`)  
+**Issue**: CLI/type packages (`shadcn`, `@types/jszip`, `@types/pdf-parse`) are listed in production `dependencies`, and `vitest.config.mts` forces `jsdom` across all 14 unit suites even when testing pure Node utilities.
+
+**Before (`vitest.config.mts`):**
+```ts
+export default defineConfig({
+  test: {
+    globals: true,
+    environment: "jsdom",
+    setupFiles: ["./tests/setup.ts"],
+  },
+});
+```
+
+**After (`vitest.config.mts`):**
+```ts
+export default defineConfig({
+  test: {
+    globals: true,
+    environment: "node", // Opt into `// @vitest-environment jsdom` only in DOM/React test files
+    setupFiles: ["./tests/setup.ts"],
+  },
+});
+```
+
+---
+
+### 4. [P2 - Accessibility & SEO] Finnish Locale, Landmarks, ARIA Tabs & Dynamic Metadata
+**Location**: `src/app/layout.tsx:28`, `src/app/page.tsx:13`, `src/app/projects/[id]/page.tsx:24,31,55`, `src/components/workspace/workspace-header.tsx:103-179`, `src/components/node-inspector.tsx:89-124`  
+**Issue**: `<html lang="en">` disagrees with Finnish UI copy; `/` and `/projects/[id]` lack `<main>` landmarks; `/projects/[id]` skips `<h1>` → `<h3>`; workspace view switcher buttons lack `role="tablist"` / `role="tab"` / `aria-selected`; `NodeInspector` `<label>` elements are not bound via `htmlFor`/`id`.
+
+**Before (`src/app/layout.tsx` & `workspace-header.tsx`):**
+```tsx
+<html lang="en" className={...}>
+// ...
+<div className="flex items-center ...">
+  <button onClick={() => setActiveTab("canvas")}>Kaavio</button>
+</div>
+```
+
+**After:**
+```tsx
+<html lang="fi" className={...}>
+// ...
+<div role="tablist" aria-label="Työtilan näkymät" className="flex items-center ...">
+  <button
+    role="tab"
+    aria-selected={activeTab === "canvas"}
+    onClick={() => setActiveTab("canvas")}
+  >
+    Kaavio
+  </button>
+</div>
+```
+
+---
+
+### 5. [P2 - Security Hardening] Production CSP & Chat Payload Bounds
+**Location**: `next.config.ts:34`, `src/app/api/chat/route.ts:82-85`  
+**Issue**: `'unsafe-eval'` is always included in `script-src` even in production builds, and `ChatRequestSchema` allows an unbounded `messages` array.
+
+**Before:**
+```ts
+"script-src 'self' 'unsafe-eval' 'unsafe-inline'",
+// ...
+const ChatRequestSchema = z.object({
+  messages: z.array(z.record(z.string(), z.unknown())).optional().default([]),
+  workspaceContext: z.record(z.string(), z.unknown()).optional(),
+});
+```
+
+**After:**
+```ts
+const isDev = process.env.NODE_ENV !== "production";
+const scriptSrc = isDev
+  ? "script-src 'self' 'unsafe-eval' 'unsafe-inline'"
+  : "script-src 'self' 'unsafe-inline'";
+// ...
+const ChatRequestSchema = z.object({
+  messages: z.array(z.record(z.string(), z.unknown())).max(60).optional().default([]),
+  workspaceContext: z.record(z.string(), z.unknown()).optional(),
+});
+```
+
+---
+
+### 6. [P3 - Architecture & Style Documentation] Split `playground-workspace.tsx` & Sync `STYLE_GUIDE.md`
+**Location**: `src/components/playground-workspace.tsx` (1,298 lines), `src/components/architecture-canvas.tsx:87-88`, `.agents/blueprint/STYLE_GUIDE.md`  
+**Recommendation**:
+- Extract `useWorkspaceAudits` and `useDiskDiffWriter` hooks plus `src/lib/canvas-topology.ts` (`sanitizeEdges`, `generateFallbackEdges`) to bring `playground-workspace.tsx` below 500 lines.
+- Replace inline selected-node highlight styles in `architecture-canvas.tsx` with CSS classes / theme variables.
+- Synchronize `.agents/blueprint/STYLE_GUIDE.md` with the Tailwind CSS v4 `@theme inline` + OKLCH tokens defined in `src/app/globals.css`.

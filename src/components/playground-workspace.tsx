@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useTransition, useEffect, useMemo } from "react";
+import dynamic from "next/dynamic";
 import {
   Database,
   LayoutGrid,
@@ -17,10 +18,6 @@ import { ArchitectureCanvas } from "@/components/architecture-canvas";
 import { ChatSidebar } from "@/components/chat-sidebar";
 import { NodeInspector } from "@/components/node-inspector";
 import { ConfirmActionDialog } from "@/components/confirm-action-dialog";
-import { AuditModal } from "@/components/audit-modal";
-import { EnvDialog } from "@/components/env-dialog";
-import { ExportModal } from "@/components/export-modal";
-import { ProjectHandoverModal } from "@/components/project-handover-modal";
 import { canvasToMermaid } from "@/lib/mermaid-export";
 import { HomebasePathCard } from "@/components/workspace/homebase-path-card";
 import { Gate1SchemaTab } from "@/components/workspace/gate1-schema-tab";
@@ -29,8 +26,8 @@ import { Gate3UiTab } from "@/components/workspace/gate3-ui-tab";
 import { WorkspaceHeader } from "@/components/workspace/workspace-header";
 import { CompletionBanner } from "@/components/workspace/completion-banner";
 import { AgentWorkingHud } from "@/components/workspace/agent-working-hud";
-import { runSecurityAudit, runOptimizationAudit, getLatestAuditReportAction, AuditReport } from "@/app/actions/audit";
-import { inferTechStackAndEnv, TechStackProfile } from "@/app/actions/tech-stack";
+import { runSecurityAudit, runOptimizationAudit, getLatestAuditReportAction, type AuditReport } from "@/app/actions/audit";
+import { inferTechStackAndEnv, type TechStackProfile } from "@/app/actions/tech-stack";
 import { useRouter } from "next/navigation";
 import {
   updateProjectArchitecture,
@@ -49,9 +46,24 @@ import {
   writeProjectFileToDisk,
   previewProjectFileWrite,
 } from "@/app/actions/codegen";
-import { DiffPreviewDialog } from "@/components/diff-preview-dialog";
 import type { DiffResult } from "@/lib/diff";
 import { Node, Edge } from "@xyflow/react";
+
+const AuditModal = dynamic(() =>
+  import("@/components/audit-modal").then((m) => m.AuditModal)
+);
+const EnvDialog = dynamic(() =>
+  import("@/components/env-dialog").then((m) => m.EnvDialog)
+);
+const ExportModal = dynamic(() =>
+  import("@/components/export-modal").then((m) => m.ExportModal)
+);
+const ProjectHandoverModal = dynamic(() =>
+  import("@/components/project-handover-modal").then((m) => m.ProjectHandoverModal)
+);
+const DiffPreviewDialog = dynamic(() =>
+  import("@/components/diff-preview-dialog").then((m) => m.DiffPreviewDialog)
+);
 
 interface PlaygroundWorkspaceProps {
   projectId?: string;
@@ -607,8 +619,11 @@ export function PlaygroundWorkspace({
 
   const executeOptimizationAudit = async () => {
     if (isOptimizing) return;
+    const targetLabel = currentProjectName?.trim()
+      ? `projektin ${currentProjectName.trim()}`
+      : "projektin";
     setIsOptimizing(true);
-    setOptimizingStatus("Käynnistetään optimointityökalu ja luetaan PulseDeskin tiedostot...");
+    setOptimizingStatus(`Käynnistetään optimointityökalu ja luetaan ${targetLabel} tiedostot...`);
 
     const t1 = setTimeout(() => {
       setOptimizingStatus("Skannataan koodipohjan tiedostokokoja (> 1 000 riviä) ja tarkastetaan spagettikoodi...");
@@ -642,12 +657,14 @@ export function PlaygroundWorkspace({
 
   const handleOptimizationClick = () => {
     if (isOptimizing) return;
+    const targetLabel = currentProjectName?.trim()
+      ? `projektin ${currentProjectName.trim()}`
+      : "projektin";
 
     setConfirmDialog({
       open: true,
       title: "Haluatko ajaa optimoinnin läpi?",
-      description:
-        "Tämä toiminto suorittaa PulseDeskin koodipohjan analyysin: tarkastaa turvonneet tiedostot (> 1 000 riviä), etsii spagettikoodin, sekä tutkii tietokantaindeksit ja välimuististrategiat.",
+      description: `Tämä toiminto suorittaa ${targetLabel} koodipohjan analyysin: tarkastaa turvonneet tiedostot (> 1 000 riviä), etsii spagettikoodin, sekä tutkii tietokantaindeksit ja välimuististrategiat.`,
       confirmLabel: "Kyllä, aja läpi",
       cancelLabel: "Peruuta",
       variant: "warning",
@@ -891,6 +908,11 @@ export function PlaygroundWorkspace({
       "Data Gate 3: UI Dashboard Component"
     );
   };
+
+  const handoverMermaidDiagram = useMemo(
+    () => (isHandoverModalOpen ? canvasToMermaid(nodes, edges, { title: currentProjectName }) : ""),
+    [isHandoverModalOpen, nodes, edges, currentProjectName]
+  );
 
   return (
     <div className="h-screen flex flex-col bg-muted/20">
@@ -1204,95 +1226,105 @@ export function PlaygroundWorkspace({
       />
 
       {/* Diff Preview & File Write Dialog */}
-      <DiffPreviewDialog
-        open={diffDialog.open}
-        onOpenChange={(open) => setDiffDialog((prev) => ({ ...prev, open }))}
-        title={diffDialog.title}
-        relativePath={diffDialog.relativePath}
-        fullPath={diffDialog.fullPath}
-        diff={diffDialog.diff}
-        isLoadingPreview={diffDialog.isLoadingPreview}
-        isWriting={diffDialog.isWriting}
-        writeResult={diffDialog.writeResult}
-        onConfirmWrite={handleConfirmDiffWrite}
-        onNextStep={
-          diffDialog.relativePath === "prisma/schema.prisma"
-            ? () => setActiveTab("api")
-            : diffDialog.relativePath === "src/app/api/endpoints/route.ts"
-            ? () => setActiveTab("ui")
-            : diffDialog.relativePath === "src/components/features/dashboard.tsx"
-            ? () => setIsHandoverModalOpen(true)
-            : undefined
-        }
-        nextStepLabel={
-          diffDialog.relativePath === "prisma/schema.prisma"
-            ? "Siirry Data Gate 2:een (API) →"
-            : diffDialog.relativePath === "src/app/api/endpoints/route.ts"
-            ? "Siirry Data Gate 3:een (UI) →"
-            : diffDialog.relativePath === "src/components/features/dashboard.tsx"
-            ? "🎉 Kaikki 3 Gatea valmiina! Paketoi ja luovuta projekti →"
-            : "Valmis"
-        }
-      />
+      {diffDialog.open && (
+        <DiffPreviewDialog
+          open={diffDialog.open}
+          onOpenChange={(open) => setDiffDialog((prev) => ({ ...prev, open }))}
+          title={diffDialog.title}
+          relativePath={diffDialog.relativePath}
+          fullPath={diffDialog.fullPath}
+          diff={diffDialog.diff}
+          isLoadingPreview={diffDialog.isLoadingPreview}
+          isWriting={diffDialog.isWriting}
+          writeResult={diffDialog.writeResult}
+          onConfirmWrite={handleConfirmDiffWrite}
+          onNextStep={
+            diffDialog.relativePath === "prisma/schema.prisma"
+              ? () => setActiveTab("api")
+              : diffDialog.relativePath === "src/app/api/endpoints/route.ts"
+              ? () => setActiveTab("ui")
+              : diffDialog.relativePath === "src/components/features/dashboard.tsx"
+              ? () => setIsHandoverModalOpen(true)
+              : undefined
+          }
+          nextStepLabel={
+            diffDialog.relativePath === "prisma/schema.prisma"
+              ? "Siirry Data Gate 2:een (API) →"
+              : diffDialog.relativePath === "src/app/api/endpoints/route.ts"
+              ? "Siirry Data Gate 3:een (UI) →"
+              : diffDialog.relativePath === "src/components/features/dashboard.tsx"
+              ? "🎉 Kaikki 3 Gatea valmiina! Paketoi ja luovuta projekti →"
+              : "Valmis"
+          }
+        />
+      )}
 
       {/* Visual Audit Report Scorecard Modal */}
-      <AuditModal
-        report={auditReport}
-        open={isAuditModalOpen}
-        onOpenChange={setIsAuditModalOpen}
-        projectId={currentProjectId}
-        targetPath={targetPath}
-        onRerunAudit={() => {
-          setIsAuditModalOpen(false);
-          if (auditReport?.type === "optimization") {
-            handleOptimizationClick();
-          } else {
-            handleSecurityClick();
-          }
-        }}
-        isRerunning={isOptimizing || isAuditingSecurity}
-        onSendToAgent={(agentPrompt) => {
-          setActiveTab("canvas");
-          setExternalPrompt(agentPrompt);
-          setIsAuditModalOpen(false);
-        }}
-      />
+      {isAuditModalOpen && (
+        <AuditModal
+          report={auditReport}
+          open={isAuditModalOpen}
+          onOpenChange={setIsAuditModalOpen}
+          projectId={currentProjectId}
+          targetPath={targetPath}
+          onRerunAudit={() => {
+            setIsAuditModalOpen(false);
+            if (auditReport?.type === "optimization") {
+              handleOptimizationClick();
+            } else {
+              handleSecurityClick();
+            }
+          }}
+          isRerunning={isOptimizing || isAuditingSecurity}
+          onSendToAgent={(agentPrompt) => {
+            setActiveTab("canvas");
+            setExternalPrompt(agentPrompt);
+            setIsAuditModalOpen(false);
+          }}
+        />
+      )}
 
       {/* Tech Stack & .env.local.example Dialog */}
-      <EnvDialog
-        open={isEnvDialogOpen}
-        onOpenChange={setIsEnvDialogOpen}
-        profile={techProfile}
-        projectId={currentProjectId}
-        targetPath={targetPath}
-      />
+      {isEnvDialogOpen && (
+        <EnvDialog
+          open={isEnvDialogOpen}
+          onOpenChange={setIsEnvDialogOpen}
+          profile={techProfile}
+          projectId={currentProjectId}
+          targetPath={targetPath}
+        />
+      )}
 
       {/* Canvas Export Modal (PNG, SVG, Mermaid.js) */}
-      <ExportModal
-        open={isExportModalOpen}
-        onOpenChange={setIsExportModalOpen}
-        nodes={nodes}
-        edges={edges}
-        projectName={currentProjectName}
-      />
+      {isExportModalOpen && (
+        <ExportModal
+          open={isExportModalOpen}
+          onOpenChange={setIsExportModalOpen}
+          nodes={nodes}
+          edges={edges}
+          projectName={currentProjectName}
+        />
+      )}
 
       {/* Project Handover & Packaging Modal (.ZIP & Instructions) */}
-      <ProjectHandoverModal
-        open={isHandoverModalOpen}
-        onOpenChange={setIsHandoverModalOpen}
-        projectId={currentProjectId}
-        projectName={currentProjectName}
-        targetPath={targetPath}
-        prismaSchema={prismaSchema}
-        apiCode={apiCode}
-        uiCode={uiCode}
-        techProfile={techProfile}
-        mermaidDiagram={canvasToMermaid(nodes, edges, { title: currentProjectName })}
-        onTriggerCopilotGuidance={(copilotPrompt) => {
-          setActiveTab("canvas");
-          setExternalPrompt(copilotPrompt);
-        }}
-      />
+      {isHandoverModalOpen && (
+        <ProjectHandoverModal
+          open={isHandoverModalOpen}
+          onOpenChange={setIsHandoverModalOpen}
+          projectId={currentProjectId}
+          projectName={currentProjectName}
+          targetPath={targetPath}
+          prismaSchema={prismaSchema}
+          apiCode={apiCode}
+          uiCode={uiCode}
+          techProfile={techProfile}
+          mermaidDiagram={handoverMermaidDiagram}
+          onTriggerCopilotGuidance={(copilotPrompt) => {
+            setActiveTab("canvas");
+            setExternalPrompt(copilotPrompt);
+          }}
+        />
+      )}
     </div>
   );
 }

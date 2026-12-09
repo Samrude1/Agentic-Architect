@@ -1,14 +1,14 @@
 // Production patched code templates for security remediation
 export const PATCHED_PRISMA_SCHEMA = `// Prisma Database Schema — Tuotantovalmis & Suojattu (OWASP Top 10)
 // Generoitu ja korjattu Co-Pilot Agentin toimesta
-// Datasource: PostgreSQL
+// Datasource: SQLite (Zero-Config local dev; PostgreSQL-ready for cloud production)
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -50,12 +50,12 @@ model Account {
   type              String
   provider          String
   providerAccountId String
-  refresh_token     String? @db.Text
-  access_token      String? @db.Text
+  refresh_token     String?
+  access_token      String?
   expires_at        Int?
   token_type        String?
   scope             String?
-  id_token          String? @db.Text
+  id_token          String?
   session_state     String?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -184,14 +184,14 @@ export async function POST(req: NextRequest) {
 // Optimized code templates for high performance, caching & clean modular architecture
 export const OPTIMIZED_PRISMA_SCHEMA = `// Prisma Database Schema — Tuotantovalmis & Suorituskykyoptimoitu
 // Optimoitu Co-Pilot Agentin toimesta
-// Datasource: PostgreSQL
+// Datasource: SQLite (Zero-Config local dev; PostgreSQL-ready for cloud production)
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -233,12 +233,12 @@ model Account {
   type              String
   provider          String
   providerAccountId String
-  refresh_token     String? @db.Text
-  access_token      String? @db.Text
+  refresh_token     String?
+  access_token      String?
   expires_at        Int?
   token_type        String?
   scope             String?
-  id_token          String? @db.Text
+  id_token          String?
   session_state     String?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -392,7 +392,7 @@ export async function POST(req: NextRequest) {
 export const OPTIMIZED_UI_CODE = `"use client";
 
 import React, { useState, useMemo, useTransition } from "react";
-import { PlusCircle, Search, CheckCircle2, Clock, AlertCircle, Filter, Zap } from "lucide-react";
+import { PlusCircle, Search, CheckCircle2, Clock, AlertCircle, Filter, Zap, X } from "lucide-react";
 
 interface Ticket {
   id: string;
@@ -435,6 +435,7 @@ export default function PulseDeskDashboard() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
   const [newTitle, setNewTitle] = useState("");
   const [newDesc, setNewDesc] = useState("");
   const [newPriority, setNewPriority] = useState<Ticket["priority"]>("NORMAL");
@@ -480,16 +481,16 @@ export default function PulseDeskDashboard() {
   };
 
   const handleAdvanceStatus = (id: string) => {
+    const nextStatusMap: Record<Ticket["status"], Ticket["status"]> = {
+      OPEN: "IN_PROGRESS",
+      IN_PROGRESS: "RESOLVED",
+      RESOLVED: "OPEN",
+    };
     setTickets((prev) =>
-      prev.map((t) => {
-        if (t.id !== id) return t;
-        const nextStatus: Record<Ticket["status"], Ticket["status"]> = {
-          OPEN: "IN_PROGRESS",
-          IN_PROGRESS: "RESOLVED",
-          RESOLVED: "OPEN",
-        };
-        return { ...t, status: nextStatus[t.status] };
-      })
+      prev.map((t) => (t.id === id ? { ...t, status: nextStatusMap[t.status] } : t))
+    );
+    setSelectedTicket((prev) =>
+      prev && prev.id === id ? { ...prev, status: nextStatusMap[prev.status] } : prev
     );
   };
 
@@ -572,7 +573,8 @@ export default function PulseDeskDashboard() {
             filteredTickets.map((t) => (
               <div
                 key={t.id}
-                className="p-4 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:border-slate-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                onClick={() => setSelectedTicket(t)}
+                className="p-4 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:border-slate-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -592,7 +594,10 @@ export default function PulseDeskDashboard() {
 
                 <div className="flex items-center gap-3">
                   <button
-                    onClick={() => handleAdvanceStatus(t.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleAdvanceStatus(t.id);
+                    }}
                     className={\`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer \${
                       t.status === "OPEN"
                         ? "bg-amber-500/10 text-amber-300 border border-amber-500/20 hover:bg-amber-500/20"
@@ -670,6 +675,63 @@ export default function PulseDeskDashboard() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* Master-Detail Tarkastelumodaali */}
+      {selectedTicket && (
+        <div
+          onClick={() => setSelectedTicket(null)}
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-4"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <span className="text-[11px] font-mono text-slate-500">ID: {selectedTicket.id}</span>
+                <h2 className="text-lg font-bold text-white">{selectedTicket.title}</h2>
+              </div>
+              <button
+                onClick={() => setSelectedTicket(null)}
+                aria-label="Sulje tarkastelumodaali"
+                className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold">
+                Prioriteetti: {selectedTicket.priority}
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-semibold">
+                Tila: {selectedTicket.status === "OPEN" ? "Avoin" : selectedTicket.status === "IN_PROGRESS" ? "Työn alla" : "Ratkaistu"}
+              </span>
+              <span className="text-slate-400 ml-auto">
+                Luotu: {new Date(selectedTicket.createdAt).toLocaleDateString("fi-FI")}
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-sm text-slate-300 leading-relaxed">
+              {selectedTicket.description || "Ei lisäkuvausta."}
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+              <button
+                onClick={() => handleAdvanceStatus(selectedTicket.id)}
+                className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-colors cursor-pointer"
+              >
+                Vaihda tila seuraavaan
+              </button>
+              <button
+                onClick={() => setSelectedTicket(null)}
+                className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium cursor-pointer"
+              >
+                Sulje
+              </button>
+            </div>
           </div>
         </div>
       )}

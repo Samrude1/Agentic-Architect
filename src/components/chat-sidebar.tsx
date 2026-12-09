@@ -196,7 +196,7 @@ export function ChatSidebar({
               onCodeUpdate?.({
                 gate: "gate1",
                 code: data.gate1Code,
-                summary: "Päivitetty PostgreSQL-skeema ja salasanatiivisteet.",
+                summary: "Päivitetty suojattu Prisma SQLite -skeema ja salasanatiivisteet.",
               });
             }
             if (data.gate2Code) {

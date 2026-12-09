@@ -239,7 +239,7 @@ Olen analysoinut laadunvarmistusraportin havainnot ja suorittanut seuraavat konk
    - Kytketty istunnon varmennus (\`validateSession\`) ja liitetty tuotantotietokantaan (**PostgreSQL**).
 
 2. **Gate 1 (Prisma Tietokanta)**:
-   - Päivitetty tuotanto-PostgreSQL:ään.
+   - Päivitetty Zero-Config SQLite -yhteensopiva skeema (tuotanto-PostgreSQL-valmiudella).
    - Lisätty NextAuth-mallit (\`User\`, \`Account\`, \`Session\`, \`VerificationToken\`).
    - Korvattu selväkielinen salasana \`passwordHash String\` -kentällä ja lisätty tarvittavat indeksit.
 
@@ -390,10 +390,13 @@ Aiemmassa tietoturvapäivityksessä kaikki alimman tason (y = 500) solmut saivat
 
 export function handleDeterministicCodeOptimization(workspaceContext?: WorkspaceContext) {
   const optimizedGraph = buildOptimizedArchitecture(workspaceContext?.nodes, workspaceContext?.edges);
+  const projectLabel = workspaceContext?.projectName?.trim()
+    ? `${workspaceContext.projectName.trim()}-projektille`
+    : "projektille";
 
   const responseText = `⚡ **Koodin ja arkkitehtuurin optimoinnit toteutettu suoraan työtilaan!**
 
-Olen toteuttanut kattavan suorituskyky- ja koodioptimoinnin PulseDesk-projektille:
+Olen toteuttanut kattavan suorituskyky- ja koodioptimoinnin ${projectLabel}:
 
 1. **Gate 1 (Prisma Tietokanta)**:
    - Lisätty suorituskykyoptimoidut yhdistelmäindeksit (Composite Indexes):
@@ -450,10 +453,11 @@ Työtilasi yläreunaan on ilmestynyt huomiopalkki. Voit siirtyä **Gate 1**, **G
   return createUIMessageStreamResponse({ stream });
 }
 
-export function handleOptimizationAnalysis(_workspaceContext?: WorkspaceContext) {
-  const responseText = `⚡ **PulseDesk Koodipohjan & Arkkitehtuurin Optimointianalyysi**
+export function handleOptimizationAnalysis(workspaceContext?: WorkspaceContext) {
+  const projectTitle = workspaceContext?.projectName?.trim() || "Projektin";
+  const responseText = `⚡ **${projectTitle} Koodipohjan & Arkkitehtuurin Optimointianalyysi**
 
-Olen analysoinut PulseDesk-projektin koodipohjan, työtilan Gate-luonnokset ja arkkitehtuurin havaitakseni spagettikoodin, paisuneet tiedostot (bloated files) ja suorituskykypullonkaulat.
+Olen analysoinut kohteen ${projectTitle} koodipohjan, työtilan Gate-luonnokset ja arkkitehtuurin havaitakseni spagettikoodin, paisuneet tiedostot (bloated files) ja suorituskykypullonkaulat.
 
 ---
 
