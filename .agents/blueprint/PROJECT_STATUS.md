@@ -5,7 +5,7 @@ This document tracks verified implementation progress, active feature matrix, te
 ---
 
 ## 1. Executive Status
-- **Current State**: Phase 1 (Canvas), Data Gate 1 (Prisma SQLite Zero-Config), Data Gate 2 (Backend APIs), Data Gate 3 (UI Components & Master-Detail), Multi-Format Diagram Export (PNG, SVG, Mermaid.js), Quality Suite (Security & Optimize), Codebase Optimization Engine (Bloated Files > 1k lines & Spaghetti Detection), Smart Tech Stack & .env Inference, Confirmation Dialogs, Live Workspace Bridge (Ihminen ⟷ Agentti), Project Handover & Zero-Config Turnkey Packaging (.ZIP & Local Scaffolding with .env, types contract & 2-step setup, PulseDesk end-to-end verified) & Automated Testing Suite (68 Vitest tests) Complete
+- **Current State**: Phase 1 (Canvas), Data Gate 1 (Prisma SQLite Zero-Config), Data Gate 2 (Backend APIs), Data Gate 3 (UI Components & Master-Detail), Multi-Format Diagram Export (PNG, SVG, Mermaid.js), Quality Suite (Security & Optimize), Codebase Optimization Engine (Bloated Files > 1k lines & Spaghetti Detection), Smart Tech Stack & .env Inference, Confirmation Dialogs, Live Workspace Bridge (Ihminen ⟷ Agentti), Project Handover & Zero-Config Turnkey Packaging (.ZIP & Local Scaffolding with .env, types contract & 2-step setup, PulseDesk end-to-end verified) & Automated Testing Suite (72 Vitest tests) Complete
 - **Estimated Completion**: 100% (Production Ready)
 - **Last Updated**: 2026-12-09
 - **Key Focus**:
@@ -23,7 +23,7 @@ This document tracks verified implementation progress, active feature matrix, te
   - Quality Suite: One-click "Security Check" (OWASP) and "Optimize Code" (Bloated files > 1,000 lines, spaghetti code, composite indexes, caching, memoization).
   - Confirmation Dialog ("Oletko varma?"): Prevents accidental background triggers or file overwrites.
   - Security & Path bounds validation enforced across filesystem writes.
-  - Vitest automated testing suite with 68 passing tests across 15 test files (0 failures).
+  - Vitest automated testing suite with 72 passing tests across 16 test files (0 failures, ~3.9s runtime).
 
 ---
 
@@ -46,7 +46,7 @@ This document tracks verified implementation progress, active feature matrix, te
 | **Safety / Confirmation** | `confirm-action-dialog.tsx` | 🟩 Complete | "Oletko varma?" confirmation gate before heavy actions/disk writes |
 | **Project CRUD** | `project.ts`, `delete-project-button.tsx` | 🟩 Complete | Save/load/delete projects in SQLite DB |
 | **Security & Paths** | `.env.local`, `codegen.ts`, `path-security.ts` | 🟩 Complete | API key isolated in `.env.local`, strict path bounds & scaffold validation |
-| **Automated Testing** | Vitest (`tests/unit/`) | 🟩 Complete | 68 unit & security tests passing across 15 test files |
+| **Automated Testing** | Vitest (`tests/unit/`) | 🟩 Complete | 72 unit & security tests passing across 16 test files |
 | **Workspace Modularization** | `workspace/*.tsx` | 🟩 Complete | Gate1/Gate2/Gate3 tab components & HomebasePathCard extracted |
 | **Live Workspace Bridge** | `chat-sidebar.tsx`, `/api/chat`, `workspace-context.ts` | 🟩 Complete | Bi-directional state & code updates (Ihminen ⟷ Agentti) |
 | **Topology & Graph Resilience**| `route.ts`, `playground-workspace.tsx` | 🟩 Complete | Full edge topology mapping, partial graph update merging & position guard |
@@ -67,19 +67,19 @@ This document tracks verified implementation progress, active feature matrix, te
 
 ## 4. Technical Debt & Maintenance Tracking
 
-1. **`playground-workspace.tsx` Coordinator Modularization** (P3 - Low):
-   - Tab views (`Gate1SchemaTab`, `Gate2ApiTab`, `Gate3UiTab`, `HomebasePathCard`, `WorkspaceHeader`, `CompletionBanner`, `AgentWorkingHud`) were extracted under `src/components/workspace/`.
-   - **Batch A Resolved (2026-12-09)**: Replaced hardcoded `"PulseDeskin"` strings with dynamic `currentProjectName`, memoized `canvasToMermaid` behind `isHandoverModalOpen`, and lazy-loaded the 5 heavy modals via `next/dynamic`.
-   - *Remaining*: Extract `useWorkspaceAudits`, `useDiskDiffWriter`, and `src/lib/canvas-topology.ts` to bring the coordinator (~1,340 lines) under 500 lines.
+1. ~~**`playground-workspace.tsx`, `audit.ts`, `handover.ts` Modularization**~~: 🟩 **Resolved (2026-12-09)**:
+   - Extracted `WorkspaceStatusBanners`, `useWorkspaceAudits`, `useDiskDiffWriter`, and `src/lib/canvas-topology.ts` (`playground-workspace.tsx`: ~1,330 → 759 lines).
+   - Decomposed `audit.ts` (768 → 185 lines) into `src/lib/audit/audit-engines.ts` and `audit-markdown.ts`.
+   - Decomposed `handover.ts` (757 → 266 lines) into `src/lib/codegen/scaffold-templates.ts`.
+   - *Optional future cleanup*: Extract modal wrappers from `playground-workspace.tsx` into `WorkspaceModals` if targeting `< 500` lines.
 2. ~~**Co-Pilot Remediation & Fallback Template Sync (`remediation-templates.ts`, `smart-templates.ts`)** (P1 - High)~~: 🟩 **Resolved (2026-12-09)**:
    - Switched `PATCHED_PRISMA_SCHEMA` and `OPTIMIZED_PRISMA_SCHEMA` to Zero-Config SQLite (`provider = "sqlite"`, removed `@db.Text`), added Master-Detail modal parity + resilient `fetch("/api/endpoints")` hydration to `OPTIMIZED_UI_CODE` and `generateSmartEnglishUiCode`, and added contract coverage in `tests/unit/remediation-templates.test.ts`.
 3. **`codegen.ts` Action / Template Monolith** (P3 - Low): 🟩 Resolved (2026-10-04). Extracted template generators into `src/lib/codegen/smart-templates.ts`, keeping `codegen.ts` at 482 lines.
 4. **Accessibility & SEO Polish (`layout.tsx`, `workspace-header.tsx`, `projects/[id]/page.tsx`, `node-inspector.tsx`)** (P2 - Medium):
    - Switch `<html lang="en">` to `lang="fi"`, add `<main>` landmarks on `/` and `/projects/[id]`, add `role="tablist"`/`role="tab"`/`aria-selected` on workspace view tabs, add `aria-label` on icon-only buttons, bind `htmlFor`/`id` in `NodeInspector`, fix `<h1>`→`<h3>` heading skip on `/projects/[id]`, and add OpenGraph/`generateMetadata`.
-5. **Bundle & Test Velocity Optimization (`package.json`, `vitest.config.mts`, `playground-workspace.tsx`)** (P2 - Medium):
-   - Move `shadcn`, `@types/jszip`, and `@types/pdf-parse` from `dependencies` to `devDependencies`.
-   - Switch `vitest.config.mts` default environment from `jsdom` to `node` (cutting ~61.5s cumulative jsdom startup across 14 files).
-   - Evaluate consolidating dual `openai` + `@ai-sdk/openai` dependencies.
+5. **Bundle & Test Velocity Optimization (`package.json`, `vitest.config.mts`)** (P2 - Medium):
+   - 🟩 **Vitest `node` environment resolved (2026-12-09)**: Switched `vitest.config.mts` from `jsdom` to `node` (test runtime 18.48s → 3.86s).
+   - *Remaining*: Move `shadcn`, `@types/jszip`, and `@types/pdf-parse` from `dependencies` to `devDependencies`, and evaluate consolidating dual `openai` + `@ai-sdk/openai` dependencies.
 6. **Next.js CSP Production Hardening & `/api/chat` Payload Caps** (P2 - Medium):
    - Gate `'unsafe-eval'` in `next.config.ts` `script-src` to `NODE_ENV !== "production"` and cap `messages` array length (e.g., `.max(60)`) in `src/app/api/chat/route.ts`.
 7. **Style Guide Synchronization (`STYLE_GUIDE.md`)** (P3 - Low):

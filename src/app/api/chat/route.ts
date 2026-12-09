@@ -2,6 +2,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { streamText, tool, isStepCount } from "ai";
 import { z } from "zod";
 import { WorkspaceContext } from "@/types/workspace-context";
+import { mergeArchitectureNodes, sanitizeEdges } from "@/lib/canvas-topology";
 import {
   PATCHED_PRISMA_SCHEMA,
   PATCHED_API_CODE,
@@ -341,30 +342,10 @@ TÄRKEIMMÄT TOIMINTAOHJEET JA TIETOISUUS ARKKITEHTUURISTA:
       inputSchema: architectureSchema,
       execute: async (args: z.infer<typeof architectureSchema>) => {
         const currentNodes = workspaceContext?.nodes || [];
-        const isPartial = currentNodes.length > 0 && args.nodes.length < currentNodes.length;
-
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        let finalNodes: any[] = args.nodes;
-        if (isPartial) {
-          const incomingMap = new Map(args.nodes.map((n) => [n.id, n]));
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          finalNodes = currentNodes.map((existing: any) => {
-            const incoming = incomingMap.get(existing.id);
-            if (!incoming) return existing;
-            return {
-              ...existing,
-              ...incoming,
-              data: { ...existing.data, ...incoming.data },
-              position: incoming.position || existing.position,
-            };
-          });
-        }
-
-        const sanitizedEdges = (args.edges && args.edges.length > 0 ? args.edges : workspaceContext?.edges || []).map((e, idx) => ({
-          ...e,
-          id: e.id || `edge-${e.source}-${e.target}-${idx}`,
-          animated: e.animated ?? true,
-        }));
+        const finalNodes = mergeArchitectureNodes(currentNodes, args.nodes as never);
+        const sanitizedEdges = sanitizeEdges(
+          (args.edges && args.edges.length > 0 ? args.edges : workspaceContext?.edges || []) as never
+        );
         return {
           success: true,
           nodes: finalNodes,

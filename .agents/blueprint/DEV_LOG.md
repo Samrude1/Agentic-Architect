@@ -2,6 +2,21 @@
 
 Chronological record of architectural decisions, completed sprints, and development milestones.
 
+### 2026-12-09 — Codebase Optimization, Monolith Decomposition & Vitest Speedup (`/app-optimize`)
+- **DRY Canvas Topology Consolidation ([src/lib/canvas-topology.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/lib/canvas-topology.ts))**:
+  - Centralized `sanitizeEdges`, `generateFallbackEdges`, and `mergeArchitectureNodes` into one pure module, eliminating duplicated edge-reconstruction and partial-merge logic across `playground-workspace.tsx`, `src/lib/chat/fallback-handlers.ts`, and `src/app/api/chat/route.ts`.
+- **Monolith Decomposition**:
+  - `src/components/playground-workspace.tsx` (~1,330 lines → 759 lines): Extracted `WorkspaceStatusBanners` ([src/components/workspace/workspace-status-banners.tsx](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/components/workspace/workspace-status-banners.tsx)), `useWorkspaceAudits` ([src/hooks/use-workspace-audits.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/hooks/use-workspace-audits.ts)), `useDiskDiffWriter` ([src/hooks/use-disk-diff-writer.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/hooks/use-disk-diff-writer.ts)), and `confirmGateRegeneration`.
+  - `src/app/actions/audit.ts` (768 lines → 185 lines): Extracted `src/lib/audit/audit-engines.ts` (with flattened `scanBloatedFiles`) and `src/lib/audit/audit-markdown.ts` while keeping `"use server"` async action wrappers clean.
+  - `src/app/actions/handover.ts` (757 lines → 266 lines): Extracted `src/lib/codegen/scaffold-templates.ts` (`cleanSlug`, `buildTypeScriptContracts`, `buildProjectScaffoldFiles`).
+- **Vitest Test Velocity & Coverage ([vitest.config.mts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/vitest.config.mts), [tests/setup.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/tests/setup.ts))**:
+  - Switched default Vitest environment from `jsdom` to `node` (guarding `@testing-library/jest-dom/vitest` inside `beforeAll` when `window` is defined), cutting test suite duration from **18.48s → 3.86s** (~4.8x faster).
+  - Added [tests/unit/canvas-topology.test.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/tests/unit/canvas-topology.test.ts) (4 tests).
+- **Automated Verification**:
+  - `npx tsc --noEmit`: **0 errors** | `npm run lint`: **0 warnings** | `npx vitest run`: **72/72 tests passed across 16 test files**.
+
+---
+
 ### 2026-10-17 — Zero-Config Turnkey Export & Gate 1-4 Post-Mortem Implementation
 - **Zero-Config SQLite Oletus & Täysi Asennusvalmius (Gate 1 & Gate 4)**:
    - Vaihdettu sekä Prisma LLM-promptin että `handover.ts`:n oletustietokannaksi SQLite (`file:./dev.db`), jotta generoitu projekti toimii suoraan `npm run setup` -komennolla ilman PostgreSQL-palvelimen konfigurointia.

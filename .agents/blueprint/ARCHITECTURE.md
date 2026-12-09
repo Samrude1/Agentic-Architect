@@ -37,10 +37,17 @@ graph TD
 | `src/app/actions/project.ts` | CRUD operations for persistent SQLite projects (`Project` entity) |
 | `src/app/api/chat/route.ts` | Vercel AI SDK Co-Pilot stream endpoint backed by OpenRouter LLMs |
 | `src/components/architecture-canvas.tsx` | Visual diagram canvas built on `@xyflow/react`, tier auto-layout calculation, animated edge signals |
-| `src/components/playground-workspace.tsx` | Main interactive state orchestrator (Canvas + Inspector + Chat Sidebar + Schema Generator) |
+| `src/components/playground-workspace.tsx` | Main interactive state orchestrator (Canvas + Inspector + Chat Sidebar + Schema/API/UI Gates) |
 | `src/components/workspace/workspace-header.tsx` | Responsive header toolbar with compact tabs, adaptive tools dropdown, and save button |
+| `src/components/workspace/workspace-status-banners.tsx` | Live background banners for optimization audits, security audits, and Co-Pilot gate updates |
 | `src/components/workspace/agent-working-hud.tsx` | Animated 3-phase AI synthesis progress HUD overlay |
 | `src/components/workspace/completion-banner.tsx` | Architecture completion banner with direct Gate 1 transition CTA |
+| `src/hooks/use-workspace-audits.ts` | Custom React hook managing cached security reports and optimization audit state |
+| `src/hooks/use-disk-diff-writer.ts` | Custom React hook managing diff previews, safe local disk writes, and `.agentic-backup/` snapshots |
+| `src/lib/canvas-topology.ts` | Pure React Flow graph topology utilities (`sanitizeEdges`, `generateFallbackEdges`, `mergeArchitectureNodes`) |
+| `src/lib/audit/audit-engines.ts` | Deterministic OWASP security and codebase optimization evaluation engines |
+| `src/lib/audit/audit-markdown.ts` | Bidirectional Markdown serializer/deserializer for `SECURITY_AUDIT.md` and `OPTIMIZATION_REPORT.md` |
+| `src/lib/codegen/scaffold-templates.ts` | Pure Next.js 15 App Router scaffold & `src/types/index.ts` contract template generator |
 | `src/components/diff-preview-dialog.tsx` | Visual line-by-line diff preview modal with safe write & backup confirmation |
 | `src/components/node-inspector.tsx` | Slide-over inspector for node titles, tags, AI descriptions, and single-node AI audits |
 | `src/components/idea-input-form.tsx` | Entry point form for prompts & document dropzone |
