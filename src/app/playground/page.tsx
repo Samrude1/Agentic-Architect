@@ -19,6 +19,7 @@ export default async function PlaygroundPage({ searchParams }: PlaygroundPagePro
   if (!projectId && !promptParam) {
     const latestProject = await prisma.project.findFirst({
       orderBy: { createdAt: "desc" },
+      select: { id: true },
     });
     if (latestProject) {
       redirect(`/playground?projectId=${latestProject.id}`);

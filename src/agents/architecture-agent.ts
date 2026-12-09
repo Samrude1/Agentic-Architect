@@ -1,5 +1,5 @@
-import OpenAI from "openai";
 import { z } from "zod";
+import { getOpenRouterClient } from "@/lib/openrouter";
 
 export interface ArchitectureNode {
   id: string;
@@ -59,18 +59,10 @@ const ArchitectureResponseSchema = z.object({
 });
 
 export async function generateArchitectureDiagram(prompt: string): Promise<ArchitectureGraph> {
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const openai = getOpenRouterClient();
 
-  if (apiKey && !apiKey.includes("your-openrouter-key")) {
+  if (openai) {
     try {
-      const openai = new OpenAI({
-        baseURL: "https://openrouter.ai/api/v1",
-        apiKey,
-        defaultHeaders: {
-          "HTTP-Referer": "https://github.com/Samrude1/Agentic-Architect",
-          "X-Title": "Agentic Architect",
-        },
-      });
 
       const systemPrompt = `You are a Principal Software Architect AI.
 Your task is to design a clear, scalable software architecture diagram based on the user's project requirements.

@@ -5,14 +5,11 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Database, LayoutGrid, Server, Zap } from "lucide-react";
 import type { Node, Edge } from "@xyflow/react";
-import { ArchitectureCanvas } from "@/components/architecture-canvas";
+import { LazyArchitectureCanvas } from "@/components/lazy-architecture-canvas";
 import { ChatSidebar } from "@/components/chat-sidebar";
 import { NodeInspector } from "@/components/node-inspector";
 import { ConfirmActionDialog } from "@/components/confirm-action-dialog";
 import { HomebasePathCard } from "@/components/workspace/homebase-path-card";
-import { Gate1SchemaTab } from "@/components/workspace/gate1-schema-tab";
-import { Gate2ApiTab } from "@/components/workspace/gate2-api-tab";
-import { Gate3UiTab } from "@/components/workspace/gate3-ui-tab";
 import { WorkspaceHeader } from "@/components/workspace/workspace-header";
 import { CompletionBanner } from "@/components/workspace/completion-banner";
 import { AgentWorkingHud } from "@/components/workspace/agent-working-hud";
@@ -45,6 +42,15 @@ import {
 } from "@/app/actions/codegen";
 import type { WorkspaceContext, GateCodeUpdatePayload } from "@/types/workspace-context";
 
+const Gate1SchemaTab = dynamic(() =>
+  import("@/components/workspace/gate1-schema-tab").then((m) => m.Gate1SchemaTab)
+);
+const Gate2ApiTab = dynamic(() =>
+  import("@/components/workspace/gate2-api-tab").then((m) => m.Gate2ApiTab)
+);
+const Gate3UiTab = dynamic(() =>
+  import("@/components/workspace/gate3-ui-tab").then((m) => m.Gate3UiTab)
+);
 const AuditModal = dynamic(() => import("@/components/audit-modal").then((m) => m.AuditModal));
 const EnvDialog = dynamic(() => import("@/components/env-dialog").then((m) => m.EnvDialog));
 const ExportModal = dynamic(() => import("@/components/export-modal").then((m) => m.ExportModal));
@@ -344,16 +350,16 @@ export function PlaygroundWorkspace({
     [currentProjectId]
   );
 
-  const handleSaveToDb = () => {
+  const handleSaveToDb = useCallback(() => {
     if (!currentProjectId) return;
     startTransition(async () => {
       await updateProjectArchitecture(currentProjectId, JSON.stringify({ nodes, edges }));
       setSavedSuccess(true);
       setTimeout(() => setSavedSuccess(false), 2500);
     });
-  };
+  }, [currentProjectId, nodes, edges]);
 
-  const handleCreateAndSaveProject = () => {
+  const handleCreateAndSaveProject = useCallback(() => {
     startTransition(async () => {
       const generatedName = initialPrompt
         ? initialPrompt.slice(0, 30).trim() + (initialPrompt.length > 30 ? "..." : "")
@@ -369,7 +375,7 @@ export function PlaygroundWorkspace({
       router.replace(`/playground?projectId=${newProject.id}`);
       setTimeout(() => setSavedSuccess(false), 2500);
     });
-  };
+  }, [initialPrompt, nodes, edges, router]);
 
   const handleSaveTargetPath = async () => {
     if (!currentProjectId) return;
@@ -428,7 +434,7 @@ export function PlaygroundWorkspace({
     }
   };
 
-  const handleOptimizationClick = () => {
+  const handleOptimizationClick = useCallback(() => {
     if (isOptimizing) return;
     const targetLabel = currentProjectName?.trim()
       ? `projektin ${currentProjectName.trim()}`
@@ -453,7 +459,11 @@ export function PlaygroundWorkspace({
         await executeOptimizationAudit();
       },
     });
-  };
+  }, [isOptimizing, currentProjectName, executeOptimizationAudit]);
+
+  const handleExportClick = useCallback(() => setIsExportModalOpen(true), []);
+  const handleHandoverClick = useCallback(() => setIsHandoverModalOpen(true), []);
+  const handleEnvClick = useCallback(() => setIsEnvDialogOpen(true), []);
 
   const confirmGateRegeneration = (
     hasDraft: boolean,
@@ -519,11 +529,11 @@ export function PlaygroundWorkspace({
         savedSuccess={savedSuccess}
         isOptimizing={isOptimizing}
         isAuditingSecurity={isAuditingSecurity}
-        onExportClick={() => setIsExportModalOpen(true)}
-        onHandoverClick={() => setIsHandoverModalOpen(true)}
+        onExportClick={handleExportClick}
+        onHandoverClick={handleHandoverClick}
         onSecurityCheck={handleSecurityClick}
         onOptimizationCheck={handleOptimizationClick}
-        onEnvClick={() => setIsEnvDialogOpen(true)}
+        onEnvClick={handleEnvClick}
         onSave={currentProjectId ? handleSaveToDb : handleCreateAndSaveProject}
       />
 
@@ -567,7 +577,7 @@ export function PlaygroundWorkspace({
                 </span>
               </div>
               <div className="flex-1 min-h-0 relative">
-                <ArchitectureCanvas
+                <LazyArchitectureCanvas
                   nodes={nodes}
                   edges={edges}
                   selectedNodeId={selectedNode?.id}

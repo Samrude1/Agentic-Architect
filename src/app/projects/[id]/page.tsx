@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getProjectById } from "@/app/actions/project";
-import { ArchitectureCanvas } from "@/components/architecture-canvas";
+import { LazyArchitectureCanvas } from "@/components/lazy-architecture-canvas";
 import { DeleteProjectButton } from "@/components/delete-project-button";
 import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </div>
 
       <div className="flex-1 min-h-0">
-        <ArchitectureCanvas
+        <LazyArchitectureCanvas
           projectId={project.id}
           projectPrompt={project.prompt}
           initialArchitecture={project.architecture}

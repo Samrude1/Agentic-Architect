@@ -18,4 +18,6 @@ model Project {
   targetPath   String?
   apiCode      String?
   uiCode       String?
+
+  @@index([createdAt])
 }

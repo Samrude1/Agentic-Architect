@@ -5,7 +5,7 @@ This document tracks verified implementation progress, active feature matrix, te
 ---
 
 ## 1. Executive Status
-- **Current State**: Phase 1 (Canvas), Data Gate 1 (Prisma SQLite Zero-Config), Data Gate 2 (Backend APIs), Data Gate 3 (UI Components & Master-Detail), Multi-Format Diagram Export (PNG, SVG, Mermaid.js), Quality Suite (Security & Optimize), Codebase Optimization Engine (Bloated Files > 1k lines & Spaghetti Detection), Smart Tech Stack & .env Inference, Confirmation Dialogs, Live Workspace Bridge (Ihminen ⟷ Agentti), Project Handover & Zero-Config Turnkey Packaging (.ZIP & Local Scaffolding with .env, types contract & 2-step setup, PulseDesk end-to-end verified) & Automated Testing Suite (72 Vitest tests) Complete
+- **Current State**: Phase 1 (Canvas), Data Gate 1 (Prisma SQLite Zero-Config), Data Gate 2 (Backend APIs), Data Gate 3 (UI Components & Master-Detail), Multi-Format Diagram Export (PNG, SVG, Mermaid.js), Quality Suite (Security & Optimize), Codebase Optimization Engine (Bloated Files > 1k lines & Spaghetti Detection), Smart Tech Stack & .env Inference, Confirmation Dialogs, Live Workspace Bridge (Ihminen ⟷ Agentti), Project Handover & Zero-Config Turnkey Packaging (.ZIP & Local Scaffolding with .env, types contract & 2-step setup, PulseDesk end-to-end verified), Core Web Vitals & Performance Tuning (`/app-perf`), & Automated Testing Suite (75 Vitest tests) Complete
 - **Estimated Completion**: 100% (Production Ready)
 - **Last Updated**: 2026-12-09
 - **Key Focus**:
@@ -23,7 +23,7 @@ This document tracks verified implementation progress, active feature matrix, te
   - Quality Suite: One-click "Security Check" (OWASP) and "Optimize Code" (Bloated files > 1,000 lines, spaghetti code, composite indexes, caching, memoization).
   - Confirmation Dialog ("Oletko varma?"): Prevents accidental background triggers or file overwrites.
   - Security & Path bounds validation enforced across filesystem writes.
-  - Vitest automated testing suite with 72 passing tests across 16 test files (0 failures, ~3.9s runtime).
+  - Vitest automated testing suite with 75 passing tests across 17 test files (0 failures, ~4.4s runtime).
 
 ---
 
@@ -46,7 +46,7 @@ This document tracks verified implementation progress, active feature matrix, te
 | **Safety / Confirmation** | `confirm-action-dialog.tsx` | 🟩 Complete | "Oletko varma?" confirmation gate before heavy actions/disk writes |
 | **Project CRUD** | `project.ts`, `delete-project-button.tsx` | 🟩 Complete | Save/load/delete projects in SQLite DB |
 | **Security & Paths** | `.env.local`, `codegen.ts`, `path-security.ts` | 🟩 Complete | API key isolated in `.env.local`, strict path bounds & scaffold validation |
-| **Automated Testing** | Vitest (`tests/unit/`) | 🟩 Complete | 72 unit & security tests passing across 16 test files |
+| **Automated Testing** | Vitest (`tests/unit/`) | 🟩 Complete | 75 unit & security tests passing across 17 test files |
 | **Workspace Modularization** | `workspace/*.tsx` | 🟩 Complete | Gate1/Gate2/Gate3 tab components & HomebasePathCard extracted |
 | **Live Workspace Bridge** | `chat-sidebar.tsx`, `/api/chat`, `workspace-context.ts` | 🟩 Complete | Bi-directional state & code updates (Ihminen ⟷ Agentti) |
 | **Topology & Graph Resilience**| `route.ts`, `playground-workspace.tsx` | 🟩 Complete | Full edge topology mapping, partial graph update merging & position guard |

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -52,7 +52,7 @@ export interface WorkspaceHeaderProps {
   onSave: () => void;
 }
 
-export function WorkspaceHeader({
+export const WorkspaceHeader = memo(function WorkspaceHeader({
   currentProjectId,
   currentProjectName,
   activeTab,
@@ -388,4 +388,4 @@ export function WorkspaceHeader({
       </div>
     </header>
   );
-}
+});

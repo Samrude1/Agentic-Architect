@@ -2,6 +2,23 @@
 
 Chronological record of architectural decisions, completed sprints, and development milestones.
 
+### 2026-12-09 (Part 2) — Core Web Vitals, Bundle Splitting & Query Performance (`/app-perf`)
+- **Code Splitting & Zero-CLS Lazy Loading**:
+  - Created [src/components/lazy-architecture-canvas.tsx](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/components/lazy-architecture-canvas.tsx) (`next/dynamic` with `ssr: false` and fixed `min-h-[450px]` skeleton) and updated `/playground` + `/projects/[id]` to eliminate SSR hydration mismatch and reduce initial JS payload.
+  - Dynamically imported `Gate1SchemaTab`, `Gate2ApiTab`, and `Gate3UiTab` in [src/components/playground-workspace.tsx](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/components/playground-workspace.tsx), and shifted `html-to-image` (`toPng` / `toSvg`) to on-demand `import()` inside [src/components/export-modal.tsx](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/components/export-modal.tsx).
+- **Rendering, INP & Font Optimization**:
+  - Added `display: "swap"` to `Geist_Mono` in [src/app/layout.tsx](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/app/layout.tsx).
+  - Wrapped `WorkspaceHeader`, `CodeViewer`, and `ChatMarkdown` in `React.memo` and stabilized header callbacks with `useCallback` to eliminate 60fps drag re-render cascades.
+- **TTFB, SQLite Indexing & Warm AI Client**:
+  - Added `@@index([createdAt])` on `Project` in [prisma/schema.prisma](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/prisma/schema.prisma) and narrowed `getProjects()` ([src/app/actions/project.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/app/actions/project.ts)) and `/playground` auto-resume query ([src/app/playground/page.tsx](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/app/playground/page.tsx)) via Prisma `select` projections.
+  - Created [src/lib/openrouter.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/lib/openrouter.ts) (`getOpenRouterClient()` keep-alive singleton) across `architecture-agent.ts`, `codegen.ts`, and `tech-stack.ts`.
+  - Enabled `compress: true`, `poweredByHeader: false`, `experimental.optimizePackageImports`, and production `/_next/static/*` cache headers in [next.config.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/next.config.ts).
+- **Verification**:
+  - Added [tests/unit/perf-optimizations.test.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/tests/unit/perf-optimizations.test.ts) (3 tests).
+  - `npx tsc --noEmit` (**0 errors**), `npm run lint` (**0 warnings**), `npx vitest run` (**75/75 tests across 17 files in 4.40s**), `npx prisma validate` (valid), and `npm run build` (**1.52s compile, 6/6 static pages in 921ms**).
+
+---
+
 ### 2026-12-09 — Codebase Optimization, Monolith Decomposition & Vitest Speedup (`/app-optimize`)
 - **DRY Canvas Topology Consolidation ([src/lib/canvas-topology.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/lib/canvas-topology.ts))**:
   - Centralized `sanitizeEdges`, `generateFallbackEdges`, and `mergeArchitectureNodes` into one pure module, eliminating duplicated edge-reconstruction and partial-merge logic across `playground-workspace.tsx`, `src/lib/chat/fallback-handlers.ts`, and `src/app/api/chat/route.ts`.

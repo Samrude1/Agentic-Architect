@@ -8,6 +8,13 @@ import { validateProjectTargetPath } from "@/lib/path-security";
 export async function getProjects() {
   return await prisma.project.findMany({
     orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      name: true,
+      status: true,
+      createdAt: true,
+      prompt: true,
+    },
   });
 }
 

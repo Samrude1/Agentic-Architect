@@ -21,7 +21,6 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { canvasToMermaid, downloadTextFile } from "@/lib/mermaid-export";
-import { toPng, toSvg } from "html-to-image";
 import { Node, Edge } from "@xyflow/react";
 
 interface ExportModalProps {
@@ -84,6 +83,7 @@ export function ExportModal({
         throw new Error("Kaavioelementtiä ei löydetty näytöltä. Varmista että Visuaalinen Kaavio -välilehti on auki.");
       }
 
+      const { toPng } = await import("html-to-image");
       const dataUrl = await toPng(flowElement, {
         backgroundColor: "#09090b",
         pixelRatio: 2,
@@ -120,6 +120,7 @@ export function ExportModal({
         throw new Error("Kaavioelementtiä ei löydetty näytöltä. Varmista että Visuaalinen Kaavio -välilehti on auki.");
       }
 
+      const { toSvg } = await import("html-to-image");
       const dataUrl = await toSvg(flowElement, {
         backgroundColor: "#09090b",
         filter: (node) => {

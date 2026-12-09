@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { memo, useMemo } from "react";
 import { CheckCircle2, ShieldAlert, Sparkles } from "lucide-react";
 
 interface ChatMarkdownProps {
@@ -11,7 +11,7 @@ interface ChatMarkdownProps {
  * Lightweight, robust, and elegant Markdown renderer tailored for AI Co-Pilot responses.
  * Formats headers, bullet lists, bold highlights, code tags, and action steps into clean modern UI.
  */
-export function ChatMarkdown({ content }: ChatMarkdownProps) {
+export const ChatMarkdown = memo(function ChatMarkdown({ content }: ChatMarkdownProps) {
   const renderedElements = useMemo(() => {
     if (!content) return null;
 
@@ -118,7 +118,7 @@ export function ChatMarkdown({ content }: ChatMarkdownProps) {
   }, [content]);
 
   return <div className="space-y-1">{renderedElements}</div>;
-}
+});
 
 /**
  * Formats inline bold text (**text**), backtick code (`code`), and key terms

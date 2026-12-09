@@ -1,6 +1,6 @@
 "use server";
 
-import OpenAI from "openai";
+import { getOpenRouterClient } from "@/lib/openrouter";
 import { writeProjectFileToDisk } from "@/app/actions/codegen";
 
 export interface EnvVariableSpec {
@@ -238,18 +238,10 @@ export async function inferTechStackAndEnv(
   prompt: string,
   architectureJson?: string
 ): Promise<TechStackProfile> {
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const openai = prompt.trim().length > 10 ? getOpenRouterClient() : null;
 
-  if (apiKey && !apiKey.includes("your-openrouter-key") && prompt.trim().length > 10) {
+  if (openai) {
     try {
-      const openai = new OpenAI({
-        baseURL: "https://openrouter.ai/api/v1",
-        apiKey,
-        defaultHeaders: {
-          "HTTP-Referer": "https://github.com/Samrude1/Agentic-Architect",
-          "X-Title": "Agentic Architect",
-        },
-      });
 
       const systemPrompt = `You are a Principal Software Architect.
 Analyze the user's project idea and recommend the leanest and most effective technology stack and environment variables.

@@ -44,14 +44,35 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  compress: true,
+  poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: ["lucide-react", "date-fns", "@xyflow/react"],
+  },
   async headers() {
-    return [
+    const rules = [
       {
         // Apply security headers to all routes
         source: "/(.*)",
         headers: securityHeaders,
       },
     ];
+
+    if (process.env.NODE_ENV === "production") {
+      rules.unshift({
+        // Immutable cache for public static image/font assets in production
+        source: "/:all*(svg|jpg|jpeg|png|webp|avif|ico|woff2)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      });
+    }
+
+    return rules;
   },
 };
 

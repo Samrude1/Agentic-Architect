@@ -2,8 +2,8 @@
 
 import fs from "fs";
 import path from "path";
-import OpenAI from "openai";
 import { prisma } from "@/lib/prisma";
+import { getOpenRouterClient } from "@/lib/openrouter";
 import {
   updateProjectPrismaSchema,
   updateProjectApiCode,
@@ -51,19 +51,11 @@ export async function generatePrismaSchemaForProject(
     }
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const openai = getOpenRouterClient();
   let generatedSchema = "";
 
-  if (apiKey && !apiKey.includes("your-openrouter-key")) {
+  if (openai) {
     try {
-      const openai = new OpenAI({
-        baseURL: "https://openrouter.ai/api/v1",
-        apiKey,
-        defaultHeaders: {
-          "HTTP-Referer": "https://github.com/Samrude1/Agentic-Architect",
-          "X-Title": "Agentic Architect",
-        },
-      });
 
       const systemPrompt = `You are a Principal Database Architect AI.
 Your task is to design a clean, production-ready Prisma schema (schema.prisma) based on the user's project requirements and architecture nodes.
@@ -150,19 +142,11 @@ export async function generateApiRoutesForProject(
     }
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const openai = getOpenRouterClient();
   let generatedCode = "";
 
-  if (apiKey && !apiKey.includes("your-openrouter-key")) {
+  if (openai) {
     try {
-      const openai = new OpenAI({
-        baseURL: "https://openrouter.ai/api/v1",
-        apiKey,
-        defaultHeaders: {
-          "HTTP-Referer": "https://github.com/Samrude1/Agentic-Architect",
-          "X-Title": "Agentic Architect",
-        },
-      });
 
       const systemPrompt = `You are a Principal Backend Architect AI.
 Your task is to generate production-ready Next.js App Router Route Handlers and Server Actions based on the project requirements, architecture diagram nodes, and Prisma database schema.
@@ -244,19 +228,11 @@ export async function generateUiComponentsForProject(
     }
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const openai = getOpenRouterClient();
   let generatedCode = "";
 
-  if (apiKey && !apiKey.includes("your-openrouter-key")) {
+  if (openai) {
     try {
-      const openai = new OpenAI({
-        baseURL: "https://openrouter.ai/api/v1",
-        apiKey,
-        defaultHeaders: {
-          "HTTP-Referer": "https://github.com/Samrude1/Agentic-Architect",
-          "X-Title": "Agentic Architect",
-        },
-      });
 
       const typesContract = await generateTypeScriptContracts({
         prismaSchema: prismaSchema || undefined,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import { Copy, Check, FileCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -11,7 +11,7 @@ interface CodeViewerProps {
   badge?: string;
 }
 
-export function CodeViewer({
+export const CodeViewer = memo(function CodeViewer({
   code,
   filename = "prisma/schema.prisma",
   badge = "Data Gate 1 • English",
@@ -66,4 +66,4 @@ export function CodeViewer({
       </div>
     </div>
   );
-}
+});
