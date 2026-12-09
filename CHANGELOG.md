@@ -17,6 +17,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Team collaboration via shared project links
 - Cloud deployment packaging (Vercel / Railway)
 
+## [1.5.0] - 2026-12-09
+
+> **Architecture Modularization, Core Web Vitals Tuning, Chat Isolation & Native Folder Picker** — Monolith decomposition (`playground-workspace.tsx`, `audit.ts`, `handover.ts`), lazy-loaded canvas & gate tabs, `node` Vitest speedup, project-isolated Co-Pilot routing, and one-click OS Explorer folder selection.
+
+### Added
+- **Native OS Folder Picker (`src/app/actions/folder-picker.ts`, `homebase-path-card.tsx`)**: Added an Explorer folder button next to the Homebase path input launching `FolderBrowserDialog` (Windows), `osascript` (macOS), or `zenity` (Linux) with `validateProjectTargetPath` security checks and auto-save.
+- **Lazy Canvas & Keep-Alive OpenRouter Singleton (`lazy-architecture-canvas.tsx`, `src/lib/openrouter.ts`)**: Client-only `ssr: false` React Flow wrapper with fixed-height skeleton, plus shared `getOpenRouterClient()` singleton.
+- **New Test Suites**: Added `remediation-templates.test.ts`, `canvas-topology.test.ts`, `perf-optimizations.test.ts`, `chat-isolation.test.ts`, and `folder-picker.test.ts` (83/83 tests passing across 19 files).
+
+### Changed
+- **Monolith Decomposition (`/app-optimize`)**: Extracted `WorkspaceStatusBanners`, `useWorkspaceAudits`, `useDiskDiffWriter`, `canvas-topology.ts`, `audit-engines.ts`, `audit-markdown.ts`, and `scaffold-templates.ts`.
+- **Performance (`/app-perf`)**: Dynamically loaded Gate 1–3 tabs and `html-to-image`, wrapped `WorkspaceHeader`/`CodeViewer`/`ChatMarkdown` in `React.memo`, added `display: "swap"` to `Geist_Mono`, indexed `Project.createdAt`, narrowed `getProjects()` via `select`, and switched Vitest default environment to `node` (~4.4s runtime).
+
+### Fixed
+- **Chat Co-Pilot Cross-Project Hijack**: Removed pre-LLM `isArchitectureQuery` keyword interception in `/api/chat/route.ts`, purged hardcoded PulseDesk references from offline fallback handlers, and added `mode: "replace"` + `pruneDanglingEdges` for clean node swaps and removals.
+- **Remediation Template Consistency**: Aligned `PATCHED_PRISMA_SCHEMA` and `OPTIMIZED_PRISMA_SCHEMA` to Zero-Config SQLite (`provider = "sqlite"`) and added Master-Detail modal parity.
+
 ## [1.4.1] - 2026-10-17
 
 > **Zero-Config Turnkey Execution & Post-Mortem Hardening** — SQLite zero-config defaults, pre-bundled active `.env`, automated Prisma-to-TypeScript contract generation (`src/types/index.ts`), strict UI import rules forbidding phantom modules, and 2-step setup (`npm install && npm run setup`).

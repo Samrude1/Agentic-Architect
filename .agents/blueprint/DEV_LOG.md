@@ -2,6 +2,20 @@
 
 Chronological record of architectural decisions, completed sprints, and development milestones.
 
+### 2026-12-09 (Part 3) — Chat Project Isolation Fix & Native OS Folder Picker (`/app-debug`, `/save`)
+- **Chat Co-Pilot Project Isolation ([src/app/api/chat/route.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/app/api/chat/route.ts), [src/lib/chat/fallback-handlers.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/lib/chat/fallback-handlers.ts), [src/lib/canvas-topology.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/lib/canvas-topology.ts))**:
+  - Removed the pre-LLM `isArchitectureQuery` keyword hijack and hardcoded PulseDesk responses so new/unsaved projects route cleanly to OpenRouter (or a project-aware offline fallback).
+  - Added `replace` mode to `mergeArchitectureNodes`, `pruneDanglingEdges`, and `key={project?.id || promptParam || "new"}` on `<PlaygroundWorkspace>`.
+  - Added 4 regression tests in [tests/unit/chat-isolation.test.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/tests/unit/chat-isolation.test.ts).
+- **Native OS Folder Picker ([src/app/actions/folder-picker.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/app/actions/folder-picker.ts), [src/components/workspace/homebase-path-card.tsx](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/components/workspace/homebase-path-card.tsx))**:
+  - Added an Explorer folder button next to the Homebase path input launching `FolderBrowserDialog` (Windows) / `osascript` (macOS) / `zenity` (Linux) with `validateProjectTargetPath` validation and auto-save.
+  - Added 4 unit tests in [tests/unit/folder-picker.test.ts](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/tests/unit/folder-picker.test.ts).
+- **End-to-End Verification**:
+  - Tested a fresh Todo/ticket-tracking app end-to-end and confirmed clean UI and working fullstack output.
+  - `npx tsc --noEmit` (**0 errors**), `npm run lint` (**0 warnings**), `npx vitest run` (**83/83 tests across 19 files**).
+
+---
+
 ### 2026-12-09 (Part 2) — Core Web Vitals, Bundle Splitting & Query Performance (`/app-perf`)
 - **Code Splitting & Zero-CLS Lazy Loading**:
   - Created [src/components/lazy-architecture-canvas.tsx](file:///c:/Users/samru/DEVELOPER/PROJECTS/Fullstack-developer/src/components/lazy-architecture-canvas.tsx) (`next/dynamic` with `ssr: false` and fixed `min-h-[450px]` skeleton) and updated `/playground` + `/projects/[id]` to eliminate SSR hydration mismatch and reduce initial JS payload.

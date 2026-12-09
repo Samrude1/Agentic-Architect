@@ -4,7 +4,7 @@
 [![Status](https://img.shields.io/badge/Status-Production--Ready%20Architecture-emerald.svg)](https://github.com/Samrude1/Agentic-Architect)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue.svg)](https://www.typescriptlang.org/)
-[![Tests](https://img.shields.io/badge/Tests-64%20Passing%20(100%25)-brightgreen.svg)](./tests/)
+[![Tests](https://img.shields.io/badge/Tests-83%20Passing%20(100%25)-brightgreen.svg)](./tests/)
 [![Security](https://img.shields.io/badge/Security-OWASP%20Grade%20A-brightgreen.svg)](./.agents/blueprint/SECURITY_AUDIT.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
@@ -51,6 +51,7 @@
 - **🔒 Path Sandboxing & Bounds Security**: Enforced server-side path allowlists, canonical containment checks, validated audit cache IDs (`resolveSafeAuditCachePath`), and strict `/api/chat` JSON/payload validation prevent path traversal and malformed-input attacks beyond the user's selected Homebase directory.
 - **📤 Multi-Format Diagram Export**: One-click export of the canvas to PNG (2× retina), SVG vector, and Mermaid.js markdown (`.mmd` / `.md`).
 - **🔒 Quality Suite**: Built-in one-click OWASP Security Check and Code Optimization audit with an interactive scorecard modal.
+- **📁 Native OS Folder Picker**: One-click Explorer (Windows), Finder (macOS), or Zenity (Linux) folder browser right next to the Project Homebase input — select a target folder with the mouse and auto-save with path-security validation.
 - **💾 Project Persistence & Auto-Resume**: Save, load, and manage architecture sessions in a local SQLite database. Seamlessly resumes your active project upon refresh or reload.
 
 ---
@@ -133,7 +134,7 @@ Ensure the following are installed on your local machine:
 | `build` | `npm run build` | Produces optimized production build |
 | `start` | `npm run start` | Runs the production server locally |
 | `lint` | `npm run lint` | Runs ESLint static analysis across the codebase |
-| `test` | `npm run test` | Runs Vitest unit & security test suite (64 tests, 14 suites, 100% passing) |
+| `test` | `npm run test` | Runs Vitest unit & security test suite (83 tests, 19 suites, 100% passing) |
 | `test:watch` | `npm run test:watch` | Runs Vitest in interactive watch mode |
 
 ---
@@ -183,7 +184,7 @@ For deployment runbooks, emergency rollback procedures, and secret rotation step
 | **Data Gate 1: Prisma DB Schema** | 🟢 Stable | Schema generation, relations & sandboxed disk writer |
 | **Data Gate 2: Next.js API Routes** | 🟢 Stable | Type-safe Route Handlers & Zod validation generation |
 | **Data Gate 3: React 19 UI Dashboards** | 🟢 Stable | Feature dashboard components with Tailwind CSS |
-| **Dogfooding & Quality Harness** | 🟢 Stable | 64/64 Vitest tests (14 suites) passing, OWASP Grade A (95/100) |
+| **Dogfooding & Quality Harness** | 🟢 Stable | 83/83 Vitest tests (19 suites) passing, OWASP Grade A (95/100) |
 | **Automated End-to-End Tests** | ⚪ Planned | Full Playwright autonomous agent-in-the-loop repair cycle |
 
 ---
