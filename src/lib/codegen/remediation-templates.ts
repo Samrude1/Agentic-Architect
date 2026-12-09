@@ -430,7 +430,7 @@ const INITIAL_TICKETS: Ticket[] = [
   },
 ];
 
-export default function PulseDeskDashboard() {
+export default function FeatureDashboard() {
   const [tickets, setTickets] = useState<Ticket[]>(INITIAL_TICKETS);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
@@ -501,7 +501,7 @@ export default function PulseDeskDashboard() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight text-white">PulseDesk</h1>
+              <h1 className="text-2xl font-bold tracking-tight text-white">Workspace Dashboard</h1>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <Zap className="w-3 h-3" /> Optimoitu
               </span>

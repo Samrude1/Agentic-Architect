@@ -2,7 +2,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { streamText, tool, isStepCount } from "ai";
 import { z } from "zod";
 import { WorkspaceContext } from "@/types/workspace-context";
-import { mergeArchitectureNodes, sanitizeEdges } from "@/lib/canvas-topology";
+import { mergeArchitectureNodes, sanitizeEdges, pruneDanglingEdges } from "@/lib/canvas-topology";
 import {
   PATCHED_PRISMA_SCHEMA,
   PATCHED_API_CODE,
@@ -14,7 +14,6 @@ import {
   buildSecureArchitecture,
   buildOptimizedArchitecture,
   handleDeterministicSecurityRemediation,
-  handleArchitectureTopologyDebrief,
   handleDeterministicCodeOptimization,
   handleOptimizationAnalysis,
   respondWithSmartFallback,
@@ -72,6 +71,7 @@ const edgeSchema = z
 const architectureSchema = z.object({
   nodes: z.array(nodeSchema),
   edges: z.array(edgeSchema),
+  mode: z.enum(["replace", "merge"]).optional().default("replace"),
 });
 
 const updateGateCodeSchema = z.object({
@@ -163,17 +163,6 @@ export async function POST(req: Request) {
     p.includes("paisuneet tiedostot") ||
     p.includes("analysoi koodipohja");
 
-  const isArchitectureQuery =
-    p.includes("database") ||
-    p.includes("tietokanta") ||
-    p.includes("postgres") ||
-    p.includes("node") ||
-    p.includes("solmu") ||
-    p.includes("kaavio") ||
-    p.includes("arkkitehtuuri") ||
-    p.includes("oikein") ||
-    p.includes("onko");
-
   // Deterministiset studiotason rutiinit suoritetaan AINA ensisijaisesti
   // Tämä takaa 100% täydellisen ja laadukkaan koodin sekä estää LLM:n epämääräiset "/* lähtötilanne */" -placeholderit.
   if (isSecurityRemediation) {
@@ -186,10 +175,6 @@ export async function POST(req: Request) {
 
   if (isOptimizationAnalysis) {
     return handleOptimizationAnalysis(workspaceContext);
-  }
-
-  if (isArchitectureQuery && workspaceContext?.nodes && workspaceContext.nodes.length > 0) {
-    return handleArchitectureTopologyDebrief(lastUserMessage, workspaceContext);
   }
 
   const apiKey = process.env.OPENROUTER_API_KEY;
@@ -268,35 +253,28 @@ Toimit kehittäjän proaktiivisena ja asiantuntevana työparina: kehittäjä tek
 ${contextSection}
 
 TÄRKEIMMÄT TOIMINTAOHJEET JA TIETOISUUS ARKKITEHTUURISTA:
-1. OLE AINA TILANTEEN TASALLA:
-   - Tunnet työtilan kankaan ja arkkitehtuurin reaaliaikaisesti yllä olevasta kontekstista. Tiedät tarkalleen kankaan solmut, niiden teknologiat ja yhteydet toisiinsa.
-   - ÄLÄ KOSKAAN vastaa passiivisesti tai kysele geneerisesti "Voitko tarkentaa mitä tietokantoja tarvitset ja mihin tarkoitukseen?".
-   - Kun käyttäjä kysyy arkkitehtuurista (esim. "onko 2 tai 3 tietokantaa oikein?", "onko tämä oikein?"):
-     * Analysoi suoraan nykyinen kankaan rakenne ja yhteydet.
-     * Tyypillisessä modernissa fullstack-sovelluksessa (kuten PulseDesk) tarvitaan vain YKSI pääasiallinen relaatiotietokanta (PostgreSQL) sovellusdatalle ja käyttäjätiedoille.
-     * Muut alakerroksen solmut ovat tyypillisesti välimuisti/jono (Redis Cache & Queue) nopeille hauille ja tausta-ajoille, sekä ulkoiset rajapinnat/webhookit (External Webhooks & APIs).
-     * Jos kankaalla on useampi solmu samalla nimellä (kuten useampi PostgreSQL-solmu), selitä suoraan mistä se johtui ja mikä niiden todellinen rooli kuuluu olla kytkentöjensä perusteella.
-     * Tarjoa konkreettinen ratkaisu tai kutsu heti työkalua "update_architecture" korjaamaan ja siistimään solmujen nimet ja roolit kankaalle.
+1. PROJEKTIKOHTAINEN TARKKUUS (EI RISTIINSEKOITTUMISTA):
+   - Käsittele JOKAISTA projektia täysin itsenäisesti yllä olevan kontekstin (\`projectName\`, \`nodes\`, \`edges\`) pohjalta.
+   - ÄLÄ KOSKAAN viittaa muihin projekteihin (kuten PulseDesk), jos ne eivät ole yllä olevan kontekstin aktiivinen projekti!
+   - ÄLÄ KOSKAAN keksi olemattomia solmuja (esim. Solmu 6/7/8, Redis tai Webhooks), jos niitä ei ole tämän projektin kankaalla tai käyttäjä ei ole niitä pyytänyt.
+   - Kun käyttäjä pyytää muokkaamaan arkkitehtuuria — esimerkiksi vaihtamaan tietokannan lokaaliin tietokantaan (SQLite / LocalStorage), poistamaan autentikoinnin, tai lisäämään/poistamaan komponentteja — kutsu HETI työkalua \`update_architecture\` (\`mode: "replace"\`) ja anna päivitetty \`nodes\`- ja \`edges\`-lista kokonaisuudessaan (ilman poistettuja solmuja tai niihin osoittavia katkenneita yhteyksiä).
+   - Käytä \`mode: "merge"\` VAIN silloin, kun päivität yksittäisen olemassa olevan solmun kuvausta tai teknologiaa poistamatta muita solmuja.
 
 2. KOODIN OPTIMOINTI, SPAGETTIKOODI JA PAISUNEET TIEDOSTOT (BLOATED FILES):
    - Kun käyttäjä pyytää koodin optimointia tai spagettikoodin ja bloated files -analyysiä:
-     * Vaihe 1 (Analyysi & ehdotus): Tee selkeä visuaalinen analyysi koodipohjasta ja työtilan Gateista. Tuo esiin:
-       1) Terveysindeksi ja arvosana (nykyinen 80/B -> tavoite 95/A).
-       2) Paisuneet tiedostot (Bloated files): esim. Gate 3 dashboard.tsx yhdistää suodatuksen, tilat ja modaalit ilman renderöintisuojaa.
-       3) Spagettikoodi: tilasiirtymät ja logiikka hajallaan, välimuisti (Redis Cache & Queue) hyödyntämättä API-reiteissä.
-       4) Tietokannan ja välimuistin pullonkaulat: puuttuvat yhdistelmäindeksit (@@index([userId, status])), puuttuva revalidatePath / Cache-Control API:ssa.
+     * Vaihe 1 (Analyysi & ehdotus): Tee selkeä visuaalinen analyysi nykyisen projektin koodipohjasta ja työtilan Gateista.
      * Esitä konkreettiset parannusehdotukset ja kysy vahvistus käyttäjältä: "Haluatko että toteutan nämä optimoinnit suoraan työtilaan (Gatet 1–3)?"
      * Vaihe 2 (Toteutus): Kun käyttäjä hyväksyy tai pyytää suoraan toteuttamaan, kutsu työkalua "apply_code_optimization" viedäksesi optimoidut koodit ja kaavion työtilaan!
 
 3. TYÖKALUJEN KÄYTTÖ:
+   - "update_architecture": Kun arkkitehtuuria tulee päivittää, vaihtaa tietokantaa, poistaa solmuja (esim. autentikointi) tai lisätä uusia komponentteja.
    - "apply_security_remediation": Kun käyttäjä pyytää tietoturvakorjausta tai OWASP-suositusten toteutusta.
    - "apply_code_optimization": Kun käyttäjä pyytää koodin ja arkkitehtuurin suorituskykyoptimointia.
-   - "update_architecture": Kun arkkitehtuuria tulee päivittää, korjata duplikaatteja tai lisätä uusia solmuja.
    - "update_gate_code": Kun käyttäjä haluaa muokata yksittäistä Gate 1 (Prisma), Gate 2 (API) tai Gate 3 (UI) koodia.
 
 4. VIESTINTÄTYYLI:
-   - Vastaa selkeästi, tyylikkäästi, itsevarmasti ja ammattimaisesti suomeksi.
-   - Käytä selkeitä otsikoita, taulukoita, listoja ja lihavointeja.`;
+   - Vastaa selkeästi, ytimekkäästi ja ammattimaisesti suomeksi.
+   - Käytä selkeitä otsikoita, listoja ja lihavointeja.`;
 
     // Real AI SDK Tools using standard inputSchema
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -338,18 +316,27 @@ TÄRKEIMMÄT TOIMINTAOHJEET JA TIETOISUUS ARKKITEHTUURISTA:
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const updateArchitectureTool: any = tool({
-      description: "Päivittää arkkitehtuurikaavion solmut ja yhteydet kankaalle. HUOM: Sisällytä aina koko kaavio tai vähintään säilytä nykyiset solmut, älä koskaan poista muita solmuja vahingossa.",
+      description:
+        "Päivittää arkkitehtuurikaavion solmut ja yhteydet kankaalle. Käytä mode='replace' (oletus), kun lisäät, vaihdat tai poistat solmuja; käytä mode='merge' vain yksittäisen solmun rikastamiseen.",
       inputSchema: architectureSchema,
       execute: async (args: z.infer<typeof architectureSchema>) => {
         const currentNodes = workspaceContext?.nodes || [];
-        const finalNodes = mergeArchitectureNodes(currentNodes, args.nodes as never);
-        const sanitizedEdges = sanitizeEdges(
-          (args.edges && args.edges.length > 0 ? args.edges : workspaceContext?.edges || []) as never
-        );
+        const shouldReplace =
+          args.mode !== "merge" && !(currentNodes.length > 2 && args.nodes.length === 1);
+        const finalNodes = mergeArchitectureNodes(currentNodes, args.nodes as never, {
+          replace: shouldReplace,
+        });
+        const rawEdges = shouldReplace
+          ? args.edges || []
+          : args.edges && args.edges.length > 0
+          ? args.edges
+          : workspaceContext?.edges || [];
+        const sanitizedEdges = pruneDanglingEdges(sanitizeEdges(rawEdges as never), finalNodes);
         return {
           success: true,
           nodes: finalNodes,
           edges: sanitizedEdges,
+          replace: shouldReplace,
         };
       },
     } as never);

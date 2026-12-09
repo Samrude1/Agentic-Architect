@@ -31,7 +31,7 @@ interface ChatSidebarProps {
   hasExistingArchitecture?: boolean;
   externalPrompt?: string | null;
   onClearExternalPrompt?: () => void;
-  onArchitectureUpdate: (data: { nodes: Node[]; edges: Edge[] }) => void;
+  onArchitectureUpdate: (data: { nodes: Node[]; edges: Edge[]; replace?: boolean; mode?: "replace" | "merge" }) => void;
   workspaceContext?: WorkspaceContext;
   onCodeUpdate?: (data: GateCodeUpdatePayload) => void;
 }

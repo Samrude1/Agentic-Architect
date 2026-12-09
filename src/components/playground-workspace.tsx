@@ -24,6 +24,7 @@ import {
   sanitizeEdges,
   generateFallbackEdges,
   mergeArchitectureNodes,
+  pruneDanglingEdges,
 } from "@/lib/canvas-topology";
 import { inferTechStackAndEnv, type TechStackProfile } from "@/app/actions/tech-stack";
 import {
@@ -243,13 +244,23 @@ export function PlaygroundWorkspace({
   }, [initialPrompt, initialNodes.length]);
 
   const handleArchitectureUpdate = useCallback(
-    (data: { nodes: Node[]; edges: Edge[] }) => {
+    (data: { nodes: Node[]; edges: Edge[]; replace?: boolean; mode?: "replace" | "merge" }) => {
       if (!data || !data.nodes || data.nodes.length === 0) return;
 
-      const resolvedNodes = mergeArchitectureNodes(nodes, data.nodes);
-      const rawEdges = data.edges && data.edges.length > 0 ? data.edges : edges;
-      const sanitized = sanitizeEdges(rawEdges);
-      const resolvedEdges = sanitized.length > 0 ? sanitized : generateFallbackEdges(resolvedNodes);
+      const shouldReplace = data.replace === true || data.mode === "replace";
+      const resolvedNodes = mergeArchitectureNodes(nodes, data.nodes, { replace: shouldReplace });
+      const rawEdges = shouldReplace
+        ? data.edges || []
+        : data.edges && data.edges.length > 0
+        ? data.edges
+        : edges;
+      const sanitized = pruneDanglingEdges(sanitizeEdges(rawEdges), resolvedNodes);
+      const resolvedEdges =
+        sanitized.length > 0
+          ? sanitized
+          : shouldReplace && data.edges && data.edges.length === 0
+          ? []
+          : generateFallbackEdges(resolvedNodes);
 
       setNodes(resolvedNodes);
       setEdges(resolvedEdges);

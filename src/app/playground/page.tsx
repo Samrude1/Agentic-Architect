@@ -45,6 +45,7 @@ export default async function PlaygroundPage({ searchParams }: PlaygroundPagePro
 
   return (
     <PlaygroundWorkspace
+      key={project?.id || promptParam || "new"}
       projectId={project?.id}
       projectName={project?.name}
       initialPrompt={project?.prompt || promptParam}

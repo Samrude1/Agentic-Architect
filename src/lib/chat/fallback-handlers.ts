@@ -1,7 +1,7 @@
 import { createUIMessageStream, createUIMessageStreamResponse } from "ai";
 import { generateSmartPromptArchitecture } from "@/agents/architecture-agent";
 import { WorkspaceContext } from "@/types/workspace-context";
-import { sanitizeEdges, generateFallbackEdges } from "@/lib/canvas-topology";
+import { sanitizeEdges, generateFallbackEdges, pruneDanglingEdges } from "@/lib/canvas-topology";
 import {
   PATCHED_PRISMA_SCHEMA,
   PATCHED_API_CODE,
@@ -233,98 +233,173 @@ Työtilasi yläreunaan on ilmestynyt ilmoitusbanneri. Voit siirtyä **Gate 1** j
 export function handleArchitectureTopologyDebrief(prompt: string, workspaceContext?: WorkspaceContext) {
   const currentNodes = workspaceContext?.nodes || [];
   const currentEdges = workspaceContext?.edges || [];
+  const projectLabel = workspaceContext?.projectName?.trim() || "Nykyinen projekti";
+  const p = prompt.toLowerCase();
 
-  // Sanitize nodes to ensure correct distinct roles (prevent duplicate PostgreSQL databases)
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const sanitizedNodes = currentNodes.map((n: any) => {
-    const label = (n.data?.label || "").toLowerCase();
-    const tech = (n.data?.tech || "").toLowerCase();
+  let updatedNodes = [...currentNodes];
+  const appliedChanges: string[] = [];
 
-    // Node 7 or cache
-    if (n.id === "7" || n.id === "db-cache" || label.includes("cache") || label.includes("redis") || tech.includes("redis")) {
+  const wantsRemove =
+    p.includes("poista") || p.includes("ilman") || p.includes("remove") || p.includes("jätä pois");
+  const wantsAuthRemoved =
+    wantsRemove && (p.includes("aut") || p.includes("auth") || p.includes("kirjaut"));
+  const wantsCacheRemoved =
+    wantsRemove && (p.includes("redis") || p.includes("välimuist") || p.includes("cache"));
+  const wantsWebhookRemoved = wantsRemove && p.includes("webhook");
+
+  if (wantsAuthRemoved) {
+    const beforeCount = updatedNodes.length;
+    updatedNodes = updatedNodes.filter((n) => {
+      const label = String(n.data?.label || "").toLowerCase();
+      const tech = String(n.data?.tech || "").toLowerCase();
+      return !(
+        n.id === "auth-service" ||
+        label.includes("auth") ||
+        label.includes("tunnist") ||
+        tech.includes("nextauth") ||
+        tech.includes("clerk")
+      );
+    });
+    if (updatedNodes.length < beforeCount) {
+      appliedChanges.push("Poistettu **Autentikointi / Auth**-komponentti ja siihen liitetyt yhteydet.");
+    }
+  }
+
+  if (wantsCacheRemoved) {
+    const beforeCount = updatedNodes.length;
+    updatedNodes = updatedNodes.filter((n) => {
+      const label = String(n.data?.label || "").toLowerCase();
+      const tech = String(n.data?.tech || "").toLowerCase();
+      return !(label.includes("redis") || label.includes("cache") || tech.includes("redis"));
+    });
+    if (updatedNodes.length < beforeCount) {
+      appliedChanges.push("Poistettu **Välimuisti (Redis)** -solmu.");
+    }
+  }
+
+  if (wantsWebhookRemoved) {
+    const beforeCount = updatedNodes.length;
+    updatedNodes = updatedNodes.filter((n) => {
+      const label = String(n.data?.label || "").toLowerCase();
+      return !label.includes("webhook");
+    });
+    if (updatedNodes.length < beforeCount) {
+      appliedChanges.push("Poistettu **Webhook**-solmu.");
+    }
+  }
+
+  const wantsSwap =
+    p.includes("vaihda") ||
+    p.includes("käytä") ||
+    p.includes("ota") ||
+    p.includes("muuta") ||
+    p.includes("korvaa") ||
+    p.includes("siirry");
+  const wantsLocalStorage = p.includes("localstorage") || p.includes("selaimen muisti");
+  const wantsLocalDb =
+    p.includes("lokaal") ||
+    p.includes("sqlite") ||
+    p.includes("helppo") ||
+    p.includes("kevyt") ||
+    p.includes("paikall");
+
+  if (wantsSwap && (wantsLocalDb || wantsLocalStorage)) {
+    let swappedDb = false;
+    updatedNodes = updatedNodes.map((n) => {
+      const label = String(n.data?.label || "").toLowerCase();
+      const tech = String(n.data?.tech || "").toLowerCase();
+      const isDbNode =
+        label.includes("mongo") ||
+        label.includes("postgres") ||
+        label.includes("mysql") ||
+        label.includes("database") ||
+        label.includes("tietokanta") ||
+        label.includes("sqlite") ||
+        tech.includes("mongo") ||
+        tech.includes("database") ||
+        tech.includes("postgres") ||
+        n.type === "output";
+
+      if (!isDbNode || swappedDb) return n;
+      swappedDb = true;
+
+      if (wantsLocalStorage) {
+        return {
+          ...n,
+          data: {
+            ...n.data,
+            label: "Browser LocalStorage",
+            tech: "LocalStorage / Client State",
+            description: "Kevyt selaimen paikallinen tallennus ilman palvelintietokantaa",
+          },
+        };
+      }
+
       return {
         ...n,
         data: {
           ...n.data,
-          label: "Redis Cache & Queue",
-          tech: "Redis / Upstash",
-          description: "Nopea välimuisti istunnoille ja AI-analyysin suorituksille",
+          label: "SQLite Local Database",
+          tech: "SQLite / Prisma",
+          description: "Kevyt paikallinen tiedostotietokanta (file:./dev.db) ilman erillistä tietokantapalvelinta",
         },
       };
+    });
+
+    if (swappedDb) {
+      appliedChanges.push(
+        wantsLocalStorage
+          ? "Vaihdettu tallennusratkaisuksi **Browser LocalStorage**."
+          : "Vaihdettu tietokannaksi kevyt **SQLite Local Database** (`file:./dev.db`)."
+      );
     }
+  }
 
-    // Node 8 or external webhooks
-    if (n.id === "8" || label.includes("webhook") || label.includes("external") || tech.includes("slack") || tech.includes("resend") || tech.includes("github")) {
-      return {
-        ...n,
-        data: {
-          ...n.data,
-          label: "External Webhooks & APIs",
-          tech: "Slack / GitHub / Resend",
-          description: "Ilmoituspalvelun ulkoiset integraatiot ja webhookit",
-        },
-      };
-    }
+  const updatedEdges = pruneDanglingEdges(currentEdges, updatedNodes);
+  const didModify = appliedChanges.length > 0;
 
-    // Node 6 or primary db
-    if (n.id === "6" || n.id === "db-main" || label.includes("postgresql") || label.includes("database") || label.includes("tietokanta") || label.includes("sqlite")) {
-      return {
-        ...n,
-        data: {
-          ...n.data,
-          label: "PostgreSQL Database",
-          tech: "PostgreSQL",
-          description: "Tuotantotietokanta käyttäjille, rooleille ja sovellusdatalle",
-        },
-      };
-    }
+  const nodesSummaryList = updatedNodes
+    .map((n) => `- **${String(n.data?.label || n.id)}** (${String(n.data?.tech || "Komponentti")})`)
+    .join("\n");
 
-    return n;
-  });
+  const responseText = didModify
+    ? `✅ **Arkkitehtuurikaavio päivitetty projektille ${projectLabel}!**
 
-  const responseText = `🏛️ **Arkkitehtuurianalyysi: Kankaan tietokanta- ja infrastruktuurisolmut**
+Suoritetut muutokset nykyiseen kaavioon:
+${appliedChanges.map((c) => `- ${c}`).join("\n")}
 
-Olen analysoinut työtilasi arkkitehtuurin ja kankaan solmujen todelliset kytkennät:
+**Päivitetyt komponentit (${updatedNodes.length} kpl):**
+${nodesSummaryList || "- Ei komponentteja"}`
+    : `🏛️ **Arkkitehtuurikatsaus: ${projectLabel}**
 
-### Onko useampi PostgreSQL Database -solmu oikein?
-**Vastaus:** **Ei ole tarpeen eikä suositeltavaa.** 
-PulseDesk-sovelluksessa (kuten useimmissa moderneissa fullstack-sovelluksissa) tarvitaan vain **yksi** ensisijainen PostgreSQL-relaatiotietokanta. 
+Tarkastelin tämän työtilan nykyistä kaaviota (**${updatedNodes.length}** komponenttia, **${updatedEdges.length}** yhteyttä):
 
-Infrastruktuurikerroksen kolmella solmulla on toisistaan täysin eriävät roolit ja kytkennät:
-1. 🗄️ **PostgreSQL Database** *(Solmu 6)*
-   - **Kytkennät:** Auth Service & Feedback Service
-   - **Rooli:** Sovelluksen ensisijainen relaatiotietokanta (Prisma ORM), johon tallennetaan käyttäjät, istunnot ja tikettidata.
-2. ⚡ **Redis Cache & Queue** *(Solmu 7)*
-   - **Kytkennät:** AI Analysis Service
-   - **Rooli:** In-memory -välimuisti ja suoritusjono AI-analyysin tuloksille. *Tämä ei ole relaatiotietokanta.*
-3. 🌐 **External Webhooks & APIs** *(Solmu 8)*
-   - **Kytkennät:** Notification Service
-   - **Rooli:** Ulkoiset integraatiokanavat (Slack, GitHub, sähköpostit). *Tämä on ulkoinen rajapinta, ei tietokanta.*
+${nodesSummaryList || "- Kaaviossa ei ole vielä komponentteja."}
 
-### Mistä tilanne johtui?
-Aiemmassa tietoturvapäivityksessä kaikki alimman tason (y = 500) solmut saivat automaatiossa vahingossa saman PostgreSQL-nimikkeen.
-
-✅ **Kaavio päivitetty:** Olen korjannut kankaan solmut vastaamaan niiden todellisia arkkitehtuurirooleja (PostgreSQL, Redis Cache ja External Webhooks).`;
+Voit pyytää minua lisäämään, vaihtamaan tai poistamaan minkä tahansa solmun tästä kaaviosta (esim. *"vaihda tietokanta SQLiteen"* tai *"poista autentikointi"*).`;
 
   const updatedGraph = {
-    nodes: sanitizedNodes,
-    edges: currentEdges,
+    nodes: updatedNodes,
+    edges: updatedEdges,
+    replace: true,
   };
 
   const stream = createUIMessageStream({
     execute: async ({ writer }) => {
       writer.write({ type: "start" });
-      writer.write({
-        type: "tool-input-available",
-        toolCallId: `call_arch_${Date.now()}`,
-        toolName: "update_architecture",
-        input: updatedGraph,
-      });
-      writer.write({
-        type: "tool-output-available",
-        toolCallId: `call_arch_${Date.now()}`,
-        output: updatedGraph,
-      });
+      if (didModify) {
+        writer.write({
+          type: "tool-input-available",
+          toolCallId: `call_arch_${Date.now()}`,
+          toolName: "update_architecture",
+          input: updatedGraph,
+        });
+        writer.write({
+          type: "tool-output-available",
+          toolCallId: `call_arch_${Date.now()}`,
+          output: updatedGraph,
+        });
+      }
       writer.write({ type: "text-start", id: `txt_${Date.now()}` });
       writer.write({ type: "text-delta", id: `txt_${Date.now()}`, delta: responseText });
       writer.write({ type: "text-end", id: `txt_${Date.now()}` });
@@ -511,6 +586,15 @@ export function respondWithSmartFallback(prompt: string, workspaceContext?: Work
     p.includes("database") ||
     p.includes("tietokanta") ||
     p.includes("postgres") ||
+    p.includes("sqlite") ||
+    p.includes("mongodb") ||
+    p.includes("vaihda") ||
+    p.includes("poista") ||
+    p.includes("lisää") ||
+    p.includes("muuta") ||
+    p.includes("korvaa") ||
+    p.includes("autentik") ||
+    p.includes("auth") ||
     p.includes("node") ||
     p.includes("solmu") ||
     p.includes("kaavio") ||

@@ -87,9 +87,15 @@ export function generateFallbackEdges(currentNodes: Node[]): Edge[] {
 /**
  * Merges incoming AI architecture nodes into the current node list while preserving
  * sibling nodes during partial updates and guarding coordinate positions.
+ * Pass `{ replace: true }` when deleting or replacing nodes in the full graph.
  */
-export function mergeArchitectureNodes(currentNodes: Node[], incomingNodes: Node[]): Node[] {
-  const isPartialUpdate = currentNodes.length > 0 && incomingNodes.length < currentNodes.length;
+export function mergeArchitectureNodes(
+  currentNodes: Node[],
+  incomingNodes: Node[],
+  options?: { replace?: boolean }
+): Node[] {
+  const isPartialUpdate =
+    !options?.replace && currentNodes.length > 0 && incomingNodes.length < currentNodes.length;
 
   if (isPartialUpdate) {
     const incomingMap = new Map(incomingNodes.map((n) => [n.id, n]));
@@ -126,4 +132,12 @@ export function mergeArchitectureNodes(currentNodes: Node[], incomingNodes: Node
       position: validPosition,
     };
   });
+}
+
+/**
+ * Drops any edges whose source or target node ID no longer exists in the node list.
+ */
+export function pruneDanglingEdges(edges: Edge[], nodes: Node[]): Edge[] {
+  const validIds = new Set(nodes.map((n) => n.id));
+  return edges.filter((e) => validIds.has(e.source) && validIds.has(e.target));
 }
