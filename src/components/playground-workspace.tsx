@@ -388,10 +388,21 @@ export function PlaygroundWorkspace({
     });
   }, [initialPrompt, nodes, edges, router]);
 
-  const handleSaveTargetPath = async () => {
-    if (!currentProjectId) return;
-    await updateProjectTargetPath(currentProjectId, targetPath);
-    showDiskMessage("success", "Kotikansio (Target Path) tallennettu.", 3000);
+  const handleSaveTargetPath = async (overridePath?: string) => {
+    const pathToSave = typeof overridePath === "string" ? overridePath : targetPath;
+    if (!currentProjectId) {
+      if (pathToSave.trim()) {
+        showDiskMessage("success", `Kotikansio valittu: ${pathToSave}`, 3500);
+      }
+      return;
+    }
+    try {
+      await updateProjectTargetPath(currentProjectId, pathToSave);
+      showDiskMessage("success", "Kotikansio (Target Path) tallennettu.", 3000);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Kotikansion tallennus epäonnistui.";
+      showDiskMessage("error", msg, 5000);
+    }
   };
 
   const handleGenerateSchema = async () => {
