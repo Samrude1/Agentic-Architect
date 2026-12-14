@@ -16,7 +16,7 @@
 > See the full documentation reading order and role-based guides: **[📚 docs/README.md](docs/README.md)**
 
 - 🏛️ **[01 — Master Executive Brief](docs/01-master-brief-agentic-suite.md)** — Strategic overview: Agentic Engineering Suite (Part 1 + Part 2), value proposition, ROI, and roadmap.
-- 📘 **[02 — Part 1: Development System Report](docs/02-part1-agentic-development-system.md)** — Technical report: Cognitive development engine, 21 agent skills (`.agents/skills/`), memory protocol, and OWASP Shift-Left.
+- 📘 **[02 — Part 1: Development System Report](docs/02-part1-agentic-development-system.md)** — Technical report: Cognitive development engine, 13 core agent skills (`.agents/skills/`), memory protocol, and OWASP Shift-Left.
 - 📗 **[03 — Part 2: Agentic Architect Platform Report](docs/03-part2-agentic-architect-platform.md)** — Technical report: Visual 4-tier canvas, 3 Data Gates, and safe disk writing.
 - 🛡️ **[Security Audit Report](.agents/blueprint/SECURITY_AUDIT.md)** — OWASP Top 10 compliance (Grade A: 95/100), sandbox path containment, and zero critical CVEs.
 
