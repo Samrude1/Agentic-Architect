@@ -3,7 +3,6 @@ import { getProjects } from "@/app/actions/project";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { IdeaInputForm } from "@/components/idea-input-form";
 import { formatDistanceToNow } from "date-fns";
-import { fi } from "date-fns/locale";
 import { Sparkles, Layers } from "lucide-react";
 
 export default async function Home() {
@@ -16,13 +15,13 @@ export default async function Home() {
         <header className="text-center space-y-4 max-w-2xl mx-auto">
           <div className="inline-flex items-center space-x-2 bg-primary/10 text-primary px-3.5 py-1.5 rounded-full text-sm font-semibold">
             <Sparkles className="h-4 w-4" />
-            <span>Tekoälyavusteinen Arkkitehtuurisuunnittelu</span>
+            <span>AI-Assisted Architecture Design</span>
           </div>
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
             Agentic Architect
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed">
-            Muuta ohjelmistoideasi tai vaatimusdokumenttisi (.pdf, .txt, .md) interaktiiviseksi visuaaliseksi arkkitehtuurikaavioksi ja hiot sitä yhdessä tekoälyn kanssa.
+            Transform your software idea or requirements document (.pdf, .txt, .md) into an interactive visual architecture diagram and refine it together with AI.
           </p>
         </header>
 
@@ -36,7 +35,7 @@ export default async function Home() {
           <section className="space-y-4 pt-6 border-t">
             <div className="flex items-center space-x-2">
               <Layers className="h-5 w-5 text-muted-foreground" />
-              <h2 className="text-xl font-bold tracking-tight">Tallennetut Projektit</h2>
+              <h2 className="text-xl font-bold tracking-tight">Saved Projects</h2>
             </div>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {projects.map((project) => (
@@ -50,7 +49,7 @@ export default async function Home() {
                         </span>
                       </div>
                       <CardDescription className="text-sm">
-                        {formatDistanceToNow(project.createdAt, { addSuffix: true, locale: fi })}
+                        {formatDistanceToNow(project.createdAt, { addSuffix: true })}
                       </CardDescription>
                     </CardHeader>
                     <CardContent>

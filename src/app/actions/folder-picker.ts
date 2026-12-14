@@ -19,7 +19,7 @@ const WINDOWS_FOLDER_PICKER_SCRIPT = [
   "$owner = New-Object System.Windows.Forms.Form",
   "$owner.TopMost = $true",
   "$dialog = New-Object System.Windows.Forms.FolderBrowserDialog",
-  '$dialog.Description = "Valitse projektin kotikansio (Homebase)"',
+  '$dialog.Description = "Select Project Homebase Directory"',
   "$dialog.ShowNewFolderButton = $true",
   "if ($env:AGENTIC_PICKER_INIT_DIR -and (Test-Path -LiteralPath $env:AGENTIC_PICKER_INIT_DIR)) {",
   "  $dialog.SelectedPath = $env:AGENTIC_PICKER_INIT_DIR",
@@ -67,14 +67,14 @@ function getPlatformPickerCommand(): { command: string; args: string[] } | null 
   if (process.platform === "darwin") {
     return {
       command: "osascript",
-      args: ["-e", 'POSIX path of (choose folder with prompt "Valitse projektin kotikansio")'],
+      args: ["-e", 'POSIX path of (choose folder with prompt "Select Project Homebase Directory")'],
     };
   }
 
   if (process.platform === "linux") {
     return {
       command: "zenity",
-      args: ["--file-selection", "--directory", "--title=Valitse projektin kotikansio"],
+      args: ["--file-selection", "--directory", "--title=Select Project Homebase Directory"],
     };
   }
 
@@ -117,7 +117,7 @@ export async function pickLocalFolderAction(currentPath?: string): Promise<Folde
   if (process.env.VERCEL || process.env.NETLIFY || (process.env.CI && !process.env.VITEST)) {
     return {
       success: false,
-      error: "Kansioselain on käytettävissä vain paikallisessa kehitysympäristössä. Syötä polku käsin.",
+      error: "Folder picker is only available in local development. Please enter the path manually.",
     };
   }
 
@@ -125,7 +125,7 @@ export async function pickLocalFolderAction(currentPath?: string): Promise<Folde
   if (!picker) {
     return {
       success: false,
-      error: "Kansioselain ei ole tuettu tässä käyttöjärjestelmässä. Syötä polku käsin.",
+      error: "Folder picker is not supported on this operating system. Please enter the path manually.",
     };
   }
 
@@ -149,7 +149,7 @@ export async function pickLocalFolderAction(currentPath?: string): Promise<Folde
 
     return {
       success: false,
-      error: execErr?.message || "Kansioselaimen avaaminen epäonnistui.",
+      error: execErr?.message || "Failed to open folder picker.",
     };
   }
 
@@ -162,7 +162,7 @@ export async function pickLocalFolderAction(currentPath?: string): Promise<Folde
   if (!validation.isValid || !validation.normalizedPath) {
     return {
       success: false,
-      error: validation.error || "Valittu kansio ei ole sallittu kotikansio.",
+      error: validation.error || "Selected folder is not a valid homebase directory.",
     };
   }
 

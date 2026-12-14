@@ -334,7 +334,7 @@ export async function previewProjectFileWrite(
   content: string
 ): Promise<FileWritePreviewResult> {
   if (!projectId) {
-    return { success: false, error: "Projektin id puuttuu." };
+    return { success: false, error: "Project ID is missing." };
   }
 
   const project = await prisma.project.findUnique({
@@ -344,7 +344,7 @@ export async function previewProjectFileWrite(
   if (!project || !project.targetPath || !project.targetPath.trim()) {
     return {
       success: false,
-      error: "Kotikansiota (Project Homebase Directory) ei ole asetettu. Syötä polku workspace-näkymässä.",
+      error: "Project Homebase Directory is not set. Enter a path in the workspace view.",
     };
   }
 
@@ -383,7 +383,7 @@ export async function previewProjectFileWrite(
       diff,
     };
   } catch (error: unknown) {
-    const errorMsg = error instanceof Error ? error.message : "Tiedoston esikatselu epäonnistui.";
+    const errorMsg = error instanceof Error ? error.message : "Failed to preview file.";
     return { success: false, error: errorMsg };
   }
 }
@@ -394,7 +394,7 @@ export async function writeProjectFileToDisk(
   content: string
 ) {
   if (!projectId) {
-    return { success: false, error: "Projektin id puuttuu." };
+    return { success: false, error: "Project ID is missing." };
   }
 
   const project = await prisma.project.findUnique({
@@ -404,7 +404,7 @@ export async function writeProjectFileToDisk(
   if (!project || !project.targetPath || !project.targetPath.trim()) {
     return {
       success: false,
-      error: "Kotikansiota (Project Homebase Directory) ei ole asetettu. Syötä polku workspace-näkymässä.",
+      error: "Project Homebase Directory is not set. Enter a path in the workspace view.",
     };
   }
 
@@ -436,7 +436,7 @@ export async function writeProjectFileToDisk(
           backupCreated = true;
         }
       } catch (backupErr) {
-        console.warn("Varoitus: automaattinen varmuuskopiointi epäonnistui:", backupErr);
+        console.warn("Warning: automatic backup failed:", backupErr);
       }
     }
 
@@ -450,7 +450,7 @@ export async function writeProjectFileToDisk(
       backupPath,
     };
   } catch (error: unknown) {
-    const errorMsg = error instanceof Error ? error.message : "Tiedoston kirjoittaminen levylle epäonnistui.";
+    const errorMsg = error instanceof Error ? error.message : "Failed to write file to disk.";
     console.error("Error writing project file to disk:", error);
     return { success: false, error: errorMsg };
   }

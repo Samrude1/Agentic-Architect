@@ -15,7 +15,7 @@ describe("Intelligent Tech Stack & .env Inference", () => {
     expect(profile.database.type).toBe("none");
     expect(profile.database.reason).toContain("LocalStorage");
     expect(profile.envVariables.length).toBe(0);
-    expect(profile.envExampleContent).toContain("Tämä projekti on kevyt sovellus");
+    expect(profile.envExampleContent).toContain("This project is a Lightweight Client App");
   });
 
   it("classifies standard team/todo tools as standard fullstack with SQLite zero-config", async () => {

@@ -78,7 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Gate 1 saved ➔ `[ Siirry Gate 2:een (API) ➔ ]`
   - Gate 2 saved ➔ `[ Siirry Gate 3:een (UI) ➔ ]`
   - Gate 3 saved ➔ `[ 🎉 Kaikki 3 Gatea valmiina! Avaa kaavio ➔ ]`
-- **Dynamic Header Status Badges (`workspace-header.tsx`)**: Välilehdet näyttävät sykkivän keltaisen merkkivalon (`⚡ Odottaa tallennusta`) tallentamattomille AI-päivityksille ja vihreän merkin (`✓`) levylle tallennetuille tiedostoille.
+- **Dynamic Header Status Badges (`workspace-header.tsx`)**: Tabs display a pulsing amber indicator (`⚡ Odottaa tallennusta` / "Pending save") for unsaved AI updates and a green checkmark (`✓`) for files saved to disk.
 
 ### Fixed
 - **Canvas Empty Edge Crash**: Eliminated empty `{}` edge objects from PulseDesk SQLite database and added auto-sanitization fallback in React Flow.
@@ -105,7 +105,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.2.0] - 2026-10-12
 
-> **Live Workspace Bridge & Co-Pilot Topology Awareness** — Bi-directional state bridge (Ihminen ⟷ Agentti), real-time edge topology awareness, resilient partial graph merging, position guards, and staged gate callout banners.
+> **Live Workspace Bridge & Co-Pilot Topology Awareness** — Bi-directional state bridge (Human ⟷ Agent), real-time edge topology awareness, resilient partial graph merging, position guards, and staged gate callout banners.
 
 ### Added
 - **Live Workspace Bridge (`src/types/workspace-context.ts`, `ChatSidebar.tsx`, `route.ts`)**: Bi-directional context passing where Co-Pilot receives real-time active tab, staged code, audit findings, and can directly mutate Data Gates (`update_gate_code`).

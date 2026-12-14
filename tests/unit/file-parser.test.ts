@@ -58,7 +58,7 @@ describe("parseUploadedFile", () => {
     formData.append("file", file);
 
     await expect(parseUploadedFile(formData)).rejects.toThrow(
-      "Tiedostomuotoa ei tueta. Käytä .pdf, .txt tai .md -tiedostoa."
+      "Unsupported file format. Please use a .pdf, .txt, or .md file."
     );
   });
 
@@ -69,7 +69,7 @@ describe("parseUploadedFile", () => {
     formData.append("file", file);
 
     await expect(parseUploadedFile(formData)).rejects.toThrow(
-      "Tiedosto on liian suuri (enimmäiskoko 10 Mt)."
+      "File is too large (maximum size 10 MB)."
     );
   });
 });

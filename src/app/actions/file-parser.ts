@@ -11,7 +11,7 @@ export async function parseUploadedFile(formData: FormData): Promise<{ text: str
   }
 
   if (file.size > MAX_FILE_SIZE_BYTES) {
-    throw new Error("Tiedosto on liian suuri (enimmäiskoko 10 Mt).");
+    throw new Error("File is too large (maximum size 10 MB).");
   }
 
   const fileName = file.name;
@@ -27,12 +27,12 @@ export async function parseUploadedFile(formData: FormData): Promise<{ text: str
       return { text: result.text || "", fileName };
     } catch (error) {
       console.error("PDF parsing error:", error);
-      throw new Error("PDF-tiedoston lukeminen epäonnistui.");
+      throw new Error("Failed to read PDF file.");
     }
   } else if (extension === "txt" || extension === "md") {
     const text = buffer.toString("utf-8");
     return { text, fileName };
   } else {
-    throw new Error("Tiedostomuotoa ei tueta. Käytä .pdf, .txt tai .md -tiedostoa.");
+    throw new Error("Unsupported file format. Please use a .pdf, .txt, or .md file.");
   }
 }

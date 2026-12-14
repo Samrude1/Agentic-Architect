@@ -16,7 +16,7 @@ export const LazyArchitectureCanvas = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex-1 w-full h-full min-h-[450px] border rounded-md bg-muted/20 animate-pulse flex items-center justify-center text-sm text-muted-foreground">
-        Ladataan arkkitehtuurikangasta...
+        Loading architecture canvas...
       </div>
     ),
   }

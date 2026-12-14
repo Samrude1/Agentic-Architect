@@ -114,10 +114,10 @@ export async function writeAuditReportToDiskAction(
   report: AuditReport
 ): Promise<{ success: boolean; fullPath?: string; relativePath?: string; error?: string }> {
   if (!projectId) {
-    return { success: false, error: "Projektin id puuttuu." };
+    return { success: false, error: "Project ID is missing." };
   }
   if (!report) {
-    return { success: false, error: "Audit-raportti puuttuu." };
+    return { success: false, error: "Audit report is missing." };
   }
 
   const relativePath =
@@ -144,12 +144,12 @@ export async function getLatestAuditReportAction(
   type: "security" | "optimization"
 ): Promise<{ success: boolean; report?: AuditReport; error?: string }> {
   if (!projectId) {
-    return { success: false, error: "Projektin id puuttuu." };
+    return { success: false, error: "Project ID is missing." };
   }
 
   const cacheFile = resolveSafeAuditCachePath(projectId, type);
   if (!cacheFile) {
-    return { success: false, error: "Virheellinen projektin tunniste." };
+    return { success: false, error: "Invalid project ID." };
   }
 
   try {
@@ -202,5 +202,5 @@ export async function getLatestAuditReportAction(
     console.warn("Error checking local workspace for audit report:", err);
   }
 
-  return { success: false, error: "Ei aiempaa raporttia tallennettuna." };
+  return { success: false, error: "No previous report saved." };
 }

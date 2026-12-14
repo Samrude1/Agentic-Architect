@@ -1,6 +1,6 @@
 // Production patched code templates for security remediation
-export const PATCHED_PRISMA_SCHEMA = `// Prisma Database Schema — Tuotantovalmis & Suojattu (OWASP Top 10)
-// Generoitu ja korjattu Co-Pilot Agentin toimesta
+export const PATCHED_PRISMA_SCHEMA = `// Prisma Database Schema — Production-Ready & Secured (OWASP Top 10)
+// Generated and patched by Co-Pilot Agent
 // Datasource: SQLite (Zero-Config local dev; PostgreSQL-ready for cloud production)
 
 generator client {
@@ -30,7 +30,7 @@ model User {
   name          String?
   email         String    @unique
   emailVerified DateTime?
-  passwordHash  String    // bcrypt-tiivistetty salasana (ei koskaan selväkielisenä!)
+  passwordHash  String    // bcrypt-hashed password (never plain text!)
   role          Role      @default(USER)
   image         String?
   createdAt     DateTime  @default(now())
@@ -91,14 +91,14 @@ model Ticket {
 }
 `;
 
-export const PATCHED_API_CODE = `// Next.js Route Handlers & Server Actions — Tuotantovalmis & Suojattu
-// Generoitu ja korjattu Co-Pilot Agentin toimesta
-// Sisältää: getAuthenticatedUser, 401 Unauthorized -suojauksen, Zod-validoinnin ja RBAC:n
+export const PATCHED_API_CODE = `// Next.js Route Handlers & Server Actions — Production-Ready & Secured
+// Generated and patched by Co-Pilot Agent
+// Includes: getAuthenticatedUser, 401 Unauthorized protection, Zod validation, and RBAC
 
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
-// Simuloitu turvallinen istunnon tarkistus (NextAuth / JWT)
+// Simulated secure session check (NextAuth / JWT)
 async function getAuthenticatedUser(req: NextRequest) {
   const authHeader = req.headers.get("authorization");
   const sessionCookie = req.cookies.get("next-auth.session-token")?.value;
@@ -114,10 +114,10 @@ async function getAuthenticatedUser(req: NextRequest) {
   };
 }
 
-// Tiukka Zod-syötevalidointi
+// Strict Zod input validation
 const CreateTicketSchema = z.object({
-  title: z.string().min(3, "Otsikon tulee olla vähintään 3 merkkiä").max(120),
-  description: z.string().min(5, "Kuvauksen tulee olla vähintään 5 merkkiä").max(2000),
+  title: z.string().min(3, "Title must be at least 3 characters").max(120),
+  description: z.string().min(5, "Description must be at least 5 characters").max(2000),
   priority: z.enum(["LOW", "NORMAL", "HIGH", "URGENT"]).default("NORMAL"),
 });
 
@@ -126,7 +126,7 @@ export async function GET(req: NextRequest) {
     const user = await getAuthenticatedUser(req);
     if (!user) {
       return NextResponse.json(
-        { error: "Unauthorized: Kirjautuminen vaaditaan", code: "AUTH_REQUIRED" },
+        { error: "Unauthorized: Authentication required", code: "AUTH_REQUIRED" },
         { status: 401 }
       );
     }
@@ -135,12 +135,12 @@ export async function GET(req: NextRequest) {
       success: true,
       currentUser: { email: user.email, role: user.role },
       data: [
-        { id: "tick_1", title: "Asiakaspalvelutiketti #101", status: "OPEN", priority: "HIGH" },
-        { id: "tick_2", title: "Integraation päivitys", status: "IN_PROGRESS", priority: "NORMAL" },
+        { id: "tick_1", title: "Customer Support Ticket #101", status: "OPEN", priority: "HIGH" },
+        { id: "tick_2", title: "Integration Update", status: "IN_PROGRESS", priority: "NORMAL" },
       ],
     });
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : "Sisäinen palvelinvirhe";
+    const errorMsg = err instanceof Error ? err.message : "Internal server error";
     return NextResponse.json({ error: errorMsg }, { status: 500 });
   }
 }
@@ -150,7 +150,7 @@ export async function POST(req: NextRequest) {
     const user = await getAuthenticatedUser(req);
     if (!user) {
       return NextResponse.json(
-        { error: "Unauthorized: Kirjautuminen vaaditaan", code: "AUTH_REQUIRED" },
+        { error: "Unauthorized: Authentication required", code: "AUTH_REQUIRED" },
         { status: 401 }
       );
     }
@@ -159,14 +159,14 @@ export async function POST(req: NextRequest) {
     const parsed = CreateTicketSchema.safeParse(json);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Virheellinen syöte", details: parsed.error.format() },
+        { error: "Invalid input", details: parsed.error.format() },
         { status: 400 }
       );
     }
 
     return NextResponse.json({
       success: true,
-      message: "Tiketti luotu onnistuneesti",
+      message: "Ticket created successfully",
       ticket: {
         id: \`tick_\${Date.now()}\`,
         ...parsed.data,
@@ -175,15 +175,15 @@ export async function POST(req: NextRequest) {
       },
     }, { status: 201 });
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : "Palvelinvirhe";
+    const errorMsg = err instanceof Error ? err.message : "Server error";
     return NextResponse.json({ error: errorMsg }, { status: 500 });
   }
 }
 `;
 
 // Optimized code templates for high performance, caching & clean modular architecture
-export const OPTIMIZED_PRISMA_SCHEMA = `// Prisma Database Schema — Tuotantovalmis & Suorituskykyoptimoitu
-// Optimoitu Co-Pilot Agentin toimesta
+export const OPTIMIZED_PRISMA_SCHEMA = `// Prisma Database Schema — Production-Ready & Performance-Optimized
+// Optimized by Co-Pilot Agent
 // Datasource: SQLite (Zero-Config local dev; PostgreSQL-ready for cloud production)
 
 generator client {
@@ -213,7 +213,7 @@ model User {
   name          String?
   email         String    @unique
   emailVerified DateTime?
-  passwordHash  String    // bcrypt-tiivistetty salasana (suojattu)
+  passwordHash  String    // bcrypt-hashed password (protected)
   role          Role      @default(USER)
   image         String?
   createdAt     DateTime  @default(now())
@@ -268,26 +268,26 @@ model Ticket {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  // Yksittäiset indeksit
+  // Single-column indexes
   @@index([userId])
   @@index([status])
   @@index([createdAt])
 
-  // Suorituskykyoptimoidut yhdistelmäindeksit (Composite Indexes)
+  // Performance-optimized Composite Indexes
   @@index([userId, status])
   @@index([status, priority])
 }
 `;
 
-export const OPTIMIZED_API_CODE = `// Next.js Route Handlers & Server Actions — Suorituskykyoptimoitu & Modulaarinen
-// Optimoitu Co-Pilot Agentin toimesta
-// Sisältää: Zod-validointi, Next.js revalidatePath, välimuistiohjaus ja RBAC-tarkastus
+export const OPTIMIZED_API_CODE = `// Next.js Route Handlers & Server Actions — Performance-Optimized & Modular
+// Optimized by Co-Pilot Agent
+// Includes: Zod validation, Next.js revalidatePath, cache control, and RBAC check
 
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 
-// Simuloitu turvallinen istunnon tarkistus (NextAuth / JWT)
+// Simulated secure session check (NextAuth / JWT)
 async function getAuthenticatedUser(req: NextRequest) {
   const authHeader = req.headers.get("authorization");
   const sessionCookie = req.cookies.get("next-auth.session-token")?.value;
@@ -303,10 +303,10 @@ async function getAuthenticatedUser(req: NextRequest) {
   };
 }
 
-// Tiukka Zod-syötevalidointi
+// Strict Zod input validation
 const CreateTicketSchema = z.object({
-  title: z.string().min(3, "Otsikon tulee olla vähintään 3 merkkiä").max(120),
-  description: z.string().min(5, "Kuvauksen tulee olla vähintään 5 merkkiä").max(2000),
+  title: z.string().min(3, "Title must be at least 3 characters").max(120),
+  description: z.string().min(5, "Description must be at least 5 characters").max(2000),
   priority: z.enum(["LOW", "NORMAL", "HIGH", "URGENT"]).default("NORMAL"),
 });
 
@@ -315,7 +315,7 @@ export async function GET(req: NextRequest) {
     const user = await getAuthenticatedUser(req);
     if (!user) {
       return NextResponse.json(
-        { error: "Unauthorized: Kirjautuminen vaaditaan", code: "AUTH_REQUIRED" },
+        { error: "Unauthorized: Authentication required", code: "AUTH_REQUIRED" },
         { status: 401 }
       );
     }
@@ -324,12 +324,12 @@ export async function GET(req: NextRequest) {
       success: true,
       currentUser: { email: user.email, role: user.role },
       data: [
-        { id: "tick_1", title: "Asiakaspalvelutiketti #101", status: "OPEN", priority: "HIGH" },
-        { id: "tick_2", title: "Integraation päivitys", status: "IN_PROGRESS", priority: "NORMAL" },
+        { id: "tick_1", title: "Customer Support Ticket #101", status: "OPEN", priority: "HIGH" },
+        { id: "tick_2", title: "Integration Update", status: "IN_PROGRESS", priority: "NORMAL" },
       ],
     };
 
-    // Optimoitu välimuistiohjaus: stale-while-revalidate suorituskyvylle
+    // Optimized cache control: stale-while-revalidate for performance
     return NextResponse.json(responseData, {
       status: 200,
       headers: {
@@ -337,7 +337,7 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : "Sisäinen palvelinvirhe";
+    const errorMsg = err instanceof Error ? err.message : "Internal server error";
     return NextResponse.json({ error: errorMsg }, { status: 500 });
   }
 }
@@ -347,7 +347,7 @@ export async function POST(req: NextRequest) {
     const user = await getAuthenticatedUser(req);
     if (!user) {
       return NextResponse.json(
-        { error: "Unauthorized: Kirjautuminen vaaditaan", code: "AUTH_REQUIRED" },
+        { error: "Unauthorized: Authentication required", code: "AUTH_REQUIRED" },
         { status: 401 }
       );
     }
@@ -356,23 +356,23 @@ export async function POST(req: NextRequest) {
     const parsed = CreateTicketSchema.safeParse(json);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Virheellinen syöte", details: parsed.error.format() },
+        { error: "Invalid input", details: parsed.error.format() },
         { status: 400 }
       );
     }
 
-    // Suorituskykyoptimointi: Uudelleenvalidointi Next.js -välimuistille
+    // Performance optimization: Revalidate Next.js cache
     try {
       revalidatePath("/dashboard");
       revalidateTag("tickets");
     } catch {
-      // Sallitaan taustakäsittely
+      // Allow background processing
     }
 
     return NextResponse.json(
       {
         success: true,
-        message: "Tiketti luotu onnistuneesti",
+        message: "Ticket created successfully",
         ticket: {
           id: \`tick_\${Date.now()}\`,
           ...parsed.data,
@@ -383,7 +383,7 @@ export async function POST(req: NextRequest) {
       { status: 201 }
     );
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : "Palvelinvirhe";
+    const errorMsg = err instanceof Error ? err.message : "Server error";
     return NextResponse.json({ error: errorMsg }, { status: 500 });
   }
 }
@@ -406,24 +406,24 @@ interface Ticket {
 const INITIAL_TICKETS: Ticket[] = [
   {
     id: "tick_1",
-    title: "Asiakaspalvelutiketti #101",
-    description: "Käyttäjä raportoi kirjautumisongelmasta safarilla",
+    title: "Customer Support Ticket #101",
+    description: "User reported a login issue on Safari",
     status: "OPEN",
     priority: "HIGH",
     createdAt: new Date().toISOString(),
   },
   {
     id: "tick_2",
-    title: "Integraation päivitys",
-    description: "Webhook-lähettimen siirto uuteen rajapintaan",
+    title: "Integration Update",
+    description: "Migrating webhook dispatcher to the new API",
     status: "IN_PROGRESS",
     priority: "NORMAL",
     createdAt: new Date().toISOString(),
   },
   {
     id: "tick_3",
-    title: "Tietokannan indeksointi",
-    description: "Lisätty yhdistelmäindeksit @@index([userId, status])",
+    title: "Database Indexing",
+    description: "Added composite indexes @@index([userId, status])",
     status: "RESOLVED",
     priority: "LOW",
     createdAt: new Date().toISOString(),
@@ -441,7 +441,7 @@ export default function FeatureDashboard() {
   const [newPriority, setNewPriority] = useState<Ticket["priority"]>("NORMAL");
   const [isPending, startTransition] = useTransition();
 
-  // Suorituskykyoptimoitu memoitu suodatus ja lajittelu (ei turhia uudelleenrenderöintejä)
+  // Performance-optimized memoized filtering and sorting (no unnecessary re-renders)
   const filteredTickets = useMemo(() => {
     return tickets.filter((t) => {
       const matchesSearch =
@@ -452,7 +452,7 @@ export default function FeatureDashboard() {
     });
   }, [tickets, search, statusFilter]);
 
-  // Suorituskykymittarit mementoituna
+  // Memoized performance metrics
   const metrics = useMemo(() => {
     const open = tickets.filter((t) => t.status === "OPEN").length;
     const inProgress = tickets.filter((t) => t.status === "IN_PROGRESS").length;
@@ -468,7 +468,7 @@ export default function FeatureDashboard() {
       const newTicket: Ticket = {
         id: \`tick_\${Date.now()}\`,
         title: newTitle.trim(),
-        description: newDesc.trim() || "Ei lisäkuvausta",
+        description: newDesc.trim() || "No additional description",
         status: "OPEN",
         priority: newPriority,
         createdAt: new Date().toISOString(),
@@ -497,46 +497,46 @@ export default function FeatureDashboard() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 p-6 font-sans">
       <div className="max-w-6xl mx-auto space-y-6">
-        {/* Yläpalkki & mittarikortit */}
+        {/* Header & metric cards */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-bold tracking-tight text-white">Workspace Dashboard</h1>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <Zap className="w-3 h-3" /> Optimoitu
+                <Zap className="w-3 h-3" /> Optimized
               </span>
             </div>
-            <p className="text-sm text-slate-400">Suorituskykyinen asiakaspalautteen ja tikettien hallinta</p>
+            <p className="text-sm text-slate-400">High-performance customer feedback and ticket management</p>
           </div>
           <button
             onClick={() => setIsModalOpen(true)}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-colors shadow-sm cursor-pointer"
           >
-            <PlusCircle className="w-4 h-4" /> Uusi tiketti
+            <PlusCircle className="w-4 h-4" /> New Ticket
           </button>
         </div>
 
-        {/* Mittarit */}
+        {/* Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-            <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Kaikki</span>
+            <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">All</span>
             <div className="text-2xl font-bold mt-1 text-white">{metrics.total}</div>
           </div>
           <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-            <span className="text-xs text-amber-400 uppercase tracking-wider font-semibold">Avoimet</span>
+            <span className="text-xs text-amber-400 uppercase tracking-wider font-semibold">Open</span>
             <div className="text-2xl font-bold mt-1 text-amber-300">{metrics.open}</div>
           </div>
           <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-            <span className="text-xs text-blue-400 uppercase tracking-wider font-semibold">Työn alla</span>
+            <span className="text-xs text-blue-400 uppercase tracking-wider font-semibold">In Progress</span>
             <div className="text-2xl font-bold mt-1 text-blue-300">{metrics.inProgress}</div>
           </div>
           <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-            <span className="text-xs text-emerald-400 uppercase tracking-wider font-semibold">Ratkaistut</span>
+            <span className="text-xs text-emerald-400 uppercase tracking-wider font-semibold">Resolved</span>
             <div className="text-2xl font-bold mt-1 text-emerald-300">{metrics.resolved}</div>
           </div>
         </div>
 
-        {/* Hakupalkki ja suodattimet */}
+        {/* Search bar and filters */}
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -544,7 +544,7 @@ export default function FeatureDashboard() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Etsi tikettejä nimellä tai kuvauksella..."
+              placeholder="Search tickets by title or description..."
               className="w-full pl-9 pr-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-sm focus:outline-none focus:border-indigo-500 transition-colors"
             />
           </div>
@@ -555,19 +555,19 @@ export default function FeatureDashboard() {
               onChange={(e) => setStatusFilter(e.target.value)}
               className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
             >
-              <option value="ALL">Kaikki tilat</option>
-              <option value="OPEN">Avoin</option>
-              <option value="IN_PROGRESS">Työn alla</option>
-              <option value="RESOLVED">Ratkaistu</option>
+              <option value="ALL">All statuses</option>
+              <option value="OPEN">Open</option>
+              <option value="IN_PROGRESS">In Progress</option>
+              <option value="RESOLVED">Resolved</option>
             </select>
           </div>
         </div>
 
-        {/* Tikettilista */}
+        {/* Ticket list */}
         <div className="space-y-3">
           {filteredTickets.length === 0 ? (
             <div className="p-8 text-center rounded-xl bg-slate-900/40 border border-slate-800 text-slate-400 text-sm">
-              Ei hakua vastaavia tikettejä.
+              No tickets matching your search.
             </div>
           ) : (
             filteredTickets.map((t) => (
@@ -609,7 +609,7 @@ export default function FeatureDashboard() {
                     {t.status === "OPEN" && <Clock className="w-3.5 h-3.5" />}
                     {t.status === "IN_PROGRESS" && <AlertCircle className="w-3.5 h-3.5" />}
                     {t.status === "RESOLVED" && <CheckCircle2 className="w-3.5 h-3.5" />}
-                    {t.status === "OPEN" ? "Avoin" : t.status === "IN_PROGRESS" ? "Työn alla" : "Ratkaistu"}
+                    {t.status === "OPEN" ? "Open" : t.status === "IN_PROGRESS" ? "In Progress" : "Resolved"}
                   </button>
                 </div>
               </div>
@@ -618,44 +618,44 @@ export default function FeatureDashboard() {
         </div>
       </div>
 
-      {/* Luontimodaali */}
+      {/* Creation modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-4">
-            <h2 className="text-lg font-bold text-white">Luo uusi tiketti</h2>
+            <h2 className="text-lg font-bold text-white">Create New Ticket</h2>
             <form onSubmit={handleCreateTicket} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Otsikko</label>
+                <label className="block text-xs font-medium text-slate-300 mb-1">Title</label>
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="Esim. Palvelimen kuormituksen kasvu"
+                  placeholder="e.g. Server load spike"
                   className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-indigo-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Kuvaus</label>
+                <label className="block text-xs font-medium text-slate-300 mb-1">Description</label>
                 <textarea
                   rows={3}
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
-                  placeholder="Lyhyt kuvaus ongelmasta tai pyynnöstä..."
+                  placeholder="Brief description of the issue or request..."
                   className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-indigo-500 resize-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Prioriteetti</label>
+                <label className="block text-xs font-medium text-slate-300 mb-1">Priority</label>
                 <select
                   value={newPriority}
                   onChange={(e) => setNewPriority(e.target.value as Ticket["priority"])}
                   className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-indigo-500"
                 >
-                  <option value="LOW">Matala (Low)</option>
-                  <option value="NORMAL">Normaali (Normal)</option>
-                  <option value="HIGH">Korkea (High)</option>
-                  <option value="URGENT">Kiireellinen (Urgent)</option>
+                  <option value="LOW">Low</option>
+                  <option value="NORMAL">Normal</option>
+                  <option value="HIGH">High</option>
+                  <option value="URGENT">Urgent</option>
                 </select>
               </div>
               <div className="flex items-center justify-end gap-2 pt-2">
@@ -664,21 +664,21 @@ export default function FeatureDashboard() {
                   onClick={() => setIsModalOpen(false)}
                   className="px-4 py-2 rounded-lg text-sm text-slate-400 hover:text-white cursor-pointer"
                 >
-                  Peruuta
+                  Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isPending || !newTitle.trim()}
                   className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-colors disabled:opacity-50 cursor-pointer"
                 >
-                  {isPending ? "Luodaan..." : "Tallenna tiketti"}
+                  {isPending ? "Creating..." : "Save Ticket"}
                 </button>
               </div>
             </form>
           </div>
         </div>
       )}
-      {/* Master-Detail Tarkastelumodaali */}
+      {/* Master-Detail Inspection Modal */}
       {selectedTicket && (
         <div
           onClick={() => setSelectedTicket(null)}
@@ -695,7 +695,7 @@ export default function FeatureDashboard() {
               </div>
               <button
                 onClick={() => setSelectedTicket(null)}
-                aria-label="Sulje tarkastelumodaali"
+                aria-label="Close inspection modal"
                 className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -704,18 +704,18 @@ export default function FeatureDashboard() {
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold">
-                Prioriteetti: {selectedTicket.priority}
+                Priority: {selectedTicket.priority}
               </span>
               <span className="px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-semibold">
-                Tila: {selectedTicket.status === "OPEN" ? "Avoin" : selectedTicket.status === "IN_PROGRESS" ? "Työn alla" : "Ratkaistu"}
+                Status: {selectedTicket.status === "OPEN" ? "Open" : selectedTicket.status === "IN_PROGRESS" ? "In Progress" : "Resolved"}
               </span>
               <span className="text-slate-400 ml-auto">
-                Luotu: {new Date(selectedTicket.createdAt).toLocaleDateString("fi-FI")}
+                Created: {new Date(selectedTicket.createdAt).toLocaleDateString("en-US")}
               </span>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-sm text-slate-300 leading-relaxed">
-              {selectedTicket.description || "Ei lisäkuvausta."}
+              {selectedTicket.description || "No additional description."}
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
@@ -723,13 +723,13 @@ export default function FeatureDashboard() {
                 onClick={() => handleAdvanceStatus(selectedTicket.id)}
                 className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-colors cursor-pointer"
               >
-                Vaihda tila seuraavaan
+                Advance Status
               </button>
               <button
                 onClick={() => setSelectedTicket(null)}
                 className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium cursor-pointer"
               >
-                Sulje
+                Close
               </button>
             </div>
           </div>

@@ -40,7 +40,7 @@ export function Gate3UiTab({
             <span>Data Gate 3: UI Components & Frontend Views</span>
           </h3>
           <p className="text-xs text-muted-foreground">
-            Generoi tuotantovalmiit React 19 + Tailwind CSS -käyttöliittymäkomponentit ja tilanhallinnan arkkitehtuurikaaviosi pohjalta (Standard English).
+            Generate production-ready React 19 + Tailwind CSS UI components and state management from your architecture diagram.
           </p>
         </div>
 
@@ -55,7 +55,7 @@ export function Gate3UiTab({
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md animate-pulse"
             >
               {isWritingToDisk ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <HardDrive className="mr-1.5 h-4 w-4" />}
-              <span>Tallenna muutokset levylle</span>
+              <span>Save changes to disk</span>
             </Button>
           ) : isSaved && onNavigateNext ? (
             /* Priority 2: When saved, guide to next step (Project Handover) */
@@ -65,7 +65,7 @@ export function Gate3UiTab({
               className="bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-sm flex items-center"
             >
               <Package className="mr-1.5 h-4 w-4" />
-              <span>🎉 Kaikki 3 Gatea valmiina! Paketoi ja luovuta projekti</span>
+              <span>🎉 All 3 Gates Ready! Package & Handover Project</span>
               <span className="ml-1 text-sm font-black">➔</span>
             </Button>
           ) : uiCode ? (
@@ -77,7 +77,7 @@ export function Gate3UiTab({
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
             >
               {isWritingToDisk ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <HardDrive className="mr-1.5 h-4 w-4" />}
-              <span>Kirjoita levylle (src/components/features/dashboard.tsx)</span>
+              <span>Write to disk (src/components/features/dashboard.tsx)</span>
             </Button>
           ) : (
             /* Priority 4: Initial state: Generate */
@@ -88,7 +88,7 @@ export function Gate3UiTab({
               className="bg-purple-600 hover:bg-purple-700 text-white font-medium"
             >
               {isGeneratingUi ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Sparkles className="mr-1.5 h-4 w-4" />}
-              <span>Generoi UI AI:lla</span>
+              <span>Generate UI with AI</span>
             </Button>
           )}
 
@@ -100,10 +100,10 @@ export function Gate3UiTab({
               variant="ghost"
               size="sm"
               className="text-xs text-muted-foreground hover:text-foreground"
-              title="Generoi UI uudelleen arkkitehtuurin pohjalta"
+              title="Regenerate UI from architecture"
             >
               <Sparkles className="mr-1 h-3.5 w-3.5" />
-              <span>Generoi uudelleen</span>
+              <span>Regenerate</span>
             </Button>
           )}
         </div>
@@ -119,10 +119,10 @@ export function Gate3UiTab({
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm font-bold text-foreground">
-                  ⚡ Vaihe 3/3: Tekoäly on päivittänyt käyttöliittymäkoodin työtilassa
+                  ⚡ Step 3/3: AI updated the UI code in workspace
                 </span>
                 <span className="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold px-2 py-0.5 rounded-full">
-                  Odottaa tallennusta levylle
+                  Pending disk save
                 </span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -131,7 +131,7 @@ export function Gate3UiTab({
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold pt-0.5 flex items-center gap-1.5">
                 <span>👉</span>
                 <span>
-                  <strong>Mitä teet nyt:</strong> Paina vihreää <strong>[ Tallenna muutokset levylle ]</strong> -painiketta. Pääset tarkastamaan Diff-esikatselun ennen tallennusta!
+                  <strong>What to do next:</strong> Click the green <strong>[ Save changes to disk ]</strong> button. You will review the Diff preview before saving!
                 </span>
               </p>
             </div>
@@ -149,7 +149,7 @@ export function Gate3UiTab({
               ) : (
                 <HardDrive className="h-4 w-4" />
               )}
-              <span>Tallenna muutokset levylle</span>
+              <span>Save changes to disk</span>
             </Button>
             {onDismissAgentUpdate && (
               <button
@@ -157,7 +157,7 @@ export function Gate3UiTab({
                 onClick={onDismissAgentUpdate}
                 className="text-xs text-muted-foreground hover:text-foreground px-2.5 py-1.5 rounded-lg hover:bg-muted transition-colors"
               >
-                Sulje
+                Dismiss
               </button>
             )}
           </div>
@@ -173,11 +173,11 @@ export function Gate3UiTab({
             </div>
             <div>
               <div className="text-xs font-bold text-foreground flex items-center gap-2">
-                <span>✅ Gate 3 (React 19 UI) on valmis ja tallennettu levylle!</span>
+                <span>✅ Gate 3 (React 19 UI) is complete and saved to disk!</span>
                 <span className="text-[10px] text-muted-foreground font-mono">src/components/features/dashboard.tsx</span>
               </div>
               <p className="text-[11px] text-muted-foreground mt-0.5">
-                Kaikki 3 Gatea on tuotettu ja tallennettu onnistuneesti! Voit nyt avata arkkitehtuurikaavion tai tarkastella kokonaisuutta.
+                All 3 Gates have been generated and saved! You can now open the architecture diagram or review the full project.
               </p>
             </div>
           </div>
@@ -187,7 +187,7 @@ export function Gate3UiTab({
               size="sm"
               className="bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-sm shrink-0 flex items-center gap-1.5 text-xs h-9 px-4"
             >
-              <span>Avaa arkkitehtuurikaavio</span>
+              <span>Open Architecture Diagram</span>
               <span className="text-sm font-black">➔</span>
             </Button>
           )}
@@ -198,9 +198,9 @@ export function Gate3UiTab({
       <div className="p-3 bg-purple-500/10 border border-purple-500/20 rounded-xl flex items-start space-x-2.5 text-xs text-purple-300 flex-none">
         <Sparkles className="h-4 w-4 text-purple-400 flex-none mt-0.5" />
         <div>
-          <span className="font-semibold text-purple-200">AI Co-Pilot -apukuljettaja:</span>{" "}
+          <span className="font-semibold text-purple-200">AI Co-Pilot Advisory:</span>{" "}
           <span className="text-foreground/80">
-            UI-komponentti on ehdotus kaavion tilan ja toimintojen visualisoimiseksi. Tarkista komponentti ja vahvista tallennus <strong>Diff-esikatselun</strong> kautta ennen paikallista tiedostotallennusta.
+            This UI component is a proposal for visualizing your diagram state and actions. Review the component and confirm saving via <strong>Diff Preview</strong> before writing locally.
           </span>
         </div>
       </div>
@@ -235,9 +235,9 @@ export function Gate3UiTab({
           <div className="h-full border border-dashed rounded-lg flex flex-col items-center justify-center p-8 text-center bg-muted/20 space-y-3">
             <LayoutGrid className="h-10 w-10 text-muted-foreground/50" />
             <div>
-              <h4 className="font-semibold text-sm">Ei vielä generoituja käyttöliittymäkomponentteja</h4>
+              <h4 className="font-semibold text-sm">No UI components generated yet</h4>
               <p className="text-xs text-muted-foreground max-w-sm mt-1">
-                Paina &quot;Generoi UI AI:lla&quot; -painiketta luodaksesi arkkitehtuurikaaviosi ja tietomallisi pohjalta tuotantovalmiin React 19 + Tailwind CSS -näkymän.
+                Click &quot;Generate UI with AI&quot; to create a production-ready React 19 + Tailwind CSS view from your architecture diagram and data model.
               </p>
             </div>
             <Button
@@ -251,7 +251,7 @@ export function Gate3UiTab({
               ) : (
                 <Sparkles className="mr-1.5 h-4 w-4" />
               )}
-              Generoi UI AI:lla
+              Generate UI with AI
             </Button>
           </div>
         )}

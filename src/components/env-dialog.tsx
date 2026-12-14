@@ -61,11 +61,11 @@ export function EnvDialog({
 
   const handleWriteToDisk = async () => {
     if (!projectId) {
-      setWriteMessage({ type: "error", text: "Tallenna projekti ensin ennen levylle kirjoittamista." });
+      setWriteMessage({ type: "error", text: "Please save the project before writing to disk." });
       return;
     }
     if (!targetPath || !targetPath.trim()) {
-      setWriteMessage({ type: "error", text: "Aseta projektin kotikansio (Target Path) työtilassa ensin." });
+      setWriteMessage({ type: "error", text: "Please set the project target path in the workspace first." });
       return;
     }
 
@@ -75,13 +75,13 @@ export function EnvDialog({
       if (result.success) {
         setWriteMessage({
           type: "success",
-          text: `Tiedosto .env.local.example kirjoitettu onnistuneesti! (${result.fullPath})`,
+          text: `Successfully wrote .env.local.example! (${result.fullPath})`,
         });
       } else {
-        setWriteMessage({ type: "error", text: result.error || "Kirjoitus epäonnistui." });
+        setWriteMessage({ type: "error", text: result.error || "Failed to write file." });
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Tuntematon virhe levylle kirjoitettaessa.";
+      const msg = err instanceof Error ? err.message : "Unknown error while writing to disk.";
       setWriteMessage({ type: "error", text: msg });
     } finally {
       setIsWriting(false);
@@ -102,10 +102,10 @@ export function EnvDialog({
                 </div>
                 <div>
                   <DialogTitle className="text-xl font-bold tracking-tight">
-                    Teknologiapino & Ympäristöasetukset
+                    Tech Stack & Environment Settings
                   </DialogTitle>
                   <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-                    Tekoälyn päättelemä arkkitehtuurikokoluokka ja .env.local.example -ohjeistus
+                    AI-inferred architecture tier and .env.local.example guidance
                   </DialogDescription>
                 </div>
               </div>
@@ -123,7 +123,7 @@ export function EnvDialog({
             <div className="p-3.5 bg-muted/40 rounded-xl border border-border/50 text-xs sm:text-sm text-foreground/90 space-y-1">
               <div className="font-semibold text-foreground flex items-center space-x-1.5">
                 <Sparkles className="h-4 w-4 text-purple-400" />
-                <span>Arkkitehdin arvio:</span>
+                <span>Architect&apos;s Assessment:</span>
               </div>
               <p className="text-muted-foreground leading-relaxed pl-5">{profile.guidance}</p>
             </div>
@@ -134,7 +134,7 @@ export function EnvDialog({
                 <div className="flex items-center space-x-2">
                   <Database className="h-4 w-4 text-purple-500" />
                   <span className="font-bold text-xs uppercase tracking-wider text-foreground">
-                    Tietokantasuositus
+                    Database Recommendation
                   </span>
                 </div>
                 <span
@@ -144,7 +144,7 @@ export function EnvDialog({
                       : "bg-emerald-500/10 text-emerald-500"
                   }`}
                 >
-                  {profile.database.needed ? profile.database.type.toUpperCase() : "EI TIETOKANTAA"}
+                  {profile.database.needed ? profile.database.type.toUpperCase() : "NO DATABASE"}
                 </span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">{profile.database.reason}</p>
@@ -155,7 +155,7 @@ export function EnvDialog({
               <div className="flex items-center justify-between">
                 <span className="font-bold text-xs uppercase tracking-wider text-muted-foreground flex items-center space-x-1.5">
                   <Key className="h-3.5 w-3.5" />
-                  <span>Tarvittavat API-avaimet ({profile.envVariables.length} kpl)</span>
+                  <span>Required API Keys ({profile.envVariables.length})</span>
                 </span>
               </div>
 
@@ -163,7 +163,7 @@ export function EnvDialog({
                 <div className="p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-xl text-xs text-emerald-600 dark:text-emerald-400 flex items-center space-x-2">
                   <CheckCircle2 className="h-4 w-4 flex-none" />
                   <span>
-                    Tämä sovellus ei tarvitse lainkaan ulkoisia API-avaimia! Voit ajaa sen suoraan.
+                    This application does not require any external API keys! You can run it directly.
                   </span>
                 </div>
               ) : (
@@ -176,7 +176,7 @@ export function EnvDialog({
                       <div className="flex items-center justify-between">
                         <span className="font-mono font-bold text-foreground text-[13px]">{ev.key}</span>
                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-muted font-medium text-muted-foreground">
-                          {ev.required ? "Pakollinen" : "Valinnainen"}
+                          {ev.required ? "Required" : "Optional"}
                         </span>
                       </div>
                       <p className="text-muted-foreground">{ev.description}</p>
@@ -185,7 +185,7 @@ export function EnvDialog({
                       </div>
                       <div className="text-[11px] text-muted-foreground/90 flex items-center space-x-1 pt-0.5">
                         <Info className="h-3 w-3 text-purple-400 flex-none" />
-                        <span>Mistä saa: {ev.whereToGet}</span>
+                        <span>Where to get: {ev.whereToGet}</span>
                       </div>
                     </div>
                   ))}
@@ -197,18 +197,18 @@ export function EnvDialog({
             <div className="space-y-2 pt-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-xs uppercase tracking-wider text-muted-foreground">
-                  Mallitiedosto: .env.local.example
+                  Template file: .env.local.example
                 </span>
                 <Button variant="ghost" size="sm" onClick={handleCopy} className="h-7 text-xs">
                   {copied ? (
                     <>
                       <Check className="mr-1 h-3 w-3 text-emerald-500" />
-                      Kopioitu!
+                      Copied!
                     </>
                   ) : (
                     <>
                       <Copy className="mr-1 h-3 w-3" />
-                      Kopioi sisältö
+                      Copy contents
                     </>
                   )}
                 </Button>
@@ -243,11 +243,11 @@ export function EnvDialog({
               className="text-xs border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10 font-medium"
             >
               <HardDrive className="mr-1.5 h-3.5 w-3.5" />
-              Kirjoita .env.local.example levylle
+              Write .env.local.example to disk
             </Button>
 
             <Button size="sm" onClick={() => onOpenChange(false)}>
-              Sulje
+              Close
             </Button>
           </div>
         </DialogContent>
@@ -257,15 +257,15 @@ export function EnvDialog({
       <ConfirmActionDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Kirjoitetaanko .env.local.example levylle?"
-        description={`Tämä toiminto luo tai päivittää tiedoston '.env.local.example' valitussa kotikansiossa:\n${targetPath || "Valittu kotikansio"}`}
-        confirmLabel="Kyllä, kirjoita tiedosto"
+        title="Write .env.local.example to disk?"
+        description={`This action creates or updates '.env.local.example' in the selected target folder:\n${targetPath || "Selected target folder"}`}
+        confirmLabel="Yes, write file"
         variant="purple"
         icon={<Key className="h-5 w-5" />}
         isLoading={isWriting}
         consequences={[
-          "Luo selkeän mallipohjan API-avaimille",
-          "Ei korvaa olemassa olevaa todellista .env.local -tiedostoasi",
+          "Creates a clear template for API keys",
+          "Does not overwrite your existing .env.local file",
         ]}
         onConfirm={async () => {
           setConfirmOpen(false);

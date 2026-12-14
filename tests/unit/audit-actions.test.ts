@@ -144,10 +144,10 @@ describe("Quality & Security Audit Suite (Option A)", () => {
       expect(markdown).toContain("# 🛡️ Tietoturva-auditointi (Security Check)");
       expect(markdown).toContain("75 / 100");
       expect(markdown).toContain("**C**");
-      expect(markdown).toContain("KRIITTINEN (CRITICAL)");
+      expect(markdown).toContain("🔴 **CRITICAL**");
       expect(markdown).toContain("Puuttuva autentikointi");
       expect(markdown).toContain("Toteuta NextAuth v5");
-      expect(markdown).toContain("Seuraavat askeleet (AI Agent Action Plan)");
+      expect(markdown).toContain("Next Steps (AI Agent Action Plan)");
     });
   });
 
@@ -163,7 +163,7 @@ describe("Quality & Security Audit Suite (Option A)", () => {
         timestamp: new Date().toISOString(),
       });
       expect(res.success).toBe(false);
-      expect(res.error).toContain("Projektin id puuttuu");
+      expect(res.error).toContain("Project ID is missing.");
     });
   });
 
@@ -207,14 +207,14 @@ describe("Quality & Security Audit Suite (Option A)", () => {
       const { getLatestAuditReportAction } = await import("@/app/actions/audit");
       const res = await getLatestAuditReportAction("", "security");
       expect(res.success).toBe(false);
-      expect(res.error).toContain("Projektin id puuttuu");
+      expect(res.error).toContain("Project ID is missing.");
     });
 
     it("rejects path traversal projectId values", async () => {
       const { getLatestAuditReportAction } = await import("@/app/actions/audit");
       const res = await getLatestAuditReportAction("../../etc/passwd", "security");
       expect(res.success).toBe(false);
-      expect(res.error).toContain("Virheellinen projektin tunniste");
+      expect(res.error).toContain("Invalid project ID.");
     });
   });
 });

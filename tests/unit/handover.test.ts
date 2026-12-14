@@ -41,7 +41,7 @@ describe("Scaffold Security Guardrails (validateProjectScaffoldWritePath)", () =
     for (const b of blocked) {
       const res = validateProjectScaffoldWritePath(safeTarget, b);
       expect(res.isValid).toBe(false);
-      expect(res.error).toContain("ei ole sallittujen paketointikohteiden listalla");
+      expect(res.error).toContain("is not in the list of allowed scaffold targets");
     }
   });
 });
@@ -76,7 +76,7 @@ describe("generateProjectScaffoldFiles Generation Engine", () => {
     expect(pkg.scripts["db:push"]).toBe("prisma db push");
 
     // Verify README contains setup steps
-    expect(files["README.md"]).toContain("Pika-aloitus");
+    expect(files["README.md"]).toContain("Quick Start");
     expect(files["README.md"]).toContain("npm install");
     expect(files["README.md"]).toContain("npm run setup");
     expect(files["README.md"]).toContain("npx prisma db push");
@@ -93,7 +93,7 @@ describe("buildProjectZipBase64 Archive Engine", () => {
     });
 
     expect(result.success).toBe(true);
-    expect(result.filename).toBe("test-desk-valmis-paketti.zip");
+    expect(result.filename).toBe("test-desk-ready-package.zip");
     expect(result.zipBase64).toBeDefined();
 
     // Verify zip unpackability and contents

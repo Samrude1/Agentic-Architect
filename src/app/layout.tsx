@@ -19,12 +19,12 @@ export const metadata: Metadata = {
     default: "Agentic Architect",
     template: "%s | Agentic Architect",
   },
-  description: "Tekoälyavusteinen fullstack-kehitysalusta ja arkkitehtuurityöpöytä",
+  description: "AI-driven fullstack development platform and architecture playground",
   openGraph: {
     title: "Agentic Architect",
-    description: "Tekoälyavusteinen fullstack-kehitysalusta ja arkkitehtuurityöpöytä",
+    description: "AI-driven fullstack development platform and architecture playground",
     type: "website",
-    locale: "fi_FI",
+    locale: "en_US",
     siteName: "Agentic Architect",
   },
 };
@@ -36,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="fi"
+      lang="en"
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">{children}</body>

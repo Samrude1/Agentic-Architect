@@ -38,35 +38,35 @@ export function NewProjectDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button />}>
         <Plus className="mr-2 h-4 w-4" />
-        Uusi Projekti
+        New Project
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle>Luo uusi projekti</DialogTitle>
+            <DialogTitle>Create New Project</DialogTitle>
             <DialogDescription>
-              Anna projektille nimi ja kuvaile sen ydintarkoitus (prompt). Tekoäly aloittaa arkkitehtuurin rakentamisen tämän pohjalta.
+              Give your project a name and describe its core purpose (prompt). AI will start building the architecture from this.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label htmlFor="name">Projektin nimi</Label>
+              <Label htmlFor="name">Project Name</Label>
               <Input
                 id="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="esim. Verkkokauppa"
+                placeholder="e.g., E-commerce Store"
                 disabled={isPending}
                 required
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="prompt">Liiketoimintavaatimus (Prompt)</Label>
+              <Label htmlFor="prompt">Business Requirement (Prompt)</Label>
               <textarea
                 id="prompt"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                placeholder="Kuvaile mitä sovellus tekee ja kuka sitä käyttää..."
+                placeholder="Describe what the application does and who uses it..."
                 className="flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
                 disabled={isPending}
                 required
@@ -75,7 +75,7 @@ export function NewProjectDialog() {
           </div>
           <DialogFooter>
             <Button type="submit" disabled={isPending}>
-              {isPending ? "Luodaan..." : "Luo projekti"}
+              {isPending ? "Creating..." : "Create Project"}
             </Button>
           </DialogFooter>
         </form>

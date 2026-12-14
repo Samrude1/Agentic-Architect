@@ -104,8 +104,8 @@ export function ChatSidebar({
   const handleStartInitialAnalysis = () => {
     const promptToSend =
       initialPrompt && initialPrompt.trim()
-        ? `Tässä on ohjelmistoideani / vaatimukseni:\n\n"${initialPrompt}"\n\nAnalysoi tämä, arvioi järjestelmän kerrokset ja anna tiivis suomenkielinen arkkitehtuurikatsaus sekä suositellut jatkoaskeleet.`
-        : "Analysoi nykyisen arkkitehtuurikaavion rakenne, arvioi kerrosjako ja anna tiivis suomenkielinen katsaus sekä suositellut jatkoaskeleet.";
+        ? `Here is my software idea / requirements:\n\n"${initialPrompt}"\n\nAnalyze this, evaluate the system layers, and provide a concise architectural overview and recommended next steps.`
+        : "Analyze the current architecture diagram structure, evaluate the layer separation, and provide a concise overview and recommended next steps.";
     sendPromptText(promptToSend);
   };
 
@@ -113,7 +113,7 @@ export function ChatSidebar({
   useEffect(() => {
     if (initialPrompt && !hasExistingArchitecture && !initialSentRef.current) {
       initialSentRef.current = true;
-      const formattedContent = `Tässä on ohjelmistoideani / vaatimukseni:\n\n"${initialPrompt}"\n\nAnalysoi tämä, luo ensimmäinen versio arkkitehtuurikaaviosta kutsumalla update_architecture-työkalua ja kerro lyhyesti arkkitehtuurivalinnoistasi.`;
+      const formattedContent = `Here is my software idea / requirements:\n\n"${initialPrompt}"\n\nAnalyze this, create the first version of the architecture diagram by calling the update_architecture tool, and briefly explain your architectural choices.`;
       sendPromptText(formattedContent);
     }
   }, [initialPrompt, hasExistingArchitecture, sendPromptText]);
@@ -196,14 +196,14 @@ export function ChatSidebar({
               onCodeUpdate?.({
                 gate: "gate1",
                 code: data.gate1Code,
-                summary: "Päivitetty suojattu Prisma SQLite -skeema ja salasanatiivisteet.",
+                summary: "Updated secure Prisma SQLite schema and password hashing.",
               });
             }
             if (data.gate2Code) {
               onCodeUpdate?.({
                 gate: "gate2",
                 code: data.gate2Code,
-                summary: "Lisätty istunnon tarkistus ja Zod-validointi.",
+                summary: "Added session verification and Zod validation.",
               });
             }
           }
@@ -217,21 +217,21 @@ export function ChatSidebar({
               onCodeUpdate?.({
                 gate: "gate1",
                 code: data.gate1Code,
-                summary: "Optimoitu Prisma-skeema yhdistelmäindekseillä.",
+                summary: "Optimized Prisma schema with composite indexes.",
               });
             }
             if (data.gate2Code) {
               onCodeUpdate?.({
                 gate: "gate2",
                 code: data.gate2Code,
-                summary: "Optimoitu API revalidointistrategialla ja välimuistiohjauksella.",
+                summary: "Optimized API with revalidation strategy and cache control.",
               });
             }
             if (data.gate3Code) {
               onCodeUpdate?.({
                 gate: "gate3",
                 code: data.gate3Code,
-                summary: "Optimoitu UI-komponentti memooinnilla ja kevennetyllä tilalla.",
+                summary: "Optimized UI component with memoization and streamlined state.",
               });
             }
           }
@@ -261,16 +261,16 @@ export function ChatSidebar({
       for (const part of msg.parts) {
         const { name } = parseToolPart(part);
         if (name === "apply_security_remediation") {
-          return "🛡️ Tietoturvakorjaukset viety suoraan työtilaan (kaavio & koodi päivitetty).";
+          return "🛡️ Security fixes applied directly to workspace (diagram & code updated).";
         }
         if (name === "apply_code_optimization") {
-          return "⚡ Suorituskyky- ja koodioptimoinnit viety suoraan työtilaan (kaavio & Gatet 1–3 päivitetty).";
+          return "⚡ Performance and code optimizations applied directly to workspace (diagram & Gates 1–3 updated).";
         }
         if (name === "update_gate_code") {
-          return "⚡ Koodimuutokset viety työtilan Gate-välilehdelle.";
+          return "⚡ Code changes applied to the workspace Gate tab.";
         }
         if (name === "update_architecture") {
-          return "⚡ Arkkitehtuurikaavio päivitetty kankaalle.";
+          return "⚡ Architecture diagram updated on the canvas.";
         }
       }
     }
@@ -287,7 +287,7 @@ export function ChatSidebar({
       case "ui":
         return "Gate 3 (UI)";
       default:
-        return "Kaavio";
+        return "Diagram";
     }
   };
 
@@ -298,11 +298,11 @@ export function ChatSidebar({
         <div className="flex items-center space-x-2">
           <Bot className="h-5 w-5 text-purple-500" />
           <div>
-            <h3 className="font-bold text-xs tracking-tight leading-none">Arkkitehti Co-Pilot</h3>
+            <h3 className="font-bold text-xs tracking-tight leading-none">Architect Co-Pilot</h3>
             {workspaceContext?.activeTab && (
               <span className="text-[10px] text-muted-foreground flex items-center gap-1 mt-1 font-mono">
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Näkymä: {getActiveTabLabel(workspaceContext.activeTab)}
+                View: {getActiveTabLabel(workspaceContext.activeTab)}
               </span>
             )}
           </div>
@@ -317,10 +317,10 @@ export function ChatSidebar({
                 }
               }}
               className="text-xs text-muted-foreground hover:text-foreground px-2 py-1 rounded hover:bg-muted transition-colors flex items-center gap-1 border border-border/40"
-              title="Aloita uusi keskustelu ja tyhjennä historia"
+              title="Start a new conversation and clear history"
             >
               <RotateCcw className="h-3 w-3" />
-              <span className="text-[10px]">Uusi</span>
+              <span className="text-[10px]">New</span>
             </button>
           )}
           <span className="text-xs text-purple-600 dark:text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full font-medium text-[10px]">
@@ -337,9 +337,9 @@ export function ChatSidebar({
               <Bot className="h-5 w-5" />
             </div>
             <div className="space-y-1">
-              <h4 className="font-semibold text-xs text-foreground">Co-Pilot valmiina työtilassa</h4>
+              <h4 className="font-semibold text-xs text-foreground">Co-Pilot ready in workspace</h4>
               <p className="text-[11px] text-muted-foreground max-w-[240px]">
-                Näen työtilasi tilanteen. Voit pyytää neuvoja tai suoria koodimuutoksia.
+                I can see your workspace state. Ask for advice or request direct code changes.
               </p>
             </div>
 
@@ -349,29 +349,29 @@ export function ChatSidebar({
                 disabled={isLoading}
                 className="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium text-xs h-8 shadow-sm"
               >
-                ⚡ Käynnistä analyysi
+                ⚡ Start analysis
               </Button>
 
               <div className="flex flex-col gap-1 w-full text-left pt-1">
                 <button
                   type="button"
                   onClick={() =>
-                    sendPromptText("Mitkä ovat tämän arkkitehtuurin kriittisimmät skaalautuvuushaasteet?")
+                    sendPromptText("What are the most critical scalability challenges in this architecture?")
                   }
                   className="text-[11px] text-left p-2 rounded-lg bg-muted/40 hover:bg-muted border border-border/40 text-foreground transition-colors"
                 >
-                  🚀 Skaalautuvuushaasteet?
+                  🚀 Scalability challenges?
                 </button>
                 <button
                   type="button"
                   onClick={() =>
                     sendPromptText(
-                      "Päivitä arkkitehtuuri ja koodit tuotantovalmiiksi: lisää Auth Service, PostgreSQL ja NextAuth RBAC."
+                      "Upgrade the architecture and code to production-ready: add Auth Service, PostgreSQL, and NextAuth RBAC."
                     )
                   }
                   className="text-[11px] text-left p-2 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 text-purple-600 dark:text-purple-300 font-medium transition-colors"
                 >
-                  ✨ Päivitä arkkitehtuuri & koodi tuotantoon
+                  ✨ Upgrade architecture & code for production
                 </button>
               </div>
             </div>
@@ -433,17 +433,17 @@ export function ChatSidebar({
                         <div className="space-y-1">
                           <div className="flex items-center gap-1.5 font-semibold text-xs">
                             <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
-                            <span>Tietoturvaraportin korjauspyyntö</span>
+                            <span>Security report remediation request</span>
                           </div>
                           <p className="text-[11px] opacity-85 leading-snug">
-                            Pyydetty korjaamaan havaitut tietoturvapuutteet arkkitehtuuriin ja koodiin (Gate 1 & Gate 2).
+                            Requested fixes for detected security issues in architecture and code (Gate 1 & Gate 2).
                           </p>
                           <button
                             type="button"
                             onClick={() => setExpandedUserMsgId(isExpanded ? null : m.id)}
                             className="text-[10px] opacity-75 hover:opacity-100 flex items-center gap-1 pt-0.5 underline cursor-pointer"
                           >
-                            <span>{isExpanded ? "Piilota teksti" : "Näytä koko pyyntö"}</span>
+                            <span>{isExpanded ? "Hide text" : "Show full request"}</span>
                             {isExpanded ? <ChevronUp className="h-2.5 w-2.5" /> : <ChevronDown className="h-2.5 w-2.5" />}
                           </button>
                           {isExpanded && (
@@ -462,7 +462,7 @@ export function ChatSidebar({
                     {hasCodeTool && (
                       <div className="mt-2 pt-1.5 border-t border-purple-500/20 flex items-center gap-1 text-[10px] text-purple-600 dark:text-purple-300 font-medium">
                         <Code2 className="h-3 w-3" />
-                        <span>Koodit päivitetty suoraan työtilaan</span>
+                        <span>Code updated directly in workspace</span>
                         <CheckCircle2 className="h-3 w-3 text-emerald-500 ml-auto" />
                       </div>
                     )}
@@ -483,10 +483,10 @@ export function ChatSidebar({
                 <Loader2 className="h-3 w-3 animate-spin text-purple-500" />
                 <span className="font-semibold text-[11px] text-foreground">
                   {loadingStep === 1
-                    ? "Co-Pilot analysoi..."
+                    ? "Co-Pilot is analyzing..."
                     : loadingStep === 2
-                    ? "Päivitetään kaaviota ja koodia..."
-                    : "Viimeistellään muutoksia..."}
+                    ? "Updating diagram and code..."
+                    : "Finalizing changes..."}
                 </span>
               </div>
               <div className="w-full bg-background/50 h-1 rounded-full overflow-hidden">
@@ -507,7 +507,7 @@ export function ChatSidebar({
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Kysy tai pyydä koodimuutosta..."
+          placeholder="Ask a question or request a code change..."
           className="flex-1 bg-background border border-border/60 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-purple-500 shadow-inner"
           disabled={isLoading}
         />

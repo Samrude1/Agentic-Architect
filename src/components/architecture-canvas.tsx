@@ -149,7 +149,7 @@ export function ArchitectureCanvas({
     <div className="flex flex-col h-full space-y-4">
       {!hideHeader && (
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold">Visuaalinen Arkkitehtuuri</h2>
+          <h2 className="text-xl font-semibold">Visual Architecture</h2>
           <div className="space-x-2">
             <Button variant="outline" onClick={handleGenerate} disabled={isGenerating || isSaving}>
               {isGenerating ? (
@@ -157,12 +157,12 @@ export function ArchitectureCanvas({
               ) : (
                 <Sparkles className="mr-2 h-4 w-4 text-purple-500" />
               )}
-              Generoi AI Arkkitehtuuri
+              Generate AI Architecture
             </Button>
             {projectId && (
               <Button onClick={handleSave} disabled={isGenerating || isSaving}>
                 {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                Tallenna
+                Save
               </Button>
             )}
           </div>
@@ -175,7 +175,7 @@ export function ArchitectureCanvas({
               <Sparkles className="h-5 w-5 text-purple-500 animate-spin" />
             </div>
             <span className="text-base font-bold text-foreground tracking-tight">
-              ⚡ Tekoäly-arkkitehti luo ja optimoi kaaviota...
+              ⚡ AI Architect is creating and optimizing the diagram...
             </span>
           </div>
         )}

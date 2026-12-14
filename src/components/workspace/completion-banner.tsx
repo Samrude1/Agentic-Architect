@@ -24,13 +24,13 @@ export function CompletionBanner({
         </div>
         <div>
           <p className="font-semibold text-sm text-foreground flex items-center gap-1.5">
-            <span>Arkkitehtuurikaavio valmis!</span>
+            <span>Architecture diagram ready!</span>
             <span className="text-xs font-normal text-muted-foreground">
-              ({nodeCount} komponenttia, {edgeCount} yhteyttä)
+              ({nodeCount} components, {edgeCount} connections)
             </span>
           </p>
           <p className="text-xs text-muted-foreground">
-            Järjestelmäkerrokset ja rajapinnat mallinnettu. Voit tutkia solmuja tai siirtyä seuraavaan vaiheeseen.
+            System layers and interfaces modeled. You can inspect nodes or proceed to the next step.
           </p>
         </div>
       </div>
@@ -41,13 +41,13 @@ export function CompletionBanner({
           className="bg-purple-600 hover:bg-purple-700 text-white font-medium text-xs h-8 shadow-sm"
         >
           <Database className="mr-1.5 h-3.5 w-3.5" />
-          Luo Tietokantamalli (Gate 1) &rarr;
+          Generate Database Model (Gate 1) &rarr;
         </Button>
         <button
           type="button"
           onClick={onDismiss}
           className="text-muted-foreground hover:text-foreground p-1 rounded-md hover:bg-muted"
-          title="Sulje ilmoitus"
+          title="Dismiss notice"
         >
           <X className="h-4 w-4" />
         </button>

@@ -83,7 +83,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
           render={<Link href={currentProjectId ? `/projects/${currentProjectId}` : "/"} />}
           nativeButton={false}
           className="shrink-0 h-8 w-8"
-          title="Takaisin projektilistaukseen"
+          title="Back to project overview"
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
@@ -91,16 +91,16 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
           <Sparkles className="h-4 w-4 text-purple-500 shrink-0" />
           <h1
             className="font-bold text-xs sm:text-sm tracking-tight truncate max-w-[80px] xs:max-w-[120px] sm:max-w-[160px] md:max-w-[200px]"
-            title={currentProjectName ? `Ajatushautomo: ${currentProjectName}` : "Arkkitehtuurin Hiekkalaatikko"}
+            title={currentProjectName ? `Playground: ${currentProjectName}` : "Architecture Sandbox"}
           >
-            {currentProjectName || "Arkkitehtuuri"}
+            {currentProjectName || "Architecture"}
           </h1>
         </div>
       </div>
 
       {/* Center: View Mode Toggle Tabs (Responsive & Compact with scrollable fallback) */}
       <div className="flex items-center justify-center min-w-0 flex-1 px-1">
-        <div role="tablist" aria-label="Työtilan näkymät" className="flex items-center bg-muted/60 p-0.5 sm:p-1 rounded-lg border border-border/50 text-xs font-medium overflow-x-auto max-w-full scrollbar-none gap-0.5 shrink-0">
+        <div role="tablist" aria-label="Workspace views" className="flex items-center bg-muted/60 p-0.5 sm:p-1 rounded-lg border border-border/50 text-xs font-medium overflow-x-auto max-w-full scrollbar-none gap-0.5 shrink-0">
           <button
             role="tab"
             aria-selected={activeTab === "canvas"}
@@ -110,10 +110,10 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                 ? "bg-background text-foreground shadow-sm font-semibold"
                 : "text-muted-foreground hover:text-foreground"
             }`}
-            title="Visuaalinen Kaavio"
+            title="Visual Diagram"
           >
             <LayoutGrid className="h-3.5 w-3.5 text-purple-500 shrink-0" />
-            <span>Kaavio</span>
+            <span>Canvas</span>
           </button>
 
           <button
@@ -125,12 +125,12 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                 ? "bg-background text-foreground shadow-sm font-semibold"
                 : "text-muted-foreground hover:text-foreground"
             }`}
-            title="Tietokantamalli (Data Gate 1)"
+            title="Database Schema (Data Gate 1)"
           >
             <Database className="h-3.5 w-3.5 text-purple-500 shrink-0" />
             <span>Gate 1</span>
             {agentUpdatedGates?.gate1 ? (
-              <span className="flex h-2 w-2 relative" title="Uusi päivitys odottaa tallennusta">
+              <span className="flex h-2 w-2 relative" title="New update pending save">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
               </span>
@@ -153,7 +153,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
             <Server className="h-3.5 w-3.5 text-purple-500 shrink-0" />
             <span>Gate 2</span>
             {agentUpdatedGates?.gate2 ? (
-              <span className="flex h-2 w-2 relative" title="Uusi päivitys odottaa tallennusta">
+              <span className="flex h-2 w-2 relative" title="New update pending save">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
               </span>
@@ -171,12 +171,12 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                 ? "bg-background text-foreground shadow-sm font-semibold"
                 : "text-muted-foreground hover:text-foreground"
             }`}
-            title="UI-Komponentit (Data Gate 3)"
+            title="UI Components (Data Gate 3)"
           >
             <LayoutGrid className="h-3.5 w-3.5 text-purple-500 shrink-0" />
             <span>Gate 3</span>
             {agentUpdatedGates?.gate3 ? (
-              <span className="flex h-2 w-2 relative" title="Uusi päivitys odottaa tallennusta">
+              <span className="flex h-2 w-2 relative" title="New update pending save">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
               </span>
@@ -196,10 +196,10 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
             variant="outline"
             size="sm"
             className="h-8 px-2 border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10 font-medium"
-            title="Työkalut (Vie, Security, Optimize, .env)"
+            title="Tools (Export, Security, Optimize, .env)"
           >
             <MoreHorizontal className="h-4 w-4" />
-            <span className="hidden sm:inline ml-1 text-xs">Työkalut</span>
+            <span className="hidden sm:inline ml-1 text-xs">Tools</span>
           </Button>
 
           {showToolsMenu && (
@@ -218,7 +218,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                 >
                   <Download className="h-3.5 w-3.5 text-purple-500 shrink-0" />
                   <div>
-                    <div className="font-semibold text-foreground">Vie Kaavio</div>
+                    <div className="font-semibold text-foreground">Export Diagram</div>
                     <div className="text-[10px] text-muted-foreground">PNG, SVG, Mermaid.js</div>
                   </div>
                 </button>
@@ -232,8 +232,8 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                 >
                   <Package className="h-3.5 w-3.5 text-purple-500 shrink-0" />
                   <div>
-                    <div className="font-semibold text-foreground">Paketoi & Luovuta</div>
-                    <div className="text-[10px] text-muted-foreground">Lataa .ZIP & Asennusohjeet</div>
+                    <div className="font-semibold text-foreground">Package & Handover</div>
+                    <div className="text-[10px] text-muted-foreground">Download .ZIP & Setup Guide</div>
                   </div>
                 </button>
 
@@ -252,9 +252,9 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                   )}
                   <div>
                     <div className="font-semibold text-foreground">
-                      {isAuditingSecurity ? "Tarkistetaan..." : "Security Check"}
+                      {isAuditingSecurity ? "Checking..." : "Security Check"}
                     </div>
-                    <div className="text-[10px] text-muted-foreground">OWASP Top 10 tarkastus</div>
+                    <div className="text-[10px] text-muted-foreground">OWASP Top 10 audit</div>
                   </div>
                 </button>
 
@@ -273,9 +273,9 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                   )}
                   <div>
                     <div className="font-semibold text-foreground">
-                      {isOptimizing ? "Optimoidaan..." : "Optimize Code"}
+                      {isOptimizing ? "Optimizing..." : "Optimize Code"}
                     </div>
-                    <div className="text-[10px] text-muted-foreground">Suorituskyky & Scorecard</div>
+                    <div className="text-[10px] text-muted-foreground">Performance & Scorecard</div>
                   </div>
                 </button>
 
@@ -288,8 +288,8 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                 >
                   <Key className="h-3.5 w-3.5 text-purple-500 shrink-0" />
                   <div>
-                    <div className="font-semibold text-foreground">Avaimet & .env</div>
-                    <div className="text-[10px] text-muted-foreground">API-avaimet & ympäristö</div>
+                    <div className="font-semibold text-foreground">Keys & .env</div>
+                    <div className="text-[10px] text-muted-foreground">API keys & environment</div>
                   </div>
                 </button>
               </div>
@@ -304,10 +304,10 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
             variant="outline"
             size="sm"
             className="h-8 px-2.5 border-purple-500/50 bg-purple-600/10 text-purple-600 dark:text-purple-400 hover:bg-purple-600/20 font-bold shadow-sm flex items-center"
-            title="Projektin Luovutus & Paketointi (.ZIP & Asennusohjeet)"
+            title="Project Handover & Packaging (.ZIP & Setup Guide)"
           >
             <Package className="h-3.5 w-3.5 text-purple-500 mr-1.5" />
-            <span>Paketoi</span>
+            <span>Package</span>
           </Button>
 
           <Button
@@ -315,10 +315,10 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
             variant="outline"
             size="sm"
             className="h-8 px-2 xl:px-2.5 border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10 font-medium"
-            title="Vie Kaavio (PNG, SVG, Mermaid.js)"
+            title="Export Diagram (PNG, SVG, Mermaid.js)"
           >
             <Download className="h-3.5 w-3.5 text-purple-500" />
-            <span className="hidden xl:inline ml-1.5">Vie</span>
+            <span className="hidden xl:inline ml-1.5">Export</span>
           </Button>
 
           <Button
@@ -331,7 +331,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                 ? "bg-purple-500/15 text-purple-600 dark:text-purple-400 animate-pulse border-purple-500/60"
                 : "text-purple-600 dark:text-purple-400 hover:bg-purple-500/10"
             }`}
-            title="OWASP Tietoturvatarkastus"
+            title="OWASP Security Check"
           >
             {isAuditingSecurity ? (
               <Loader2 className="h-3.5 w-3.5 text-purple-500 animate-spin" />
@@ -339,7 +339,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
               <ShieldCheck className="h-3.5 w-3.5 text-purple-500" />
             )}
             <span className="hidden xl:inline ml-1.5">
-              {isAuditingSecurity ? "Tarkistetaan..." : "Security"}
+              {isAuditingSecurity ? "Checking..." : "Security"}
             </span>
           </Button>
 
@@ -353,7 +353,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                 ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 animate-pulse border-amber-500/60 shadow-sm shadow-amber-500/20"
                 : "text-amber-600 dark:text-amber-400 hover:bg-amber-500/10"
             }`}
-            title="Koodin optimointi & Scorecard"
+            title="Code Optimization & Scorecard"
           >
             {isOptimizing ? (
               <Loader2 className="h-3.5 w-3.5 text-amber-500 animate-spin" />
@@ -361,7 +361,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
               <Zap className="h-3.5 w-3.5 text-amber-500" />
             )}
             <span className="hidden xl:inline ml-1.5">
-              {isOptimizing ? "Optimoidaan..." : "Optimize"}
+              {isOptimizing ? "Optimizing..." : "Optimize"}
             </span>
           </Button>
 
@@ -370,7 +370,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
             variant="outline"
             size="sm"
             className="h-8 px-2 xl:px-2.5 border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10 font-medium"
-            title={techProfile?.tierLabel ? `${techProfile.tierLabel} Avaimet & .env` : "Avaimet & .env"}
+            title={techProfile?.tierLabel ? `${techProfile.tierLabel} Keys & .env` : "Keys & .env"}
           >
             <Key className="h-3.5 w-3.5 text-purple-500" />
             <span className="hidden xl:inline ml-1.5">.env</span>
@@ -391,7 +391,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
           ) : (
             <Save className="h-3.5 w-3.5" />
           )}
-          <span className="hidden sm:inline ml-1.5">{savedSuccess ? "Tallennettu" : "Tallenna"}</span>
+          <span className="hidden sm:inline ml-1.5">{savedSuccess ? "Saved" : "Save"}</span>
         </Button>
       </div>
     </header>

@@ -5,7 +5,7 @@ describe("Mermaid Diagram Export Utility", () => {
   it("should handle empty nodes gracefully", () => {
     const result = canvasToMermaid([], []);
     expect(result).toContain("flowchart TD");
-    expect(result).toContain("Tyhjä arkkitehtuurikaavio");
+    expect(result).toContain("Empty architecture diagram");
   });
 
   it("should partition nodes into architectural tier subgraphs", () => {

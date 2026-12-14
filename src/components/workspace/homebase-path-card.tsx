@@ -32,7 +32,7 @@ export function HomebasePathCard({
         setBrowseError(res.error);
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Kansioselaimen avaaminen epäonnistui.";
+      const msg = err instanceof Error ? err.message : "Failed to open folder browser.";
       setBrowseError(msg);
     } finally {
       setIsBrowsing(false);
@@ -45,12 +45,12 @@ export function HomebasePathCard({
         <div className="flex items-center space-x-2 min-w-0">
           <Folder className="h-4 w-4 text-purple-500 shrink-0" />
           <h3 className="font-semibold text-xs sm:text-sm truncate">
-            Projektin Kotikansio{" "}
-            <span className="hidden md:inline text-muted-foreground font-normal">(Homebase)</span>
+            Project Homebase{" "}
+            <span className="hidden md:inline text-muted-foreground font-normal">(Root Folder)</span>
           </h3>
         </div>
         <span className="text-xs text-muted-foreground hidden sm:inline">
-          Koodikannan juuripolku levyllä
+          Codebase root path on disk
         </span>
       </div>
 
@@ -61,8 +61,8 @@ export function HomebasePathCard({
           size="icon"
           onClick={handleBrowseFolder}
           disabled={isBrowsing}
-          title="Valitse kotikansio Explorerista"
-          aria-label="Avaa kansioselain (Explorer)"
+          title="Choose homebase folder"
+          aria-label="Open folder browser"
           className="shrink-0 border-purple-500/30 hover:bg-purple-500/10 hover:border-purple-500/50"
         >
           {isBrowsing ? (
@@ -78,7 +78,7 @@ export function HomebasePathCard({
             setBrowseError(null);
             setTargetPath(e.target.value);
           }}
-          placeholder="Esim. C:\Users\samru\DEVELOPER\PROJECTS\my-app"
+          placeholder="e.g. C:\Users\samru\DEVELOPER\PROJECTS\my-app"
           className="font-mono text-xs"
         />
 
@@ -89,7 +89,7 @@ export function HomebasePathCard({
           onClick={() => onSaveTargetPath()}
           disabled={isBrowsing}
         >
-          Aseta polku
+          Set Path
         </Button>
       </div>
 

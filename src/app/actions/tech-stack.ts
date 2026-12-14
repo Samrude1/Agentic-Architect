@@ -92,15 +92,15 @@ function inferFallbackTechStack(prompt: string, _architectureJson?: string): Tec
     dbNeeded = false;
     dbType = "none";
     dbReason =
-      "Tämä sovellus on kevyt client-side -työkalu. Et tarvitse erillistä palvelintietokantaa – voit tallentaa tilan selaimen LocalStorageen tai React-tilaan.";
+      "This application is a lightweight client-side tool. You do not need a separate server database — you can store state in browser LocalStorage or React state.";
   } else if (tier === "heavy" && hasPayments) {
     dbType = "postgresql";
     dbReason =
-      "Monikäyttäjäinen SaaS- tai maksupalvelu hyötyy vahvasta PostgreSQL-relaatiotietokannasta (esim. Supabase tai Neon) tiukkojen tietokantatransaktioiden vuoksi.";
+      "A multi-user SaaS or payment service benefits from a robust PostgreSQL relational database (e.g., Supabase or Neon) for strict database transactions.";
   } else {
     dbType = "sqlite";
     dbReason =
-      "SQLite on paras ja nopein valinta paikalliseen tiedostopohjaiseen kehitykseen: se ei vaadi erillisen tietokantapalvelimen asennusta ja toimii 0-konfiguraatiolla.";
+      "SQLite is the best and fastest choice for local file-based development: it requires no separate database server installation and works with zero config.";
   }
 
   // Determine Required Environment Variables
@@ -110,17 +110,17 @@ function inferFallbackTechStack(prompt: string, _architectureJson?: string): Tec
     if (dbType === "sqlite") {
       envVars.push({
         key: "DATABASE_URL",
-        description: "Paikallisen SQLite-tietokantatiedoston osoite",
+        description: "Path to the local SQLite database file",
         sampleValue: 'file:./dev.db',
-        whereToGet: "Määritetään automaattisesti paikalliseen tiedostoon.",
+        whereToGet: "Configured automatically for a local file.",
         required: true,
       });
     } else {
       envVars.push({
         key: "DATABASE_URL",
-        description: "PostgreSQL-tietokannan yhteysosoite (connection string)",
-        sampleValue: 'postgresql://postgres:salasana@localhost:5432/sovellus?schema=public',
-        whereToGet: "Luo ilmainen tietokanta osoitteessa supabase.com tai neon.tech.",
+        description: "PostgreSQL database connection string",
+        sampleValue: 'postgresql://postgres:password@localhost:5432/app?schema=public',
+        whereToGet: "Create a free database at supabase.com or neon.tech.",
         required: true,
       });
     }
@@ -129,16 +129,16 @@ function inferFallbackTechStack(prompt: string, _architectureJson?: string): Tec
   if (hasAuthOrUsers) {
     envVars.push({
       key: "NEXTAUTH_SECRET",
-      description: "Istuntotokeneiden ja evästeiden salausavain",
+      description: "Encryption key for session tokens and cookies",
       sampleValue: "your-random-32-char-secret-key",
-      whereToGet: "Luo satunnainen avain komennolla `openssl rand -base64 32`.",
+      whereToGet: "Generate a random key with `openssl rand -base64 32`.",
       required: true,
     });
     envVars.push({
       key: "NEXTAUTH_URL",
-      description: "Sovelluksen perusosoite autentikaation uudelleenohjauksille",
+      description: "Base URL of the application for authentication redirects",
       sampleValue: "http://localhost:3000",
-      whereToGet: "Paikallisesti kehittäessä http://localhost:3000.",
+      whereToGet: "For local development, use http://localhost:3000.",
       required: true,
     });
   }
@@ -146,9 +146,9 @@ function inferFallbackTechStack(prompt: string, _architectureJson?: string): Tec
   if (hasAi) {
     envVars.push({
       key: "OPENROUTER_API_KEY",
-      description: "OpenRouter- tai OpenAI-yhteysavain tekoälymallien kutsumiseen",
+      description: "OpenRouter or OpenAI API key for calling AI models",
       sampleValue: "your-openrouter-api-key-here",
-      whereToGet: "Hanki avain osoitteesta openrouter.ai/keys tai platform.openai.com.",
+      whereToGet: "Get a key at openrouter.ai/keys or platform.openai.com.",
       required: true,
     });
   }
@@ -156,16 +156,16 @@ function inferFallbackTechStack(prompt: string, _architectureJson?: string): Tec
   if (hasPayments) {
     envVars.push({
       key: "STRIPE_SECRET_KEY",
-      description: "Stripe-maksupalvelun salainen API-avain",
+      description: "Stripe payment service secret API key",
       sampleValue: "your-stripe-secret-key-here",
-      whereToGet: "Luo maksuton kehitystili ja kopioi avain osoitteesta dashboard.stripe.com/apikeys.",
+      whereToGet: "Create a free developer account and copy the key at dashboard.stripe.com/apikeys.",
       required: true,
     });
     envVars.push({
       key: "STRIPE_WEBHOOK_SECRET",
-      description: "Maksutapahtumien webhook-allekirjoituksen varmenne",
+      description: "Webhook signature verification secret for payment events",
       sampleValue: "your-stripe-webhook-secret-here",
-      whereToGet: "Saat tämän Stripe CLI -työkalulla tai Stripe Dashboardin Webhooks-osiosta.",
+      whereToGet: "Obtain this via the Stripe CLI or the Webhooks section in the Stripe Dashboard.",
       required: false,
     });
   }
@@ -173,9 +173,9 @@ function inferFallbackTechStack(prompt: string, _architectureJson?: string): Tec
   if (hasEmail) {
     envVars.push({
       key: "RESEND_API_KEY",
-      description: "Resend-sähköpostipalvelun API-avain transaktiosähköposteille",
+      description: "Resend email service API key for transactional emails",
       sampleValue: "your-resend-api-key-here",
-      whereToGet: "Luo ilmainen tunnus osoitteessa resend.com ja luo API-avain.",
+      whereToGet: "Create a free account at resend.com and generate an API key.",
       required: true,
     });
   }
@@ -184,35 +184,35 @@ function inferFallbackTechStack(prompt: string, _architectureJson?: string): Tec
   let envExampleContent = "";
   if (envVars.length === 0) {
     envExampleContent = `# .env.local.example
-# Tämä projekti on kevyt sovellus (Lightweight Client App).
-# Et tarvitse erillisiä ympäristömuuttujia tai ulkoisia API-avaimia suorittaaksesi sovelluksen!
+# This project is a Lightweight Client App.
+# You do not need any separate environment variables or external API keys to run the application!
 `;
   } else {
     envExampleContent = `# .env.local.example
-# Kopioi tämä tiedosto nimellä .env.local ja aseta omat avaimesi:
+# Copy this file to .env.local and set your own keys:
 # cp .env.local.example .env.local
-# HUOM: Älä koskaan kommitoi todellisia salaisia avaimia versionhallintaan!
+# NOTE: Never commit real secret keys to version control!
 
 ${envVars
-  .map((ev) => `# ${ev.description}\n# Hanki avain: ${ev.whereToGet}\n${ev.key}="${ev.sampleValue}"\n`)
+  .map((ev) => `# ${ev.description}\n# Where to get: ${ev.whereToGet}\n${ev.key}="${ev.sampleValue}"\n`)
   .join("\n")}`;
   }
 
-  let tierLabel = "🟡 Standardi Fullstack";
-  let summary = "Käyttää standardia Next.js-palvelinrakennetta ja kevyttä SQLite-tietokantaa.";
+  let tierLabel = "🟡 Standard Fullstack";
+  let summary = "Uses a standard Next.js server architecture and a lightweight SQLite database.";
   let guidance =
-    "Projekti käyttää vakiintunutta täyden pinon arkkitehtuuria. Voit ajaa tietokannan paikallisesti ilman ulkoisia pilvipalveluita.";
+    "The project uses an established fullstack architecture. You can run the database locally without external cloud services.";
 
   if (tier === "lightweight") {
-    tierLabel = "🟢 Kevyt sovellus (Lightweight)";
-    summary = "Kevyt client-side -sovellus ilman raskasta taustajärjestelmää tai tietokantaa.";
+    tierLabel = "🟢 Lightweight App";
+    summary = "Lightweight client-side application without a heavy backend or database.";
     guidance =
-      "Tämä sovellus ei tarvitse tietokanta-asennuksia tai API-avaimia. Se toimii heti suoraan selaimessa!";
+      "This application does not require database setup or API keys. It works immediately right in the browser!";
   } else if (tier === "heavy") {
-    tierLabel = "🟣 Vaativa SaaS & AI (Enterprise)";
-    summary = "Vaativa fullstack-järjestelmä, joka vaatii ulkoisia palveluita ja API-avaimia.";
+    tierLabel = "🟣 Enterprise SaaS & AI";
+    summary = "Demanding fullstack system requiring external services and API keys.";
     guidance =
-      "Tämä sovellus vaatii toimiakseen ulkoisia palveluita (kuten Stripe tai AI). Muista kopioida .env.local.example ja asettaa tarvittavat avaimet ennen tuotantoon viemistä.";
+      "This application requires external services (such as Stripe or AI) to function. Remember to copy .env.local.example and configure the required keys before deploying to production.";
   }
 
   return {
@@ -254,24 +254,24 @@ Rules:
 Respond ONLY with valid JSON in this exact structure without markdown backticks:
 {
   "tier": "lightweight|standard|heavy",
-  "tierLabel": "🟢 Kevyt sovellus|🟡 Standardi Fullstack|🟣 Vaativa SaaS & AI",
+  "tierLabel": "🟢 Lightweight App|🟡 Standard Fullstack|🟣 Enterprise SaaS & AI",
   "database": {
     "needed": true|false,
     "type": "none|sqlite|postgresql",
-    "reason": "Selitys suomeksi miksi tämä tietokanta valittiin"
+    "reason": "Explanation in English of why this database was chosen"
   },
   "envVariables": [
     {
       "key": "KEY_NAME",
-      "description": "Kuvaus suomeksi",
-      "sampleValue": "esimerkki",
-      "whereToGet": "Mistä avaimen saa suomeksi",
+      "description": "Description in English",
+      "sampleValue": "example",
+      "whereToGet": "Where to get the key in English",
       "required": true
     }
   ],
-  "envExampleContent": "Koko .env.local.example tiedoston teksti",
-  "summary": "Yhteenveto suomeksi",
-  "guidance": "Opastus käyttäjälle suomeksi"
+  "envExampleContent": "Full .env.local.example file text",
+  "summary": "Summary in English",
+  "guidance": "Guidance for the user in English"
 }`;
 
       const response = await openai.chat.completions.create({

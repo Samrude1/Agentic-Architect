@@ -50,7 +50,7 @@ export function ProjectHandoverModal({
   open,
   onOpenChange,
   projectId = "",
-  projectName = "Sovellus",
+  projectName = "Application",
   targetPath = "",
   prismaSchema = "",
   apiCode = "",
@@ -70,11 +70,11 @@ export function ProjectHandoverModal({
   } | null>(null);
 
   // Clean slug for display
-  const cleanSlug = (projectName || "projekti")
+  const cleanSlug = (projectName || "project")
     .toLowerCase()
     .replace(/[^a-z0-9_-]/g, "-")
     .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "") || "projekti";
+    .replace(/^-|-$/g, "") || "project";
 
   const copyToClipboard = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
@@ -97,7 +97,7 @@ export function ProjectHandoverModal({
 
       const res = await buildProjectZipBase64(options);
       if (!res.success || !res.zipBase64) {
-        throw new Error(res.error || "Zip-paketin luonti epäonnistui.");
+        throw new Error(res.error || "Failed to create ZIP package.");
       }
 
       // Convert base64 to blob and trigger download
@@ -111,14 +111,14 @@ export function ProjectHandoverModal({
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = res.filename || `${cleanSlug}-valmis-paketti.zip`;
+      anchor.download = res.filename || `${cleanSlug}-turnkey-package.zip`;
       document.body.appendChild(anchor);
       anchor.click();
       document.body.removeChild(anchor);
       URL.revokeObjectURL(url);
     } catch (err) {
       console.error("Error downloading zip:", err);
-      alert(err instanceof Error ? err.message : "Zip-paketin lataus epäonnistui.");
+      alert(err instanceof Error ? err.message : "Failed to download ZIP package.");
     } finally {
       setIsZipping(false);
     }
@@ -150,7 +150,7 @@ export function ProjectHandoverModal({
     } catch (err) {
       setScaffoldResult({
         success: false,
-        error: err instanceof Error ? err.message : "Kohdekansion täydennys epäonnistui.",
+        error: err instanceof Error ? err.message : "Failed to scaffold target folder.",
       });
     } finally {
       setIsScaffolding(false);
@@ -158,12 +158,12 @@ export function ProjectHandoverModal({
   };
 
   const handleAskCopilot = () => {
-    const prompt = `Projekti "${projectName}" on nyt valmis ja paketoitu luovutusta varten!
-Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
-1. Miten otan puretun koodin käyttöön omassa IDE-kehitysympäristössäni (esim. VS Code / Cursor).
-2. Mitä komentoja minun tulee ajaa järjestyksessä (riippuvuudet, .env, tietokanta ja kehityspalvelin).
-3. Miten voin testata että Data Gate 2:n rajapinnat ja Data Gate 3:n käyttöliittymä toimivat yhdessä.
-4. Parhaat vinkit projektin jatkokehitykseen.`;
+    const prompt = `The project "${projectName}" is now ready and packaged for handover!
+Give me a clear, step-by-step quickstart guide in English:
+1. How to open and set up the extracted code in my IDE (e.g., VS Code / Cursor).
+2. Which commands I need to run in order (dependencies, .env, database, and dev server).
+3. How to test that the Data Gate 2 API endpoints and Data Gate 3 UI work together.
+4. Best practices and next steps for further development.`;
 
     onTriggerCopilotGuidance?.(prompt);
     onOpenChange(false);
@@ -181,13 +181,13 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
               </div>
               <div>
                 <DialogTitle className="text-lg sm:text-xl font-bold flex items-center gap-2">
-                  <span>Projektin Luovutus & Paketointi</span>
+                  <span>Project Handover & Packaging</span>
                   <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-semibold">
                     Turnkey Ready
                   </span>
                 </DialogTitle>
                 <DialogDescription className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                  Luovuta koko {projectName} -sovellus itsenäisenä .ZIP-tiedostona tai täydennä kohdekansio ajovalmiiksi.
+                  Hand over the entire {projectName} application as a standalone .ZIP archive or scaffold the target folder ready to run.
                 </DialogDescription>
               </div>
             </div>
@@ -204,7 +204,7 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
               }`}
             >
               <Package className="h-3.5 w-3.5" />
-              <span>Paketointi & Luovutus</span>
+              <span>Package & Handover</span>
             </button>
 
             <button
@@ -216,7 +216,7 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
               }`}
             >
               <Terminal className="h-3.5 w-3.5" />
-              <span>Asennus- & IDE-ohjeet</span>
+              <span>Setup & IDE Guide</span>
             </button>
 
             <button
@@ -228,14 +228,14 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
               }`}
             >
               <Bot className="h-3.5 w-3.5 text-purple-400" />
-              <span>Co-Pilot Opastus</span>
+              <span>Co-Pilot Guidance</span>
             </button>
           </div>
         </div>
 
         {/* Modal Body */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
-          {/* TAB 1: PAKETOINTI (.ZIP & LEVY) */}
+          {/* TAB 1: PACKAGING (.ZIP & DISK) */}
           {activeTab === "package" && (
             <div className="space-y-6 animate-in fade-in-50 duration-200">
               {/* Primary Download Action Card */}
@@ -243,13 +243,13 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
                     <h4 className="font-bold text-sm sm:text-base text-foreground flex items-center gap-2">
-                      <span>1. Lataa itsenäinen .ZIP-koodipaketti</span>
+                      <span>1. Download standalone .ZIP code package</span>
                       <span className="text-[10px] font-semibold bg-purple-500/20 text-purple-600 dark:text-purple-300 px-2 py-0.5 rounded-full border border-purple-500/30">
-                        Suositeltu
+                        Recommended
                       </span>
                     </h4>
                     <p className="text-xs text-muted-foreground">
-                      Paketoi sovelluksen koodin, Next.js 15 konfiguraatiot, package.json-riippuvuudet, Prisma-skeeman ja asennusoppaan suoraan ladattavaksi zipiksi.
+                      Packages application code, Next.js 15 configs, package.json dependencies, Prisma schema, and setup guide into a downloadable ZIP.
                     </p>
                   </div>
 
@@ -262,13 +262,13 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                     {isZipping ? (
                       <>
                         <Loader2 className="mr-2 h-4 w-4 animate-spin shrink-0" />
-                        <span>Paketoidaan .ZIP...</span>
+                        <span>Packaging .ZIP...</span>
                       </>
                     ) : (
                       <>
                         <Download className="mr-2 h-4 w-4 shrink-0" />
                         <div className="flex flex-col items-start leading-tight text-left">
-                          <span className="text-sm">Lataa .ZIP-paketti</span>
+                          <span className="text-sm">Download .ZIP Package</span>
                           <span className="text-[10px] text-purple-200 font-normal">
                             {cleanSlug.length > 22 ? `${cleanSlug.slice(0, 20)}...` : cleanSlug}.zip
                           </span>
@@ -285,10 +285,10 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                   <div className="space-y-1 min-w-0">
                     <h4 className="font-bold text-sm text-foreground flex items-center gap-2">
                       <FolderSync className="h-4 w-4 text-emerald-500 shrink-0" />
-                      <span>2. Täydennä paikallinen kotikansio ajovalmiiksi</span>
+                      <span>2. Scaffold local target folder ready to run</span>
                     </h4>
                     <p className="text-xs text-muted-foreground">
-                      Kirjoittaa puuttuvat peruskivet (<code className="text-xs bg-muted px-1 py-0.5 rounded">package.json</code>, <code className="text-xs bg-muted px-1 py-0.5 rounded">tsconfig.json</code>, <code className="text-xs bg-muted px-1 py-0.5 rounded">src/app/layout.tsx</code>, jne.) suoraan projektin kotikansioon.
+                      Writes missing boilerplate files (<code className="text-xs bg-muted px-1 py-0.5 rounded">package.json</code>, <code className="text-xs bg-muted px-1 py-0.5 rounded">tsconfig.json</code>, <code className="text-xs bg-muted px-1 py-0.5 rounded">src/app/layout.tsx</code>, etc.) directly into the project target folder.
                     </p>
                     {targetPath ? (
                       <p className="text-xs font-mono text-purple-600 dark:text-purple-400 pt-1 truncate max-w-lg">
@@ -296,7 +296,7 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                       </p>
                     ) : (
                       <p className="text-xs text-amber-500 pt-1">
-                        ⚠️ Kotikansiota ei ole asetettu työtilassa.
+                        ⚠️ Target path is not set in the workspace.
                       </p>
                     )}
                   </div>
@@ -311,12 +311,12 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                     {isScaffolding ? (
                       <>
                         <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin shrink-0" />
-                        <span>Kirjoitetaan...</span>
+                        <span>Writing...</span>
                       </>
                     ) : (
                       <>
                         <FolderSync className="mr-1.5 h-3.5 w-3.5 shrink-0" />
-                        <span>Täydennä kansio</span>
+                        <span>Scaffold Folder</span>
                       </>
                     )}
                   </Button>
@@ -334,13 +334,13 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                       <>
                         <CheckCircle2 className="h-4 w-4 flex-none text-emerald-500" />
                         <span>
-                          Kohdekansio täydennetty onnistuneesti! Kirjoitettu {scaffoldResult.writtenCount} käynnistystiedostoa levylle.
+                          Target folder scaffolded successfully! Wrote {scaffoldResult.writtenCount} starter files to disk.
                         </span>
                       </>
                     ) : (
                       <>
                         <AlertCircle className="h-4 w-4 flex-none text-red-500" />
-                        <span>{scaffoldResult.error || "Virhe kohdekansion kirjoituksessa."}</span>
+                        <span>{scaffoldResult.error || "Error writing to target folder."}</span>
                       </>
                     )}
                   </div>
@@ -350,7 +350,7 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
               {/* Package Contents Checklist */}
               <div className="space-y-3">
                 <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                  Mitä toimitettava paketti sisältää:
+                  What&apos;s included in the package:
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div className="flex items-center space-x-2.5 p-2.5 rounded-lg border bg-muted/40 text-xs">
@@ -380,7 +380,7 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                   <div className="flex items-center space-x-2.5 p-2.5 rounded-lg border bg-muted/40 text-xs">
                     <Layers className="h-4 w-4 text-amber-500 flex-none" />
                     <div>
-                      <div className="font-semibold text-foreground">Next.js 15 & Tailwind Riippuvuudet</div>
+                      <div className="font-semibold text-foreground">Next.js 15 & Tailwind Dependencies</div>
                       <div className="text-[10px] text-muted-foreground">package.json, tsconfig.json, next.config.ts</div>
                     </div>
                   </div>
@@ -388,7 +388,7 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                   <div className="flex items-center space-x-2.5 p-2.5 rounded-lg border bg-muted/40 text-xs">
                     <CheckCircle2 className="h-4 w-4 text-blue-500 flex-none" />
                     <div>
-                      <div className="font-semibold text-foreground">Käynnistyssivu & Prisma Singleton</div>
+                      <div className="font-semibold text-foreground">Starter Page & Prisma Singleton</div>
                       <div className="text-[10px] text-muted-foreground">src/app/page.tsx, layout.tsx, prisma.ts</div>
                     </div>
                   </div>
@@ -396,7 +396,7 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                   <div className="flex items-center space-x-2.5 p-2.5 rounded-lg border bg-muted/40 text-xs">
                     <Terminal className="h-4 w-4 text-pink-500 flex-none" />
                     <div>
-                      <div className="font-semibold text-foreground">Asennusohjeet & Arkkitehtuuri</div>
+                      <div className="font-semibold text-foreground">Setup Guide & Architecture</div>
                       <div className="text-[10px] text-muted-foreground">README.md, docs/ARCHITECTURE.md</div>
                     </div>
                   </div>
@@ -405,16 +405,16 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
             </div>
           )}
 
-          {/* TAB 2: ASENNUS- & IDE-OHJEET */}
+          {/* TAB 2: SETUP & IDE GUIDE */}
           {activeTab === "instructions" && (
             <div className="space-y-6 animate-in fade-in-50 duration-200">
               <div className="p-4 rounded-xl border bg-muted/30 space-y-2">
                 <h4 className="font-bold text-sm text-foreground flex items-center gap-2">
                   <Terminal className="h-4 w-4 text-purple-500" />
-                  <span>Käyttöönotto 5 minuutissa missä tahansa IDE:ssä</span>
+                  <span>Up and running in 5 minutes in any IDE</span>
                 </h4>
                 <p className="text-xs text-muted-foreground">
-                  Noudata näitä vaiheita kun olet purkanut .ZIP-paketin tai avannut kotikansion editorissasi (VS Code, Cursor, Windsurf tai Antigravity).
+                  Follow these steps after extracting the .ZIP package or opening the target folder in your editor (VS Code, Cursor, Windsurf, or Antigravity).
                 </p>
               </div>
 
@@ -422,7 +422,7 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
               <div className="p-4 rounded-xl border border-purple-500/30 bg-purple-500/5 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-foreground">
-                    ⚡ Pikakomento (Kaikki asennukset yhdellä rivillä):
+                    ⚡ Quick Command (All setup steps in one line):
                   </span>
                   <button
                     onClick={() =>
@@ -431,7 +431,7 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                     className="text-xs flex items-center gap-1 text-purple-600 dark:text-purple-400 font-semibold hover:underline"
                   >
                     {copiedIndex === 999 ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                    <span>{copiedIndex === 999 ? "Kopioitu!" : "Kopioi komento"}</span>
+                    <span>{copiedIndex === 999 ? "Copied!" : "Copy command"}</span>
                   </button>
                 </div>
                 <pre className="p-2.5 rounded-lg bg-black/90 text-emerald-400 font-mono text-xs overflow-x-auto">
@@ -445,14 +445,14 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                 <div className="p-3.5 rounded-lg border bg-card space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-foreground">
-                      Vaihe 1: Siirry kansioon ja avaa IDE
+                      Step 1: Navigate to folder and open IDE
                     </span>
                     <button
                       onClick={() => copyToClipboard(`cd ${cleanSlug}\ncode .`, 1)}
                       className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
                     >
                       {copiedIndex === 1 ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
-                      <span>{copiedIndex === 1 ? "Kopioitu" : "Kopioi"}</span>
+                      <span>{copiedIndex === 1 ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
                   <pre className="p-2 rounded bg-muted font-mono text-xs text-foreground">
@@ -464,14 +464,14 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                 <div className="p-3.5 rounded-lg border bg-card space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-foreground">
-                      Vaihe 2: Asenna riippuvuudet
+                      Step 2: Install dependencies
                     </span>
                     <button
                       onClick={() => copyToClipboard("npm install", 2)}
                       className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
                     >
                       {copiedIndex === 2 ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
-                      <span>{copiedIndex === 2 ? "Kopioitu" : "Kopioi"}</span>
+                      <span>{copiedIndex === 2 ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
                   <pre className="p-2 rounded bg-muted font-mono text-xs text-foreground">
@@ -483,14 +483,14 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                 <div className="p-3.5 rounded-lg border bg-card space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-foreground">
-                      Vaihe 3: Kopioi ympäristötiedosto (.env)
+                      Step 3: Copy environment file (.env)
                     </span>
                     <button
                       onClick={() => copyToClipboard("cp .env.example .env.local", 3)}
                       className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
                     >
                       {copiedIndex === 3 ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
-                      <span>{copiedIndex === 3 ? "Kopioitu" : "Kopioi"}</span>
+                      <span>{copiedIndex === 3 ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
                   <pre className="p-2 rounded bg-muted font-mono text-xs text-foreground">
@@ -502,14 +502,14 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                 <div className="p-3.5 rounded-lg border bg-card space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-foreground">
-                      Vaihe 4: Luo tietokanta (Prisma)
+                      Step 4: Push database schema (Prisma)
                     </span>
                     <button
                       onClick={() => copyToClipboard("npx prisma db push", 4)}
                       className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
                     >
                       {copiedIndex === 4 ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
-                      <span>{copiedIndex === 4 ? "Kopioitu" : "Kopioi"}</span>
+                      <span>{copiedIndex === 4 ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
                   <pre className="p-2 rounded bg-muted font-mono text-xs text-foreground">
@@ -521,28 +521,28 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                 <div className="p-3.5 rounded-lg border bg-card space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-foreground">
-                      Vaihe 5: Käynnistä kehityspalvelin
+                      Step 5: Start development server
                     </span>
                     <button
                       onClick={() => copyToClipboard("npm run dev", 5)}
                       className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
                     >
                       {copiedIndex === 5 ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
-                      <span>{copiedIndex === 5 ? "Kopioitu" : "Kopioi"}</span>
+                      <span>{copiedIndex === 5 ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
                   <pre className="p-2 rounded bg-muted font-mono text-xs text-foreground">
                     npm run dev
                   </pre>
                   <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                    Avaa selain: <strong>http://localhost:3000</strong>
+                    Open in browser: <strong>http://localhost:3000</strong>
                   </p>
                 </div>
               </div>
             </div>
           )}
 
-          {/* TAB 3: COPILOT OPASTUS */}
+          {/* TAB 3: COPILOT GUIDANCE */}
           {activeTab === "copilot" && (
             <div className="space-y-6 animate-in fade-in-50 duration-200">
               <div className="p-5 rounded-xl border-2 border-purple-500/40 bg-gradient-to-br from-purple-500/15 via-indigo-500/10 to-background space-y-4">
@@ -552,10 +552,10 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                   </div>
                   <div className="space-y-1">
                     <h4 className="font-bold text-base text-foreground">
-                      Haluatko että Co-Pilot opastaa käyttöönoton askel askeleelta?
+                      Want Co-Pilot to guide you through setup step by step?
                     </h4>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Voit siirtää asennusohjeiden läpikäynnin suoraan Co-Pilot-chatiin. Co-Pilot antaa sinulle räätälöidyt ohjeet projektin {projectName} ajamiseen, virheiden välttämiseen ja ympäristömuuttujien konfigurointiin.
+                      You can hand off the setup walkthrough directly to Co-Pilot chat. Co-Pilot will give you tailored instructions for running {projectName}, avoiding common pitfalls, and configuring environment variables.
                     </p>
                   </div>
                 </div>
@@ -566,7 +566,7 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
                     className="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-md"
                   >
                     <Bot className="mr-2 h-4 w-4" />
-                    <span>Pyydä Co-Pilotia opastamaan chatissa ➔</span>
+                    <span>Ask Co-Pilot to guide in chat ➔</span>
                   </Button>
                 </div>
               </div>
@@ -574,13 +574,13 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
               <div className="p-4 rounded-xl border bg-muted/20 space-y-2 text-xs text-muted-foreground">
                 <p className="font-semibold text-foreground flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5 text-purple-500" />
-                  <span>Mitä Co-Pilot osaa kertoa?</span>
+                  <span>What can Co-Pilot help with?</span>
                 </p>
                 <ul className="list-disc pl-5 space-y-1">
-                  <li>Miten testata Route Handler API -päätepisteitä esim. curlilla tai Postmanilla.</li>
-                  <li>Miten käyttää Prisma Studiota (<code className="text-[11px] bg-muted px-1">npx prisma studio</code>) tietokannan selailuun.</li>
-                  <li>Miten viedä projekti tuotantoon (Vercel, Docker tai Netlify).</li>
-                  <li>Miten lisätä uusia malleja skeemaan ja päivittää UI-näkymiä.</li>
+                  <li>How to test Route Handler API endpoints using curl or Postman.</li>
+                  <li>How to use Prisma Studio (<code className="text-[11px] bg-muted px-1">npx prisma studio</code>) to browse the database.</li>
+                  <li>How to deploy the project to production (Vercel, Docker, or Netlify).</li>
+                  <li>How to add new models to the schema and update UI views.</li>
                 </ul>
               </div>
             </div>
@@ -591,11 +591,11 @@ Anna minulle tarkka, selkeä suomenkielinen pika-aloitusopas:
         <div className="p-4 border-t bg-muted/20 flex flex-wrap items-center justify-between gap-3 flex-none">
           <div className="text-xs text-muted-foreground flex items-center gap-1.5">
             <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-            <span>Kaikki tiedostot noudattavat Next.js 15 App Router -standardeja.</span>
+            <span>All files follow Next.js 15 App Router standards.</span>
           </div>
 
           <Button variant="ghost" size="sm" onClick={() => onOpenChange(false)}>
-            Sulje
+            Close
           </Button>
         </div>
       </DialogContent>

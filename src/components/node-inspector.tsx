@@ -51,15 +51,15 @@ export function NodeInspector({
   };
 
   const handleAICheck = () => {
-    const prompt = `Suorita arkkitehtuurin tarkistus (Audit) komponentille "${label}" (ID: ${selectedNode.id}):
-- Teknologia: "${tech || "Ei määritelty"}"
-- Kuvaus: "${description || "Ei kuvausta"}"
-- Arkkitehtuurikerros: ${selectedNode.type || "default"}
+    const prompt = `Perform an architecture audit on component "${label}" (ID: ${selectedNode.id}):
+- Technology: "${tech || "Not specified"}"
+- Description: "${description || "No description"}"
+- Architecture layer: ${selectedNode.type || "default"}
 
-Arvioi tämä komponentti osana kokonaisarkkitehtuuria:
-1. Onko sen roolissa, teknologiassa tai kytkennöissä puutteita tai tietoturvariskejä?
-2. Anna konkreettiset parannussuositukset.
-(HUOM: Jos päivität kaaviota update_architecture-työkalulla, säilytä aina kaikki muut työtilan solmut ja yhteydet).`;
+Evaluate this component as part of the overall architecture:
+1. Are there any gaps, bottlenecks, or security risks in its role, technology, or connections?
+2. Provide concrete recommendations for improvement.
+(NOTE: If you update the diagram using the update_architecture tool, always preserve all other nodes and connections in the workspace).`;
 
     onTriggerAICheck(prompt);
   };
@@ -77,7 +77,7 @@ Arvioi tämä komponentti osana kokonaisarkkitehtuuria:
             <p className="text-sm text-muted-foreground font-mono">ID: {selectedNode.id}</p>
           </div>
         </div>
-        <Button variant="ghost" size="icon-sm" onClick={onClose} title="Sulje paneeli">
+        <Button variant="ghost" size="icon-sm" onClick={onClose} title="Close panel">
           <X className="h-4 w-4" />
         </Button>
       </div>
@@ -88,13 +88,13 @@ Arvioi tämä komponentti osana kokonaisarkkitehtuuria:
         <div className="space-y-1.5">
           <label htmlFor="node-label" className="text-sm font-semibold text-foreground flex items-center gap-1.5">
             <FileText className="h-4 w-4 text-muted-foreground" />
-            Komponentin Nimi
+            Component Name
           </label>
           <Input
             id="node-label"
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            placeholder="esim. PostgreSQL Database"
+            placeholder="e.g., PostgreSQL Database"
             className="bg-background text-base h-10 px-3"
           />
         </div>
@@ -103,25 +103,25 @@ Arvioi tämä komponentti osana kokonaisarkkitehtuuria:
         <div className="space-y-1.5">
           <label htmlFor="node-tech" className="text-sm font-semibold text-foreground flex items-center gap-1.5">
             <Cpu className="h-4 w-4 text-muted-foreground" />
-            Teknologia / Työkalu
+            Technology / Tool
           </label>
           <Input
             id="node-tech"
             value={tech}
             onChange={(e) => setTech(e.target.value)}
-            placeholder="esim. Prisma / PostgreSQL"
+            placeholder="e.g., Prisma / PostgreSQL"
             className="bg-background text-base h-10 px-3"
           />
         </div>
 
         {/* Description */}
         <div className="space-y-1.5">
-          <label htmlFor="node-description" className="text-sm font-semibold text-foreground">Kuvaus & Rooli</label>
+          <label htmlFor="node-description" className="text-sm font-semibold text-foreground">Description & Role</label>
           <textarea
             id="node-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Määritä komponentin tehtävä arkkitehtuurissa..."
+            placeholder="Define the component's role in the architecture..."
             rows={3}
             className="w-full bg-background border border-input rounded-md px-3.5 py-2.5 text-base focus:outline-none focus:ring-1 focus:ring-ring"
           />
@@ -129,12 +129,12 @@ Arvioi tämä komponentti osana kokonaisarkkitehtuuria:
 
         {/* Layer Info */}
         <div className="p-3.5 rounded-lg border bg-muted/20 space-y-1 text-sm">
-          <div className="font-semibold text-muted-foreground">Arkkitehtuurikerros:</div>
+          <div className="font-semibold text-muted-foreground">Architecture Layer:</div>
           <div className="text-foreground font-mono font-medium">
             {selectedNode.type === "input"
               ? "Layer 0 — Client / UI"
               : selectedNode.type === "output"
-              ? "Layer 3 — Data / Storage / Ulkoinen API"
+              ? "Layer 3 — Data / Storage / External API"
               : "Layer 1/2 — Gateway & Business Logic"}
           </div>
         </div>
@@ -145,12 +145,12 @@ Arvioi tämä komponentti osana kokonaisarkkitehtuuria:
             {saveAnimation ? (
               <>
                 <CheckCircle2 className="mr-2 h-4 w-4 text-green-400 animate-bounce" />
-                Tallennettu!
+                Saved!
               </>
             ) : (
               <>
                 <Save className="mr-2 h-4 w-4" />
-                Tallenna muutokset nodeen
+                Save node changes
               </>
             )}
           </Button>
@@ -162,7 +162,7 @@ Arvioi tämä komponentti osana kokonaisarkkitehtuuria:
             size="default"
           >
             <Sparkles className="mr-2 h-4 w-4 text-purple-500" />
-            AI Tarkista tämä node
+            AI Audit this node
           </Button>
         </div>
       </div>

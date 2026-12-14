@@ -348,7 +348,7 @@ export function PlaygroundWorkspace({
       }
 
       setSavedGates((prev) => ({ ...prev, [data.gate]: false }));
-      const summary = data.summary || "Agentti päivitti koodin tuotantovalmiiksi.";
+      const summary = data.summary || "Agent updated code to production-ready.";
       const timestamp = Date.now();
       setAgentCodeNotification({
         gate: data.gate,
@@ -374,7 +374,7 @@ export function PlaygroundWorkspace({
     startTransition(async () => {
       const generatedName = initialPrompt
         ? initialPrompt.slice(0, 30).trim() + (initialPrompt.length > 30 ? "..." : "")
-        : "Uusi Arkkitehtuuriprojekti";
+        : "New Architecture Project";
       const newProject = await createProjectWithArchitecture(
         generatedName,
         initialPrompt,
@@ -392,15 +392,15 @@ export function PlaygroundWorkspace({
     const pathToSave = typeof overridePath === "string" ? overridePath : targetPath;
     if (!currentProjectId) {
       if (pathToSave.trim()) {
-        showDiskMessage("success", `Kotikansio valittu: ${pathToSave}`, 3500);
+        showDiskMessage("success", `Target path selected: ${pathToSave}`, 3500);
       }
       return;
     }
     try {
       await updateProjectTargetPath(currentProjectId, pathToSave);
-      showDiskMessage("success", "Kotikansio (Target Path) tallennettu.", 3000);
+      showDiskMessage("success", "Target path saved.", 3000);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Kotikansion tallennus epäonnistui.";
+      const msg = err instanceof Error ? err.message : "Failed to save target path.";
       showDiskMessage("error", msg, 5000);
     }
   };
@@ -459,22 +459,22 @@ export function PlaygroundWorkspace({
   const handleOptimizationClick = useCallback(() => {
     if (isOptimizing) return;
     const targetLabel = currentProjectName?.trim()
-      ? `projektin ${currentProjectName.trim()}`
-      : "projektin";
+      ? `project ${currentProjectName.trim()}`
+      : "the project";
 
     setConfirmDialog({
       open: true,
-      title: "Haluatko ajaa optimoinnin läpi?",
-      description: `Tämä toiminto suorittaa ${targetLabel} koodipohjan analyysin: tarkastaa turvonneet tiedostot (> 1 000 riviä), etsii spagettikoodin, sekä tutkii tietokantaindeksit ja välimuististrategiat.`,
-      confirmLabel: "Kyllä, aja läpi",
-      cancelLabel: "Peruuta",
+      title: "Run optimization audit?",
+      description: `This action analyzes the codebase of ${targetLabel}: checks for bloated files (> 1,000 lines), detects spaghetti code, and inspects database indexes and caching strategies.`,
+      confirmLabel: "Yes, run audit",
+      cancelLabel: "Cancel",
       variant: "warning",
       icon: <Zap className="h-5 w-5" />,
       consequences: [
-        "Skannaa projektin lähdekooditiedostot ja hälyttää yli 1 000 rivin tiedostoista",
-        "Tarkastaa arkkitehtuurin ja kerrosjaon spagettikoodin varalta",
-        "Analysoi tietokantamallien indeksit ja Next.js-välimuistin",
-        "Antaa selkeät parannusehdotukset ilman suoria koodimuutoksia",
+        "Scans project source files and flags files over 1,000 lines",
+        "Checks architecture and layering for spaghetti code",
+        "Analyzes database model indexes and Next.js caching",
+        "Provides clear improvement suggestions without modifying code",
       ],
       onConfirm: async () => {
         setConfirmDialog((prev) => ({ ...prev, open: false }));
@@ -500,12 +500,12 @@ export function PlaygroundWorkspace({
       open: true,
       title: options.title,
       description: options.description,
-      confirmLabel: "Kyllä, generoi uudelleen",
+      confirmLabel: "Yes, regenerate",
       variant: "warning",
       icon: options.icon,
       consequences: [
-        `Nykyinen näytöllä oleva ${options.draftLabel} korvataan uudella`,
-        "Levyllä olevat tiedostot eivät muutu ennen kuin painat 'Kirjoita levylle'",
+        `The current ${options.draftLabel} on screen will be replaced with a new one`,
+        "Files on disk will not change until you click 'Write to disk'",
       ],
       onConfirm: async () => {
         setConfirmDialog((prev) => ({ ...prev, open: false }));
@@ -592,10 +592,10 @@ export function PlaygroundWorkspace({
               )}
 
               <div className="flex items-center justify-between mb-2">
-                <h2 className="text-base font-semibold text-foreground">Visuaalinen Kaavio</h2>
+                <h2 className="text-base font-semibold text-foreground">Visual Canvas</h2>
                 <span className="text-sm text-muted-foreground font-medium">
-                  {nodes.length} komponenttia kaaviossa{" "}
-                  {selectedNode ? "• Valittuna: " + ((selectedNode.data?.label as string) || selectedNode.id) : ""}
+                  {nodes.length} components in diagram{" "}
+                  {selectedNode ? "• Selected: " + ((selectedNode.data?.label as string) || selectedNode.id) : ""}
                 </span>
               </div>
               <div className="flex-1 min-h-0 relative">
@@ -644,10 +644,10 @@ export function PlaygroundWorkspace({
                   confirmGateRegeneration(
                     Boolean(prismaSchema.trim()),
                     {
-                      title: "Generoidaanko tietokantamalli uudelleen?",
+                      title: "Regenerate database schema?",
                       description:
-                        "Projektilla on jo generoitu Prisma-skeema. Uudelleengenerointi korvaa nykyisen luonnoksen tekoälyn luomalla uudella versiolla.",
-                      draftLabel: "Prisma-skeemaluonnos",
+                        "This project already has a generated Prisma schema. Regenerating will replace the current draft with a new AI-generated version.",
+                      draftLabel: "Prisma schema draft",
                       icon: <Database className="h-5 w-5" />,
                     },
                     handleGenerateSchema
@@ -669,10 +669,10 @@ export function PlaygroundWorkspace({
                   confirmGateRegeneration(
                     Boolean(apiCode.trim()),
                     {
-                      title: "Generoidaanko API-koodi uudelleen?",
+                      title: "Regenerate API code?",
                       description:
-                        "Projektilla on jo generoitu taustajärjestelmän API-koodi. Uudelleengenerointi korvaa nykyisen koodiluonnoksen.",
-                      draftLabel: "API-koodiluonnos",
+                        "This project already has generated backend API code. Regenerating will replace the current code draft.",
+                      draftLabel: "API code draft",
                       icon: <Server className="h-5 w-5" />,
                     },
                     handleGenerateApiRoutes
@@ -694,10 +694,10 @@ export function PlaygroundWorkspace({
                   confirmGateRegeneration(
                     Boolean(uiCode.trim()),
                     {
-                      title: "Generoidaanko UI-komponentit uudelleen?",
+                      title: "Regenerate UI components?",
                       description:
-                        "Projektilla on jo generoitu käyttöliittymäkomponenttiluonnos. Uudelleengenerointi korvaa nykyisen koodin tekoälyn luomalla uudella versiolla.",
-                      draftLabel: "UI-koodiluonnos",
+                        "This project already has a generated UI component draft. Regenerating will replace the current code with a new AI-generated version.",
+                      draftLabel: "UI code draft",
                       icon: <LayoutGrid className="h-5 w-5" />,
                     },
                     handleGenerateUiComponents
@@ -765,12 +765,12 @@ export function PlaygroundWorkspace({
           }
           nextStepLabel={
             diffDialog.relativePath === "prisma/schema.prisma"
-              ? "Siirry Data Gate 2:een (API) →"
+              ? "Proceed to Data Gate 2 (API) →"
               : diffDialog.relativePath === "src/app/api/endpoints/route.ts"
-              ? "Siirry Data Gate 3:een (UI) →"
+              ? "Proceed to Data Gate 3 (UI) →"
               : diffDialog.relativePath === "src/components/features/dashboard.tsx"
-              ? "🎉 Kaikki 3 Gatea valmiina! Paketoi ja luovuta projekti →"
-              : "Valmis"
+              ? "🎉 All 3 Gates complete! Package & hand over project →"
+              : "Done"
           }
         />
       )}

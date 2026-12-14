@@ -71,7 +71,7 @@ export async function inspectTargetProject(
     return {
       isValidTarget: false,
       targetPath,
-      error: val.error || "Virheellinen kotikansio.",
+      error: val.error || "Invalid homebase directory.",
       exists: false,
       files: emptyFiles,
       totalFilesCount: 0,
@@ -155,7 +155,7 @@ export async function scaffoldProjectTargetFolder(
   if (!targetPath) {
     return {
       success: false,
-      error: "Kotikansiota (Project Homebase Directory) ei ole asetettu.",
+      error: "Project Homebase Directory is not set.",
     };
   }
 
@@ -282,11 +282,11 @@ export async function buildProjectZipBase64(
     return {
       success: true,
       zipBase64,
-      filename: `${slug}-valmis-paketti.zip`,
+      filename: `${slug}-ready-package.zip`,
       fileCount: addedFiles.size,
     };
   } catch (error: unknown) {
-    const errorMsg = error instanceof Error ? error.message : "Zip-paketin luonti epäonnistui.";
+    const errorMsg = error instanceof Error ? error.message : "Failed to create ZIP package.";
     console.error("Failed to build project zip:", error);
     return { success: false, error: errorMsg };
   }

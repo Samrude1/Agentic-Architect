@@ -30,7 +30,7 @@ export function IdeaInputForm() {
       const result = await parseUploadedFile(formData);
       setExtractedText(result.text);
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Tiedoston lukeminen epäonnistui.";
+      const message = err instanceof Error ? err.message : "Failed to read file.";
       setParseError(message);
       setFile(null);
       setExtractedText("");
@@ -54,20 +54,20 @@ export function IdeaInputForm() {
       try {
         let combined = prompt.trim();
         if (extractedText.trim()) {
-          combined += `\n\n--- SISÄLTÖ TIEDOSTOSTA (${file?.name}) ---\n${extractedText.trim()}`;
+          combined += `\n\n--- CONTENT FROM FILE (${file?.name}) ---\n${extractedText.trim()}`;
         }
 
         const rawTitle =
           file?.name.replace(/\.[^.]+$/, "") ||
           prompt.trim().split(/\r?\n/)[0]?.slice(0, 60) ||
-          "Uusi Arkkitehtuuriprojekti";
-        const projectName = rawTitle.trim() || "Uusi Arkkitehtuuriprojekti";
+          "New Architecture Project";
+        const projectName = rawTitle.trim() || "New Architecture Project";
 
         const project = await createProject(projectName, combined);
         router.push(`/playground?projectId=${project.id}`);
       } catch (err: unknown) {
         const message =
-          err instanceof Error ? err.message : "Projektin luominen epäonnistui.";
+          err instanceof Error ? err.message : "Failed to create project.";
         setParseError(message);
       }
     });
@@ -77,13 +77,13 @@ export function IdeaInputForm() {
     <form onSubmit={handleSubmit} className="space-y-4 bg-background p-6 rounded-xl border shadow-sm">
       <div className="space-y-2">
         <label htmlFor="prompt-input" className="text-base font-semibold text-foreground">
-          Kuvaile ohjelmistoideasi tai vaatimukset
+          Describe your software idea or requirements
         </label>
         <textarea
           id="prompt-input"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          placeholder="esim. 'Tarvitsen SaaS-verkkokauppa-alustan, jossa on Stripe-maksut, Next.js frontend, PostgreSQL-tietokanta ja sähköposti-ilmoitukset...'"
+          placeholder="e.g., 'I need a SaaS e-commerce platform with Stripe payments, Next.js frontend, PostgreSQL database, and email notifications...'"
           className="flex min-h-[140px] w-full rounded-md border border-input bg-muted/20 px-4 py-3 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 leading-relaxed"
           disabled={isPending}
         />
@@ -98,7 +98,7 @@ export function IdeaInputForm() {
             ) : (
               <Upload className="h-4 w-4 text-muted-foreground" />
             )}
-            <span>{isParsingFile ? "Luetaan tiedostoa..." : "Lataa spesifikaatio (.pdf, .txt, .md)"}</span>
+            <span>{isParsingFile ? "Reading file..." : "Upload specification (.pdf, .txt, .md)"}</span>
             <input
               type="file"
               accept=".pdf,.txt,.md"
@@ -140,7 +140,7 @@ export function IdeaInputForm() {
           ) : (
             <Sparkles className="mr-2 h-4 w-4 text-purple-400" />
           )}
-          Aloita Arkkitehtuurin Suunnittelu
+          Start Architecture Design
         </Button>
       </div>
     </form>

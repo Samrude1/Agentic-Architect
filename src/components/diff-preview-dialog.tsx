@@ -48,7 +48,7 @@ export interface DiffPreviewDialogProps {
 export function DiffPreviewDialog({
   open,
   onOpenChange,
-  title = "Tiedoston tallennuksen esikatselu (Diff Preview)",
+  title = "File Save Preview (Diff Preview)",
   relativePath,
   fullPath,
   diff,
@@ -57,7 +57,7 @@ export function DiffPreviewDialog({
   writeResult,
   onConfirmWrite,
   onNextStep,
-  nextStepLabel = "Jatka seuraavaan vaiheeseen →",
+  nextStepLabel = "Continue to next step →",
 }: DiffPreviewDialogProps) {
   const [copied, setCopied] = useState(false);
 
@@ -88,10 +88,10 @@ export function DiffPreviewDialog({
               </div>
               <div>
                 <h2 className="text-xl font-bold text-foreground">
-                  Vaihe suoritettu onnistuneesti! 🎉
+                  Step completed successfully! 🎉
                 </h2>
                 <p className="text-sm text-muted-foreground mt-0.5">
-                  Tiedosto ja sen tarvitsemat kansiot luotiin paikalliseen tiedostojärjestelmään.
+                  The file and its required directories were created in the local filesystem.
                 </p>
               </div>
             </div>
@@ -101,7 +101,7 @@ export function DiffPreviewDialog({
               <div className="flex items-start space-x-3">
                 <FolderCheck className="h-4 w-4 text-emerald-500 flex-none mt-0.5" />
                 <div className="space-y-0.5 flex-1 min-w-0">
-                  <div className="font-semibold text-foreground">Tiedostopolku levyltä:</div>
+                  <div className="font-semibold text-foreground">File path on disk:</div>
                   <div className="font-mono text-purple-400 bg-background/80 p-2 rounded-lg border border-border/40 break-all select-all">
                     {writeResult?.fullPath || fullPath}
                   </div>
@@ -110,23 +110,23 @@ export function DiffPreviewDialog({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div className="p-3 rounded-lg bg-background/60 border border-border/30">
-                  <span className="text-muted-foreground block text-[11px]">Tila:</span>
+                  <span className="text-muted-foreground block text-[11px]">Status:</span>
                   <span className="font-semibold text-emerald-400 flex items-center mt-0.5">
                     <Check className="h-3.5 w-3.5 mr-1" />
-                    Kirjoitettu onnistuneesti ({diff?.additions || 0} riviä)
+                    Written successfully ({diff?.additions || 0} lines)
                   </span>
                 </div>
 
                 <div className="p-3 rounded-lg bg-background/60 border border-border/30">
-                  <span className="text-muted-foreground block text-[11px]">Turvallisuus / Varmuuskopio:</span>
+                  <span className="text-muted-foreground block text-[11px]">Safety / Backup:</span>
                   <span className="font-medium text-foreground/90 mt-0.5 block truncate">
                     {writeResult?.backupCreated ? (
                       <span className="text-amber-400">
-                        Varmuuskopio luotu ({writeResult.backupPath})
+                        Backup created ({writeResult.backupPath})
                       </span>
                     ) : (
                       <span className="text-emerald-400">
-                        Uusi tiedosto luotu turvallisesti
+                        New file created safely
                       </span>
                     )}
                   </span>
@@ -139,10 +139,10 @@ export function DiffPreviewDialog({
               <Sparkles className="h-5 w-5 text-purple-400 flex-none mt-0.5" />
               <div className="space-y-1">
                 <span className="font-bold text-purple-300">
-                  Tämä vaihe on nyt 100 % valmis ja vahvistettu levylle!
+                  This step is now 100% complete and verified on disk!
                 </span>
                 <p className="text-foreground/80 leading-relaxed">
-                  Voit nyt siirtyä suoraan seuraavaan vaiheeseen kehittämään arkkitehtuurin muita osa-alueita tai tarkastella koodia rauhassa.
+                  You can now proceed directly to the next step to develop other parts of the architecture or review the code at your own pace.
                 </p>
               </div>
             </div>
@@ -153,7 +153,7 @@ export function DiffPreviewDialog({
                 onClick={() => onOpenChange(false)}
                 className="flex-1 sm:flex-initial"
               >
-                Sulje ikkuna
+                Close window
               </Button>
               {onNextStep && (
                 <Button
@@ -181,7 +181,7 @@ export function DiffPreviewDialog({
                   <div>
                     <DialogTitle className="text-lg font-bold tracking-tight">{title}</DialogTitle>
                     <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-                      Tarkista AI-generoiman tiedoston muutokset ennen levylle kirjoittamista
+                      Review AI-generated file changes before writing to disk
                     </DialogDescription>
                   </div>
                 </div>
@@ -196,12 +196,12 @@ export function DiffPreviewDialog({
                   {copied ? (
                     <>
                       <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-500" />
-                      Kopioitu
+                      Copied
                     </>
                   ) : (
                     <>
                       <Copy className="mr-1.5 h-3.5 w-3.5" />
-                      Kopioi koodi
+                      Copy code
                     </>
                   )}
                 </Button>
@@ -210,7 +210,7 @@ export function DiffPreviewDialog({
               {/* Path info and Stats bar */}
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="font-mono bg-muted/60 px-2.5 py-1 rounded-md text-foreground/90 border border-border/40 truncate max-w-xl">
-                  <span className="text-muted-foreground mr-1">Polku:</span>
+                  <span className="text-muted-foreground mr-1">Path:</span>
                   <span className="font-semibold text-purple-400">{relativePath}</span>
                   {fullPath && (
                     <span className="text-muted-foreground text-[11px] ml-2 hidden sm:inline">
@@ -224,12 +224,12 @@ export function DiffPreviewDialog({
                     {isNewFile ? (
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                         <Sparkles className="mr-1 h-3 w-3" />
-                        Uusi tiedosto ({diff.additions} riviä)
+                        New file ({diff.additions} lines)
                       </span>
                     ) : isIdentical ? (
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
                         <FileCheck className="mr-1 h-3 w-3" />
-                        Identtinen levyn kanssa
+                        Identical to disk
                       </span>
                     ) : (
                       <div className="flex items-center space-x-1.5">
@@ -240,7 +240,7 @@ export function DiffPreviewDialog({
                           -{diff.deletions}
                         </span>
                         <span className="text-muted-foreground text-[11px]">
-                          ({diff.unchanged} muuttumatonta)
+                          ({diff.unchanged} unchanged)
                         </span>
                       </div>
                     )}
@@ -254,15 +254,15 @@ export function DiffPreviewDialog({
               {isLoadingPreview ? (
                 <div className="p-3 bg-muted/40 rounded-xl flex items-center space-x-2 text-xs text-muted-foreground">
                   <Loader2 className="h-4 w-4 animate-spin text-purple-400" />
-                  <span>Luetaan levyn nykytilaa ja lasketaan erotuksia (diff)...</span>
+                  <span>Reading current disk state and calculating diff...</span>
                 </div>
               ) : isNewFile ? (
                 <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-start space-x-2.5 text-xs text-emerald-300">
                   <Sparkles className="h-4 w-4 text-emerald-400 flex-none mt-0.5" />
                   <div>
-                    <p className="font-semibold text-emerald-200">Uusi tiedosto luodaan turvallisesti</p>
+                    <p className="font-semibold text-emerald-200">New file will be created safely</p>
                     <p className="text-emerald-300/80 text-[11px] mt-0.5">
-                      Tiedostoa ei ole vielä olemassa valitussa kotikansiossa. Tallennus luo tiedoston ja sen yläkansiot automaattisesti.
+                      The file does not exist yet in the selected root directory. Saving will automatically create the file and its parent directories.
                     </p>
                   </div>
                 </div>
@@ -270,9 +270,9 @@ export function DiffPreviewDialog({
                 <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl flex items-start space-x-2.5 text-xs text-blue-300">
                   <FileCheck className="h-4 w-4 text-blue-400 flex-none mt-0.5" />
                   <div>
-                    <p className="font-semibold text-blue-200">Tiedosto on jo ajan tasalla</p>
+                    <p className="font-semibold text-blue-200">File is already up to date</p>
                     <p className="text-blue-300/80 text-[11px] mt-0.5">
-                      Levyllä oleva versio vastaa täysin tekoälyn nykyistä koodiluonnosta. Ylikirjoitukselle ei ole tarvetta.
+                      The version on disk matches the current AI code draft completely. No overwrite is needed.
                     </p>
                   </div>
                 </div>
@@ -280,9 +280,9 @@ export function DiffPreviewDialog({
                 <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-start space-x-2.5 text-xs text-amber-300">
                   <ShieldCheck className="h-4 w-4 text-amber-400 flex-none mt-0.5" />
                   <div>
-                    <p className="font-semibold text-amber-200">Olemassa oleva tiedosto korvataan — Automaattinen varmuuskopiointi päällä</p>
+                    <p className="font-semibold text-amber-200">Existing file will be replaced — Automatic backup enabled</p>
                     <p className="text-amber-300/80 text-[11px] mt-0.5">
-                      Nykyinen levyversio varmuuskopioidaan automaattisesti hakemistoon <code className="bg-black/30 px-1 py-0.5 rounded text-amber-200">.agentic-backup/&lt;aikaleima&gt;/</code> ennen korvaamista, joten mitään ei katoa.
+                      The current version on disk will be automatically backed up to <code className="bg-black/30 px-1 py-0.5 rounded text-amber-200">.agentic-backup/&lt;timestamp&gt;/</code> before replacing, so nothing is lost.
                     </p>
                   </div>
                 </div>
@@ -294,11 +294,11 @@ export function DiffPreviewDialog({
               {isLoadingPreview ? (
                 <div className="h-full flex items-center justify-center p-8 text-muted-foreground">
                   <Loader2 className="h-6 w-6 animate-spin mr-2 text-purple-400" />
-                  <span>Lasketaan diff-erotusta...</span>
+                  <span>Calculating diff...</span>
                 </div>
               ) : !diff ? (
                 <div className="h-full flex items-center justify-center p-8 text-muted-foreground">
-                  <span>Ei esikatseltavaa sisältöä.</span>
+                  <span>No content to preview.</span>
                 </div>
               ) : (
                 <table className="w-full border-collapse">
@@ -355,7 +355,7 @@ export function DiffPreviewDialog({
                 disabled={isWriting}
                 className="flex-1 sm:flex-initial"
               >
-                Sulje esikatselu
+                Close preview
               </Button>
 
               <Button
@@ -372,22 +372,22 @@ export function DiffPreviewDialog({
                 {isWriting ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Kirjoitetaan levylle...
+                    Writing to disk...
                   </>
                 ) : isIdentical ? (
                   <>
                     <FileCheck className="mr-1.5 h-4 w-4" />
-                    Tiedosto on jo identtinen
+                    File is already identical
                   </>
                 ) : isNewFile ? (
                   <>
                     <HardDrive className="mr-1.5 h-4 w-4" />
-                    Luo ja kirjoita tiedosto levylle
+                    Create and write file to disk
                   </>
                 ) : (
                   <>
                     <HardDrive className="mr-1.5 h-4 w-4" />
-                    Vahvista ja ylikirjoita (varmuuskopioidaan)
+                    Confirm and overwrite (backed up)
                   </>
                 )}
               </Button>

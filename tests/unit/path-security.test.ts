@@ -18,14 +18,14 @@ describe("validateProjectTargetPath Security Guardrails", () => {
     const driveRoot = isWin ? "C:\\" : "/";
     const res = validateProjectTargetPath(driveRoot);
     expect(res.isValid).toBe(false);
-    expect(res.error).toContain("juurihakemistoa");
+    expect(res.error).toContain("drive root directory");
   });
 
   it("rejects raw user home directory without project subfolder", () => {
     const home = os.homedir();
     const res = validateProjectTargetPath(home);
     expect(res.isValid).toBe(false);
-    expect(res.error).toContain("pääkansiota");
+    expect(res.error).toContain("home directory");
   });
 
   it("rejects Windows and POSIX system folders", () => {
@@ -40,7 +40,7 @@ describe("validateProjectTargetPath Security Guardrails", () => {
     for (const dPath of dangerousPaths) {
       const res = validateProjectTargetPath(dPath);
       expect(res.isValid).toBe(false);
-      expect(res.error).toContain("Järjestelmäkansioon");
+      expect(res.error).toContain("system directory");
     }
   });
 
@@ -81,7 +81,7 @@ describe("validateProjectFileWritePath Allowlist & Traversal", () => {
     for (const target of unallowed) {
       const res = validateProjectFileWritePath(safeTarget, target);
       expect(res.isValid).toBe(false);
-      expect(res.error).toContain("sallittujen kirjoituskohteiden listalla");
+      expect(res.error).toContain("not in the list of allowed write targets");
     }
   });
 

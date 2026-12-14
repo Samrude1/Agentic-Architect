@@ -43,17 +43,17 @@ export function Gate2ApiTab({
             </h3>
             {isSaved && !hasStagedChanges && (
               <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center gap-1">
-                <Check className="h-3 w-3" /> Tallennettu levylle
+                <Check className="h-3 w-3" /> Saved to disk
               </span>
             )}
             {hasStagedChanges && (
               <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center gap-1">
-                <AlertCircle className="h-3 w-3" /> Odottaa tallennusta
+                <AlertCircle className="h-3 w-3" /> Pending save
               </span>
             )}
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Generoi tuotantovalmiit Next.js Route Handlerit ja Server Actionit Zod-syötevalidoinnilla (<code className="text-foreground font-mono">src/app/api/endpoints/route.ts</code>).
+            Generate production-ready Next.js Route Handlers and Server Actions with Zod input validation (<code className="text-foreground font-mono">src/app/api/endpoints/route.ts</code>).
           </p>
         </div>
 
@@ -72,7 +72,7 @@ export function Gate2ApiTab({
               ) : (
                 <HardDrive className="h-4 w-4" />
               )}
-              <span>Tallenna muutokset levylle</span>
+              <span>Save changes to disk</span>
             </Button>
           ) : isSaved ? (
             // State: Saved -> ONE primary button: Siirry seuraavaan vaiheeseen
@@ -83,10 +83,10 @@ export function Gate2ApiTab({
                 variant="outline"
                 size="sm"
                 className="text-xs border-green-500/30 text-green-600 hover:bg-green-500/10"
-                title="Päivitä levylle uudestaan tarvittaessa"
+                title="Re-write to disk if needed"
               >
                 <Check className="mr-1.5 h-3.5 w-3.5 text-green-500" />
-                Kirjoitettu levylle
+                Written to disk
               </Button>
               {onNavigateNext && (
                 <Button
@@ -94,7 +94,7 @@ export function Gate2ApiTab({
                   size="sm"
                   className="bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-sm h-9 px-4 flex items-center gap-1.5"
                 >
-                  <span>Siirry Gate 3:een (UI)</span>
+                  <span>Go to Gate 3 (UI)</span>
                   <span className="text-sm font-black">➔</span>
                 </Button>
               )}
@@ -108,7 +108,7 @@ export function Gate2ApiTab({
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md h-9 px-4 flex items-center gap-2"
             >
               {isWritingToDisk ? <Loader2 className="h-4 w-4 animate-spin" /> : <HardDrive className="h-4 w-4" />}
-              <span>Kirjoita levylle</span>
+              <span>Write to disk</span>
             </Button>
           ) : (
             // State: Empty -> Generate code
@@ -119,7 +119,7 @@ export function Gate2ApiTab({
               className="bg-purple-600 hover:bg-purple-700 text-white font-medium"
             >
               {isGeneratingApi ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Sparkles className="mr-1.5 h-4 w-4" />}
-              <span>Generoi API-koodi AI:lla</span>
+              <span>Generate API Code with AI</span>
             </Button>
           )}
 
@@ -131,10 +131,10 @@ export function Gate2ApiTab({
               variant="ghost"
               size="sm"
               className="text-xs text-muted-foreground hover:text-foreground"
-              title="Generoi koodi uudelleen arkkitehtuurin pohjalta"
+              title="Regenerate API code from architecture"
             >
               <Sparkles className="mr-1 h-3.5 w-3.5" />
-              <span>Generoi uudelleen</span>
+              <span>Regenerate</span>
             </Button>
           )}
         </div>
@@ -150,10 +150,10 @@ export function Gate2ApiTab({
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm font-bold text-foreground">
-                  ⚡ Vaihe 2/3: Tekoäly on päivittänyt API-koodin työtilassa
+                  ⚡ Step 2/3: AI updated the API code in workspace
                 </span>
                 <span className="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold px-2 py-0.5 rounded-full">
-                  Odottaa tallennusta levylle
+                  Pending disk save
                 </span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -162,7 +162,7 @@ export function Gate2ApiTab({
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold pt-0.5 flex items-center gap-1.5">
                 <span>👉</span>
                 <span>
-                  <strong>Mitä teet nyt:</strong> Paina vihreää <strong>[ Tallenna muutokset levylle ]</strong> -painiketta. Pääset tarkastamaan Diff-esikatselun ennen tallennusta!
+                  <strong>What to do next:</strong> Click the green <strong>[ Save changes to disk ]</strong> button. You will review the Diff preview before saving!
                 </span>
               </p>
             </div>
@@ -180,7 +180,7 @@ export function Gate2ApiTab({
               ) : (
                 <HardDrive className="h-4 w-4" />
               )}
-              <span>Tallenna muutokset levylle</span>
+              <span>Save changes to disk</span>
             </Button>
             {onDismissAgentUpdate && (
               <button
@@ -188,7 +188,7 @@ export function Gate2ApiTab({
                 onClick={onDismissAgentUpdate}
                 className="text-xs text-muted-foreground hover:text-foreground px-2.5 py-1.5 rounded-lg hover:bg-muted transition-colors"
               >
-                Sulje
+                Dismiss
               </button>
             )}
           </div>
@@ -204,11 +204,11 @@ export function Gate2ApiTab({
             </div>
             <div>
               <div className="text-xs font-bold text-foreground flex items-center gap-2">
-                <span>✅ Gate 2 (API) on valmis ja tallennettu levylle!</span>
+                <span>✅ Gate 2 (API) is complete and saved to disk!</span>
                 <span className="text-[10px] text-muted-foreground font-mono">src/app/api/endpoints/route.ts</span>
               </div>
               <p className="text-[11px] text-muted-foreground mt-0.5">
-                Taustajärjestelmän reitit ovat valmiina. Siirry seuraavaksi Gate 3:een (UI Components) tarkastamaan käyttöliittymä.
+                Backend routes are ready. Proceed to Gate 3 (UI Components) to review the frontend views.
               </p>
             </div>
           </div>
@@ -229,9 +229,9 @@ export function Gate2ApiTab({
       <div className="p-3 bg-purple-500/10 border border-purple-500/20 rounded-xl flex items-start space-x-2.5 text-xs text-purple-300 flex-none">
         <Sparkles className="h-4 w-4 text-purple-400 flex-none mt-0.5" />
         <div>
-          <span className="font-semibold text-purple-200">AI Co-Pilot -apukuljettaja:</span>{" "}
+          <span className="font-semibold text-purple-200">AI Co-Pilot Advisory:</span>{" "}
           <span className="text-foreground/80">
-            Päätepisteet ja Zod-skeemat generoidaan arkkitehtuurin pohjalta. Tarkista koodi ja vahvista levykirjoitus <strong>Diff-esikatselun</strong> kautta ennen paikallista tallennusta.
+            Endpoints and Zod schemas are generated from your architecture. Review the code and confirm disk writes via <strong>Diff Preview</strong> before saving locally.
           </span>
         </div>
       </div>
@@ -266,9 +266,9 @@ export function Gate2ApiTab({
           <div className="h-full border border-dashed rounded-lg flex flex-col items-center justify-center p-8 text-center bg-muted/20 space-y-3">
             <Server className="h-10 w-10 text-muted-foreground/50" />
             <div>
-              <h4 className="font-semibold text-sm">Ei vielä generoituja API-rajapintoja</h4>
+              <h4 className="font-semibold text-sm">No API endpoints generated yet</h4>
               <p className="text-xs text-muted-foreground max-w-sm mt-1">
-                Paina &quot;Generoi API-koodi AI:lla&quot; -painiketta luodaksesi arkkitehtuurikaaviosi (Layer 1 Gateway & Layer 2 Services) ja tietomallin pohjalta tuotantovalmiit rajapintareitit.
+                Click &quot;Generate API Code with AI&quot; to create production-ready route handlers from your architecture diagram (Layer 1 Gateway &amp; Layer 2 Services) and data model.
               </p>
             </div>
             <Button
@@ -282,7 +282,7 @@ export function Gate2ApiTab({
               ) : (
                 <Sparkles className="mr-1.5 h-4 w-4" />
               )}
-              Generoi API-koodi AI:lla
+              Generate API Code with AI
             </Button>
           </div>
         )}

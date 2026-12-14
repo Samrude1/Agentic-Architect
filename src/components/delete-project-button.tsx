@@ -28,7 +28,7 @@ export function DeleteProjectButton({ projectId, projectName }: DeleteProjectBut
     return (
       <div className="flex items-center space-x-2 bg-destructive/10 p-1.5 rounded-lg border border-destructive/20 text-xs">
         <span className="text-destructive font-medium px-1">
-          Poistetaanko {projectName ? `"${projectName}"` : "projekti"}?
+          Delete {projectName ? `"${projectName}"` : "project"}?
         </span>
         <Button
           variant="destructive"
@@ -36,7 +36,7 @@ export function DeleteProjectButton({ projectId, projectName }: DeleteProjectBut
           onClick={handleDelete}
           disabled={isPending}
         >
-          {isPending ? <Loader2 className="h-3 w-3 animate-spin" /> : "Kyllä, poista"}
+          {isPending ? <Loader2 className="h-3 w-3 animate-spin" /> : "Yes, delete"}
         </Button>
         <Button
           variant="ghost"
@@ -44,7 +44,7 @@ export function DeleteProjectButton({ projectId, projectName }: DeleteProjectBut
           onClick={() => setShowConfirm(false)}
           disabled={isPending}
         >
-          Peruuta
+          Cancel
         </Button>
       </div>
     );
@@ -57,7 +57,7 @@ export function DeleteProjectButton({ projectId, projectName }: DeleteProjectBut
       onClick={() => setShowConfirm(true)}
     >
       <Trash2 className="mr-1.5 h-4 w-4" />
-      Poista projekti
+      Delete project
     </Button>
   );
 }

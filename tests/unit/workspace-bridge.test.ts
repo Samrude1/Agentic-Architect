@@ -146,10 +146,10 @@ describe("Live Workspace Bridge & /api/chat Route", () => {
     expect(response.status).toBe(200);
 
     const textStream = await response.text();
-    expect(textStream).toContain("Optimointianalyysi");
-    expect(textStream).toContain("Paisuneet tiedostot");
-    expect(textStream).toContain("Spagettikoodi");
-    expect(textStream).toContain("Parannusehdotukset");
+    expect(textStream).toContain("Optimization Analysis");
+    expect(textStream).toContain("Bloated Files");
+    expect(textStream).toContain("Spaghetti Code");
+    expect(textStream).toContain("Concrete Improvement Proposals");
   });
 
   it("applies code optimization across all gates when confirmed by user", async () => {

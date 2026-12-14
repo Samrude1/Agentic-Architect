@@ -59,7 +59,7 @@ describe("Native Folder Picker Action (pickLocalFolderAction)", () => {
 
     const res = await pickLocalFolderAction();
     expect(res.success).toBe(false);
-    expect(res.error).toContain("estetty turvallisuussyistä");
+    expect(res.error).toContain("blocked for security reasons");
   });
 
   it("blocks OS folder dialog in hosted cloud environments like Vercel", async () => {
@@ -67,7 +67,7 @@ describe("Native Folder Picker Action (pickLocalFolderAction)", () => {
 
     const res = await pickLocalFolderAction();
     expect(res.success).toBe(false);
-    expect(res.error).toContain("paikallisessa kehitysympäristössä");
+    expect(res.error).toContain("local development");
     expect(execFileMock).not.toHaveBeenCalled();
   });
 });

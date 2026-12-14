@@ -31,8 +31,8 @@ export function ConfirmActionDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = "Kyllä, suorita",
-  cancelLabel = "Peruuta",
+  confirmLabel = "Yes, proceed",
+  cancelLabel = "Cancel",
   variant = "default",
   icon,
   isLoading = false,
@@ -73,7 +73,7 @@ export function ConfirmActionDialog({
             <div>
               <DialogTitle className="text-lg font-bold tracking-tight">{title}</DialogTitle>
               <div className="text-xs text-muted-foreground font-normal mt-0.5">
-                Vahvistus vaaditaan ennen suoritusta
+                Confirmation required before proceeding
               </div>
             </div>
           </div>
@@ -85,7 +85,7 @@ export function ConfirmActionDialog({
         {consequences && consequences.length > 0 && (
           <div className="bg-muted/40 rounded-xl p-3 border border-border/40 text-xs space-y-1.5 mt-1">
             <div className="font-semibold text-foreground flex items-center space-x-1.5">
-              <span>Huomioitavaa:</span>
+              <span>Things to note:</span>
             </div>
             <ul className="space-y-1 text-muted-foreground pl-4 list-disc">
               {consequences.map((c, i) => (
@@ -114,7 +114,7 @@ export function ConfirmActionDialog({
             {isLoading ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Suoritetaan...
+                Processing...
               </>
             ) : (
               confirmLabel

@@ -72,7 +72,7 @@ export function canvasToMermaid(
   options?: { title?: string; direction?: "TD" | "LR" }
 ): string {
   if (!nodes || nodes.length === 0) {
-    return `%% Mermaid Architecture Diagram\nflowchart TD\n  empty["Tyhjä arkkitehtuurikaavio"]\n`;
+    return `%% Mermaid Architecture Diagram\nflowchart TD\n  empty["Empty architecture diagram"]\n`;
   }
 
   const direction = options?.direction || "TD";

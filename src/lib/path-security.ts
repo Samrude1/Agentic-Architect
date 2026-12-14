@@ -47,7 +47,7 @@ export function validateProjectTargetPath(targetPath: string): {
   if (!targetPath || !targetPath.trim()) {
     return {
       isValid: false,
-      error: "Kotikansiota (Project Homebase Directory) ei ole asetettu.",
+      error: "Project Homebase Directory is not set.",
     };
   }
 
@@ -59,7 +59,7 @@ export function validateProjectTargetPath(targetPath: string): {
   if (resolved === parsed.root || resolved.replace(/[/\\]+$/, "") === parsed.root.replace(/[/\\]+$/, "")) {
     return {
       isValid: false,
-      error: "Levyn juurihakemistoa (esim. C:\\ tai /) ei voi käyttää kotikansiona. Valitse projektikohtainen alikansio.",
+      error: "A drive root directory (e.g., C:\\ or /) cannot be used as a homebase directory. Select a project-specific subfolder.",
     };
   }
 
@@ -68,7 +68,7 @@ export function validateProjectTargetPath(targetPath: string): {
   if (path.resolve(home) === resolved) {
     return {
       isValid: false,
-      error: "Käyttäjän pääkansiota (esim. C:\\Users\\nimi) ei voi käyttää suoraan kotikansiona. Luo tai valitse projektikohtainen alikansio (esim. projects/minun-projekti).",
+      error: "The user's root home directory (e.g., C:\\Users\\name) cannot be used directly as a homebase directory. Create or select a project-specific subfolder (e.g., projects/my-project).",
     };
   }
 
@@ -79,7 +79,7 @@ export function validateProjectTargetPath(targetPath: string): {
     if (FORBIDDEN_DIR_NAMES.has(lower)) {
       return {
         isValid: false,
-        error: `Järjestelmäkansioon ('${part}') kirjoittaminen on estetty turvallisuussyistä.`,
+        error: `Writing to system directory ('${part}') is blocked for security reasons.`,
       };
     }
   }
@@ -109,7 +109,7 @@ export function validateProjectFileWritePath(
   if (rel.startsWith("..") || path.isAbsolute(rel)) {
     return {
       isValid: false,
-      error: "Laiton tiedostopolku (Path traversal check failed).",
+      error: "Invalid file path (Path traversal check failed).",
     };
   }
 
@@ -121,7 +121,7 @@ export function validateProjectFileWritePath(
   if (!isAllowed) {
     return {
       isValid: false,
-      error: `Laiton kohdepolku: Tiedostoa '${relativePath}' ei ole sallittujen kirjoituskohteiden listalla.`,
+      error: `Invalid target path: File '${relativePath}' is not in the list of allowed write targets.`,
     };
   }
 
@@ -170,7 +170,7 @@ export function validateProjectScaffoldWritePath(
   if (rel.startsWith("..") || path.isAbsolute(rel)) {
     return {
       isValid: false,
-      error: "Laiton tiedostopolku (Path traversal check failed).",
+      error: "Invalid file path (Path traversal check failed).",
     };
   }
 
@@ -182,7 +182,7 @@ export function validateProjectScaffoldWritePath(
   if (!isAllowed) {
     return {
       isValid: false,
-      error: `Laiton kohdepolku: Tiedostoa '${relativePath}' ei ole sallittujen paketointikohteiden listalla.`,
+      error: `Invalid target path: File '${relativePath}' is not in the list of allowed scaffold targets.`,
     };
   }
 

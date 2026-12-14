@@ -1,294 +1,294 @@
 # 🏛️ Agentic Fullstack Development System
-## Tuotekehityksen ja Teknisen Arkkitehtuurin Raportti
+## Product Engineering and Technical Architecture Report
 
-[![Standard: Professional Engineering Governance](https://img.shields.io/badge/Governance-Deterministic%20AI-purple.svg)](#2-tekninen-arkkitehtuuri--toteutus)
-[![Security: OWASP Top 10 Verified](https://img.shields.io/badge/Security-Shift--Left%20OWASP-emerald.svg)](#23-tietoturva-ja-laadunvarmistus-shift-left-security)
-[![Efficiency: Token Optimization](https://img.shields.io/badge/LLM%20Cost-70%25%20Token%20Reduction-brightgreen.svg)](#22-kontekstin-hallinta-ja-context-rot--ongelman-ratkaisu)
-[![Stack: Framework Agnostic](https://img.shields.io/badge/Stack-Framework%20Agnostic-orange.svg)](#26-teknologiapino-ja-framework-agnostisuus)
+[![Standard: Professional Engineering Governance](https://img.shields.io/badge/Governance-Deterministic%20AI-purple.svg)](#2-technical-architecture--implementation)
+[![Security: OWASP Top 10 Verified](https://img.shields.io/badge/Security-Shift--Left%20OWASP-emerald.svg)](#23-security-and-quality-assurance-shift-left-security)
+[![Efficiency: Token Optimization](https://img.shields.io/badge/LLM%20Cost-70%25%20Token%20Reduction-brightgreen.svg)](#22-context-management-and-solving-context-rot)
+[![Stack: Framework Agnostic](https://img.shields.io/badge/Stack-Framework%20Agnostic-orange.svg)](#26-technology-stack-and-framework-agnosticism)
 
-> 🏛️ **AGENTIC ENGINEERING SUITE — OSA 1: KEHITYSJÄRJESTELMÄ & METODOLOGIA**  
-> **Tekninen Arkkitehtuuriraportti (CTO / Lead Architect -taso)**  
-> Tämä raportti on itsenäinen tekninen erikoisosa kolmiosaisessa julkaisusarjassa:  
-> • *Pääteos (Overview):* [01-master-brief-agentic-suite.md](./01-master-brief-agentic-suite.md) — Master Executive Brief  
-> • *Osa 1 (Tämä raportti):* Agentic Fullstack Development System — Insinööristandardit & Kognitiivinen Hallinta  
-> • *Osa 2 (Tuotealusta):* [03-part2-agentic-architect-platform.md](./03-part2-agentic-architect-platform.md) — Visuaalinen Kangas & Deterministiset Laatuportit
+> 🏛️ **AGENTIC ENGINEERING SUITE — PART 1: DEVELOPMENT SYSTEM & METHODOLOGY**  
+> **Technical Architecture Report (CTO / Lead Architect Level)**  
+> This report is a standalone technical volume in a three-part publication series:  
+> • *Master Overview:* [01-master-brief-agentic-suite.md](./01-master-brief-agentic-suite.md) — Master Executive Brief  
+> • *Part 1 (This Report):* Agentic Fullstack Development System — Engineering Standards & Cognitive Governance  
+> • *Part 2 (Product Platform):* [03-part2-agentic-architect-platform.md](./03-part2-agentic-architect-platform.md) — Visual Canvas & Deterministic Quality Gates
 
 ---
 
-## 📑 Sisällysluettelo
+## 📑 Table of Contents
 - [🏛️ Agentic Fullstack Development System](#️-agentic-fullstack-development-system)
-  - [Tuotekehityksen ja Teknisen Arkkitehtuurin Raportti](#tuotekehityksen-ja-teknisen-arkkitehtuurin-raportti)
-  - [📑 Sisällysluettelo](#-sisällysluettelo)
-  - [1. Strateginen Arvolupaus \& Liiketoimintahyödyt](#1-strateginen-arvolupaus--liiketoimintahyödyt)
-    - [1.1 Ydinongelma: Hallitsematon "Vibe Coding" vs. Deterministinen ohjelmistotuotanto](#11-ydinongelma-hallitsematon-vibe-coding-vs-deterministinen-ohjelmistotuotanto)
-    - [1.2 Mitattava Liiketoimintahyöty (Quantifiable ROI)](#12-mitattava-liiketoimintahyöty-quantifiable-roi)
-    - [1.3 Kehittäjän Tuottavuus ja Skaalaus (Developer Leverage)](#13-kehittäjän-tuottavuus-ja-skaalaus-developer-leverage)
-    - [1.4 Strateginen Vertailumatriisi](#14-strateginen-vertailumatriisi)
-  - [2. Tekninen Arkkitehtuuri \& Toteutus](#2-tekninen-arkkitehtuuri--toteutus)
-    - [2.1 Kognitiivinen Hallintajärjestelmä (`.agents/`-ekosysteemi)](#21-kognitiivinen-hallintajärjestelmä-agents-ekosysteemi)
-    - [2.2 Kontekstin Hallinta ja "Context Rot" -ongelman Ratkaisu](#22-kontekstin-hallinta-ja-context-rot--ongelman-ratkaisu)
-    - [2.3 Tietoturva ja Laadunvarmistus (Shift-Left Security)](#23-tietoturva-ja-laadunvarmistus-shift-left-security)
-    - [2.4 Autonominen Laatusykli (The Closed Loop)](#24-autonominen-laatusykli-the-closed-loop)
-    - [2.5 18 Tuotantotason Kyvykkyyttä (Skills \& Workflow Matrix)](#25-18-tuotantotason-kyvykkyyttä-skills--workflow-matrix)
-    - [2.6 Teknologiapino ja Framework-agnostisuus](#26-teknologiapino-ja-framework-agnostisuus)
-  - [3. Järjestelmän Tuotantovalmius](#3-järjestelmän-tuotantovalmius)
-    - [3.1 Järjestelmätason Kyvykkyydet](#31-järjestelmätason-kyvykkyydet)
-    - [3.2 Välitön Tuotantoarvo ja Käyttöönotto](#32-välitön-tuotantoarvo-ja-käyttöönotto)
-    - [📌 Tekninen Katselmointi](#-tekninen-katselmointi)
+  - [Product Engineering and Technical Architecture Report](#product-engineering-and-technical-architecture-report)
+  - [📑 Table of Contents](#-table-of-contents)
+  - [1. Strategic Value Proposition \& Business Benefits](#1-strategic-value-proposition--business-benefits)
+    - [1.1 Core Problem: Uncontrolled "Vibe Coding" vs. Deterministic Software Engineering](#11-core-problem-uncontrolled-vibe-coding-vs-deterministic-software-engineering)
+    - [1.2 Measurable Business Impact (Quantifiable ROI)](#12-measurable-business-impact-quantifiable-roi)
+    - [1.3 Developer Productivity and Leverage](#13-developer-productivity-and-leverage)
+    - [1.4 Strategic Comparison Matrix](#14-strategic-comparison-matrix)
+  - [2. Technical Architecture \& Implementation](#2-technical-architecture--implementation)
+    - [2.1 Cognitive Governance System (`.agents/` Ecosystem)](#21-cognitive-governance-system-agents-ecosystem)
+    - [2.2 Context Management and Solving "Context Rot"](#22-context-management-and-solving-context-rot)
+    - [2.3 Security and Quality Assurance (Shift-Left Security)](#23-security-and-quality-assurance-shift-left-security)
+    - [2.4 Autonomous Quality Loop (The Closed Loop)](#24-autonomous-quality-loop-the-closed-loop)
+    - [2.5 21 Production-Grade Capabilities (Skills \& Workflow Matrix)](#25-21-production-grade-capabilities-skills--workflow-matrix)
+    - [2.6 Technology Stack and Framework Agnosticism](#26-technology-stack-and-framework-agnosticism)
+  - [3. System Production Readiness](#3-system-production-readiness)
+    - [3.1 System-Level Capabilities](#31-system-level-capabilities)
+    - [3.2 Immediate Production Value and Adoption](#32-immediate-production-value-and-adoption)
+    - [📌 Technical Review](#-technical-review)
 
 ---
 
-## 1. Strateginen Arvolupaus & Liiketoimintahyödyt
+## 1. Strategic Value Proposition & Business Benefits
 
-**Agentic Fullstack Development System** on ammattimaisen ohjelmistokehityksen kognitiivinen kehys ja hallintajärjestelmä. Se mahdollistaa kokeneen sovelluskehittäjän toimimisen moninkertaisella tuotekehitysnopeudella hyödyntämällä autonomisia tekoälyagentteja (Antigravity IDE, Cursor, Claude Code) ilman hallitsemattoman tekoälykoodauksen riskejä.
+**Agentic Fullstack Development System** is a cognitive framework and governance system for professional software engineering. It enables an experienced software developer to operate at multiplied product development speed by leveraging autonomous AI agents (Antigravity IDE, Cursor, Claude Code) without the risks of uncontrolled AI coding.
 
-Järjestelmä pakottaa tekoälyn noudattamaan versionhallittuja arkkitehtuurisopimuksia, automaattisia laatuportteja ja OWASP-tietoturvastandardeja jokaisella koodirivillä.
+The system enforces version-controlled architectural contracts, automated quality gates, and OWASP security standards on every line of code produced by the AI.
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                         LIIKETOIMINNAN YDINTULOKSET                          │
+│                            CORE BUSINESS OUTCOMES                            │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ 1. Time-to-Market:      Uudet ominaisuudet ja MVP-tuotteet 3-5x nopeammin    │
-│ 2. Kustannussäästö:     -70 % tekoälyn token-kustannuksista, vähemmän        │
-│                         teknistä velkaa ja korjauskuluja                     │
-│ 3. Riskinhallinta:      Nollatoleranssi kovakoodatuille salaisuuksille       │
-│                         ja tietoturva-aukoille (Shift-Left Security)         │
-│ 4. Skaalautuvuus:       Dokumentoitu, modulaarinen arkkitehtuuri, joka       │
-│                         on suoraan uuden tiimiläisen jatkokehitettävissä     │
+│ 1. Time-to-Market:      New features and MVP products 3–5x faster            │
+│ 2. Cost Savings:        -70% AI token costs, reduced technical debt and      │
+│                         remediation expenses                                 │
+│ 3. Risk Management:     Zero tolerance for hardcoded secrets and security    │
+│                         gaps (Shift-Left Security)                           │
+│ 4. Scalability:         Documented, modular architecture immediately ready   │
+│                         for onboarding new team members                      │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-### 1.1 Ydinongelma: Hallitsematon "Vibe Coding" vs. Deterministinen ohjelmistotuotanto
+### 1.1 Core Problem: Uncontrolled "Vibe Coding" vs. Deterministic Software Engineering
 
-Modernit tekoälymallit tuottavat koodia poikkeuksellisen nopeasti, mutta ilman deterministisiä rajoja nopea generointi synnyttää kriittisiä ongelmia:
+Modern AI models generate code exceptionally fast, but without deterministic boundaries, rapid generation creates critical problems:
 
-1. **Arkkitehtuurin mureneminen (Architectural Drift)**: Jokainen uusi tekoälykehote synnyttää helposti erillisiä ratkaisuja: ristiriitaisia väripaletteja, ad-hoc-tyylityksiä, satunnaisia lisäkirjastoja ja hajanaisia API-sopimuksia.
-2. **Kontekstin rapautuminen (Context Rot)**: Projektin kasvaessa mallille syötetään liikaa koodia kerralla. Tämä heikentää päättelytarkkuutta, lisää hallusinointia ja nostaa tekoälyn käyttökustannuksia.
-3. **Piilevät tietoturvapuutteet**: Ilman automaattista valvontaa nopea koodaus jättää huomiotta syötteiden validoinnin, SQL-injektiosuojauksen ja roolipohjaisen autorisoinnin.
-4. **Ylläpidon vaikeutuminen**: Hallitsemattomasti generoitu koodi muodostaa nopeasti vaikeasti ylläpidettävää spagettikoodia.
+1. **Architectural Drift**: Each new AI prompt easily spawns isolated solutions: conflicting color palettes, ad-hoc styling, random third-party libraries, and fragmented API contracts.
+2. **Context Rot**: As a project grows, too much code is fed to the model at once. This degrades reasoning accuracy, increases hallucinations, and drives up AI operating costs.
+3. **Hidden Security Gaps**: Without automated enforcement, fast coding overlooks input validation, SQL injection protection, and role-based authorization.
+4. **Degraded Maintainability**: Uncontrolled generated code quickly turns into hard-to-maintain spaghetti code.
 
-**Ratkaisu**: Järjestelmä asettaa tekoälylle **deterministiset laatu- ja arkkitehtuuriohjaimet**. Tekoäly toimii kurinalaisena, automatisoituna insinöörinä, jonka jokaista ratkaisua ohjaa versionhallittu arkkitehtuurisopimus.
-
----
-
-### 1.2 Mitattava Liiketoimintahyöty (Quantifiable ROI)
-
-| Liiketoimintamittari         | Perinteinen kehitystapa                   | Hallitsematon AI ("Vibe Coding")           | Agentic Fullstack System                                            |
-| :--------------------------- | :---------------------------------------- | :----------------------------------------- | :------------------------------------------------------------------ |
-| **Kehitysnopeus (Velocity)** | Viikkojen manuaaliset syklit.             | Nopea alussa, hidastuu virheisiin.         | **3–5x nopeampi tuotantovalmius alusta loppuun**.                   |
-| **Tekoälykulut (Token ROI)** | Ei suoraa AI-kulua.                       | Korkea (koko koodikannan toistuva lataus). | **Jopa 70 % pienemmät token-kulut** kohdennetulla tilanhallinnalla. |
-| **Laatu ja Regressiot**      | Riippuu manuaalisesta testauksesta.       | Paljon piileviä regressioita.              | **Automaattiset selain- ja yksikkötestiportit** ennen hyväksyntää.  |
-| **Tietoturva**               | Tarkastukset usein vasta ennen julkaisua. | Korkea riski tietovuodoille.               | **Reaaliaikainen OWASP Top 10 -tarkastus** kehityssyklissä.         |
-| **Dokumentaatio & Ylläpito** | Vanhenee usein koodin edetessä.           | Puuttuu usein kokonaan.                    | **Aina ajantasainen arkkitehtuuri, API-kuvaus ja Runbook**.         |
+**Solution**: The system places **deterministic quality and architecture guardrails** on the AI. The AI operates as a disciplined, automated engineer whose every decision is guided by a version-controlled architectural contract.
 
 ---
 
-### 1.3 Kehittäjän Tuottavuus ja Skaalaus (Developer Leverage)
+### 1.2 Measurable Business Impact (Quantifiable ROI)
 
-Järjestelmä poistaa yksittäisen kehittäjän pullonkaulat:
-
-1. **Rutiinitehtävien eliminointi**: Standardoidut API-reitit, tietokantamallit, syötevalidoinnit ja sähköpostipohjat muodostuvat sekunneissa testattujen käytäntöjen mukaisesti.
-2. **Kognitiivinen jatkuvuus**: Tilanhallintakomennot (`/save` ja `/resume`) takaavat saumattoman työskentelyn taukojen ja sprinttien välillä ilman kontekstin katoamista.
-3. **Tasalaatuinen tuotantolaatu**: Esteettömyys (WCAG 2.1 AA), virheenkäsittely ja dokumentaatio toteutuvat automaattisesti osana jokaista ominaisuutta.
+| Business Metric               | Traditional Development                  | Uncontrolled AI ("Vibe Coding")           | Agentic Fullstack System                                             |
+| :---------------------------- | :--------------------------------------- | :---------------------------------------- | :------------------------------------------------------------------- |
+| **Development Velocity**      | Multi-week manual cycles.                | Fast at first, slows down due to bugs.    | **3–5x faster end-to-end production readiness**.                     |
+| **AI Costs (Token ROI)**      | No direct AI cost.                       | High (repeatedly loading full codebase).  | **Up to 70% lower token costs** via targeted state management.       |
+| **Quality and Regressions**   | Relies on manual testing.                | Many hidden regressions.                  | **Automated browser and unit test gates** prior to acceptance.       |
+| **Security**                  | Audits often happen only before release. | High risk of data leaks.                  | **Real-time OWASP Top 10 verification** within the dev cycle.        |
+| **Documentation & Ops**       | Often goes stale as code evolves.        | Frequently missing entirely.              | **Always up-to-date architecture, API specs, and Runbook**.          |
 
 ---
 
-### 1.4 Strateginen Vertailumatriisi
+### 1.3 Developer Productivity and Leverage
+
+The system eliminates single-developer bottlenecks:
+
+1. **Elimination of Routine Tasks**: Standardized API routes, database models, input validations, and email templates are generated in seconds following tested conventions.
+2. **Cognitive Continuity**: State management commands (`/save` and `/resume`) ensure seamless work across breaks and sprints without losing context.
+3. **Consistent Production Quality**: Accessibility (WCAG 2.1 AA), error handling, and documentation are built into every feature automatically.
+
+---
+
+### 1.4 Strategic Comparison Matrix
 
 ```text
 ┌───────────────────────┬───────────────────────┬──────────────────────────┬─────────────────────────────┐
-│ MITTARI               │ PERINTEINEN DEV-TIIMI │ HALLITSEMATON AI-KOODAUS │ AGENTIC FULLSTACK SYSTEM    │
+│ METRIC                │ TRADITIONAL DEV TEAM  │ UNCONTROLLED AI CODING   │ AGENTIC FULLSTACK SYSTEM    │
 ├───────────────────────┼───────────────────────┼──────────────────────────┼─────────────────────────────┤
-│ Resurssitarve         │ 3–5 kehittäjää        │ 1 kehittäjä              │ 1 lead-arkkitehti + agentit │
-│ Kehityssykli          │ Viikkoja / kuukausia  │ Päiviä (korkea hauraus)  │ Tunteja / päiviä (vakaa)    │
-│ Arkkitehtuurikoheesio │ Vaihteleva            │ Matala (spagetti)        │ Deterministinen & tiukka    │
-│ Tietoturvataso        │ Vaihteleva            │ Korkea haavoittuvuus     │ OWASP Top 10 -valvottu      │
-│ Tuotantodokumentaatio │ Vaatii erillisen ajan │ Puutteellinen            │ Automaattinen & synkassa    │
+│ Resource Requirement  │ 3–5 developers        │ 1 developer              │ 1 lead architect + agents   │
+│ Development Cycle     │ Weeks / months        │ Days (high fragility)    │ Hours / days (stable)       │
+│ Architectural Cohesion│ Variable              │ Low (spaghetti)          │ Deterministic & strict      │
+│ Security Level        │ Variable              │ High vulnerability       │ OWASP Top 10 enforced       │
+│ Production Docs       │ Requires separate time│ Incomplete               │ Automated & synchronized    │
 └───────────────────────┴───────────────────────┴──────────────────────────┴─────────────────────────────┘
 ```
 
 ---
 
-## 2. Tekninen Arkkitehtuuri & Toteutus
+## 2. Technical Architecture & Implementation
 
-Järjestelmä perustuu modulaariseen ja tarkasti rajattuun kognitiiviseen rakenteeseen, jossa arkkitehtuuritiedot, insinöörisäännöt ja työkalut on erotettu toisistaan.
+The system is built on a modular and strictly scoped cognitive structure where architectural knowledge, engineering rules, and skills are cleanly separated.
 
-### 2.1 Kognitiivinen Hallintajärjestelmä (`.agents/`-ekosysteemi)
+### 2.1 Cognitive Governance System (`.agents/` Ecosystem)
 
 ```
 .agents/
-├── blueprint/          # 📌 SINGLE SOURCE OF TRUTH (Yhteinen totuuspohja)
-│   ├── PRD.md              # Tuotevaatimukset, käyttäjätarinat ja hyväksymiskriteerit
-│   ├── ARCHITECTURE.md     # Moduulivastuut, tiedostohierarkia ja datavirrat
-│   ├── STYLE_GUIDE.md      # Globaalit CSS :root tokenit, värit, typografia, komponentit
-│   ├── PROJECT_STATUS.md   # Sprinttitilanne, ominaisuusmatriisi ja tekninen velka
-│   ├── SECURITY_AUDIT.md   # OWASP-tulokset, haavoittuvuusseuranta ja toimenpiteet
-│   └── SESSION_STATE.md    # Aktiivinen kontekstitila ja seuraavat askeleet
+├── blueprint/          # 📌 SINGLE SOURCE OF TRUTH
+│   ├── PRD.md              # Product requirements, user stories, and acceptance criteria
+│   ├── ARCHITECTURE.md     # Module responsibilities, file hierarchy, and data flows
+│   ├── STYLE_GUIDE.md      # Global CSS :root tokens, colors, typography, components
+│   ├── PROJECT_STATUS.md   # Sprint status, feature matrix, and technical debt
+│   ├── SECURITY_AUDIT.md   # OWASP findings, vulnerability tracking, and remediations
+│   └── SESSION_STATE.md    # Active context state and next steps
 │
-├── rules/              # 🛡️ DETERMINISTISET LAATULAIT (Insinööristandardit)
-│   └── fullstack-dev.md    # Sitovat säännöt: Zod-validointi, API-envelope, a11y, CORS
+├── rules/              # 🛡️ DETERMINISTIC QUALITY LAWS (Engineering Standards)
+│   └── fullstack-dev.md    # Binding rules: Zod validation, API envelope, a11y, CORS
 │
-└── skills/             # ⚡ 18 AUTONOMISTA TYÖKALUA & TYÖVUOTA
-    ├── app-init/           # Grill-Me haastattelu & pinojen alustus
-    ├── app-ui/             # Design-systeemin mukaiset komponentit
-    ├── app-api/            # Zod-suojatut REST/RPC-reitit & virhekäsittely
-    ├── app-db/             # Skeemat, relaatiot, migraatiot & siementieto
-    ├── app-ai/             # Vercel AI SDK, stream-vastaukset, token-budjetit
-    ├── app-security/       # OWASP Top 10, salaisuusvuodot, SQLi-tarkastukset
-    ├── app-test/           # Autonominen selainagentti (Headless UI/E2E)
-    ├── app-test-unit/      # Vitest / Jest -yksikkö- ja integraatiotestit
-    ├── app-perf/           # Core Web Vitals, bundle-analyysi, välimuistitus
-    ├── app-ci/             # GitHub Actions CI/CD ja Dependabot-putket
-    └── app-docs/           # Standard README, Runbook, API-dokumentaatio
+└── skills/             # ⚡ 21 AUTONOMOUS SKILLS & WORKFLOWS
+    ├── app-init/           # Grill-Me interview & stack initialization
+    ├── app-ui/             # Design-system-compliant components
+    ├── app-api/            # Zod-protected REST/RPC routes & error handling
+    ├── app-db/             # Schemas, relations, migrations & seed data
+    ├── app-ai/             # Vercel AI SDK, streaming responses, token budgets
+    ├── app-security/       # OWASP Top 10, secret leaks, SQLi checks
+    ├── app-test/           # Autonomous browser agent (Headless UI/E2E)
+    ├── app-test-unit/      # Vitest / Jest unit and integration tests
+    ├── app-perf/           # Core Web Vitals, bundle analysis, caching
+    ├── app-ci/             # GitHub Actions CI/CD and Dependabot pipelines
+    └── app-docs/           # Standard README, Runbook, API documentation
 ```
 
 ---
 
-### 2.2 Kontekstin Hallinta ja "Context Rot" -ongelman Ratkaisu
+### 2.2 Context Management and Solving "Context Rot"
 
-Laajojen koodikantojen syöttäminen kokonaisuudessaan LLM-kontekstiin aiheuttaa päättelytarkkuuden heikkenemistä ja tarpeetonta kustannustaakkaa.
+Feeding large codebases in their entirety into an LLM context degrades reasoning accuracy and creates unnecessary cost overhead.
 
-Järjestelmä käyttää **kohdennettua tilasiirtoprotokollaa (`app-memory`)**:
-1. Istunnon alussa (`/resume`) ladataan **vain 2–4 ennalta määriteltyä ydintiedostoa**:
-   - `SESSION_STATE.md` (edellisen istunnon tulokset ja aktiivinen fokusalue)
-   - `PROJECT_STATUS.md` (aktiivinen sprintti ja tehtävälista)
-   - Työn alla oleva spesifikaatio (`PRD.md` tai `ARCHITECTURE.md`)
-2. Istunnon päättyessä (`/save`) analysoidaan tehdyt muutokset, kirjataan toimenpiteet kehityslokiin (`DEV_LOG.md`) ja päivitetään `SESSION_STATE.md` seuraavaa istuntoa varten.
-3. Menetelmä vähentää token-kulutusta jopa **70 %** ja varmistaa virheettömän kontekstin läpi pitkienkin kehityssyklien.
+The system uses a **targeted state-transfer protocol (`app-memory`)**:
+1. At session start (`/resume`), **only 2–4 predefined core files** are loaded:
+   - `SESSION_STATE.md` (outcomes from the previous session and active focus area)
+   - `PROJECT_STATUS.md` (active sprint and task list)
+   - The specification currently in progress (`PRD.md` or `ARCHITECTURE.md`)
+2. At session end (`/save`), changes made are analyzed, actions are recorded in the development log (`DEV_LOG.md`), and `SESSION_STATE.md` is updated for the next session.
+3. This method reduces token consumption by up to **70%** and ensures an accurate context across even long development cycles.
 
 ---
 
-### 2.3 Tietoturva ja Laadunvarmistus (Shift-Left Security)
+### 2.3 Security and Quality Assurance (Shift-Left Security)
 
-Tietoturva on integroitu suoraan koodausprosessiin eikä erilliseksi jälkivaiheeksi:
+Security is integrated directly into the coding workflow rather than treated as a separate afterthought:
 
-- **Pakotettu Syötevalidointi (Zod Input Sanitation)**: Kaikki API-rajapinnat tarkistavat saapuvan datan Zod-skeemalla ennen käsittelyä. Virheelliset pyynnöt pysähtyvät standardoituun 400-vastaukseen.
-- **Yhtenäinen Vastauskuori (Standard Response Envelope)**:
+- **Enforced Input Validation (Zod Input Sanitation)**: All API interfaces validate incoming data against a Zod schema before processing. Invalid requests stop at a standardized 400 response.
+- **Unified Response Envelope (Standard Response Envelope)**:
   ```typescript
-  // Onnistunut vastaus
+  // Success response
   { success: true, data: { ... }, meta?: { ... } }
 
-  // Virhevastaus (sisäisiä virhepinotietoja ei koskaan vuodeta asiakkaalle)
+  // Error response (internal stack traces are never leaked to the client)
   { success: false, error: { code: "INVALID_CREDENTIALS", message: "..." } }
   ```
-- **Suojatut Tietokantakyselyt**: Raaka merkkijonoyhdistely on kielletty. Kaikki operaatiot käyttävät parametrisoituja kyselyjä tai tyyppiturvallisia ORM-kerroksia (Prisma, Drizzle).
-- **Salaisuuksien Hallinta**: Automaattinen tarkastus estää API-avainten ja ympäristömuuttujien päätymisen versionhallintaan.
+- **Protected Database Queries**: Raw string concatenation is prohibited. All operations use parameterized queries or type-safe ORM layers (Prisma, Drizzle).
+- **Secrets Management**: Automated checks prevent API keys and environment variables from entering version control.
 
 ---
 
-### 2.4 Autonominen Laatusykli (The Closed Loop)
+### 2.4 Autonomous Quality Loop (The Closed Loop)
 
-Koodimuutosten läpivienti etenee järjestelmällisen laatusyklin kautta:
+Code changes progress through a systematic quality loop:
 
 ```mermaid
 graph TD
-    A["🌅 1. /resume<br/>(Kohdennettu konteksti: 2-4 tiedostoa)"] --> B["🔨 2. Ominaisuustoteutus<br/>(/ui, /api, /db, /ai, /email)"]
-    B --> C["🧪 3. Verifiointi<br/>(/test selaintestaus & /test-unit API-testit)"]
-    C -- "Virhe / Regressio" --> D["🐛 4. Diagnostiikka & Korjaus<br/>(/debug & kirjaus KNOWN_BUGS-lokiin)"]
+    A["🌅 1. /resume<br/>(Targeted context: 2-4 files)"] --> B["🔨 2. Feature Implementation<br/>(/ui, /api, /db, /ai, /email)"]
+    B --> C["🧪 3. Verification<br/>(/test browser testing & /test-unit API tests)"]
+    C -- "Error / Regression" --> D["🐛 4. Diagnostics & Fix<br/>(/debug & log to KNOWN_BUGS)"]
     D --> B
-    C -- "Testit Läpäisty" --> E["🔍 5. Laatu- & Turvatarkastus<br/>(/review, /optimize, /security, /perf)"]
-    E --> F["🌆 6. Tilatallennus<br/>(/save tilannekuva & DEV_LOG)"]
-    F --> G["🚀 7. Tuotantopaketointi<br/>(/build & /ci putki)"]
+    C -- "Tests Passed" --> E["🔍 5. Quality & Security Review<br/>(/review, /optimize, /security, /perf)"]
+    E --> F["🌆 6. State Save<br/>(/save snapshot & DEV_LOG)"]
+    F --> G["🚀 7. Production Packaging<br/>(/build & /ci pipeline)"]
 ```
 
 ---
 
-### 2.5 18 Tuotantotason Kyvykkyyttä (Skills & Workflow Matrix)
+### 2.5 21 Production-Grade Capabilities (Skills & Workflow Matrix)
 
-Järjestelmä sisältää 18 automatisoitua insinöörikyvykkyyttä jaettuna elinkaari- ja domain-alueisiin:
+The system includes 21 automated engineering skills divided across lifecycle and domain areas:
 
-| Kategoria     | Komento      | Kyvykkyys (Skill) | Toiminnallisuus ja Tuotokset                                                                  |
+| Category      | Command      | Skill             | Functionality and Outputs                                                                     |
 | :------------ | :----------- | :---------------- | :-------------------------------------------------------------------------------------------- |
-| **Lifecycle** | `/resume`    | `app-memory`      | Palauttaa edellisen istunnon tilan token-tehokkaasti.                                         |
-| **Lifecycle** | `/init`      | `app-init`        | 6 kysymyksen Grill-Me arkkitehtuurihaastattelu, PRD & stack-alustus.                          |
-| **Lifecycle** | `/onboard`   | `app-onboard`     | Auditoi olemassa olevan koodikannan ja muodostaa sille täyden `.agents/blueprint/`-rakenteen. |
-| **Lifecycle** | `/test`      | `app-test`        | Headless-selainagentti: renderöinti, konsolipoikkeukset, lomakkeet ja responsiivisuus.        |
-| **Lifecycle** | `/test-unit` | `app-test-unit`   | Automaattiset Vitest/Jest-yksikkö-, integraatio- ja Zod-skeematestit kattavuusvahdeilla.      |
-| **Lifecycle** | `/ci`        | `app-ci`          | GitHub Actions CI/CD -putki, PR-tarkastusportit ja Dependabot-konfiguraatio.                  |
-| **Lifecycle** | `/docs`      | `app-docs`        | README, Changelog, REST API -dokumentaatio ja Operational Runbook.                            |
-| **Lifecycle** | `/debug`     | `app-debug`       | Juurisyyanalyysi (CORS, hydraatio, JWT), korjaukset ja lokitus `KNOWN_BUGS.md`-tiedostoon.    |
-| **Lifecycle** | `/review`    | `app-review`      | Koodikatselmointi: WCAG 2.1 AA, Core Web Vitals ja arkkitehtuurin puhtaus.                    |
-| **Lifecycle** | `/optimize`  | `app-optimize`    | Refaktorointi: monoliittien purkaminen ja modulaarisuuden optimointi.                         |
-| **Lifecycle** | `/save`      | `app-memory`      | Päivittää tilannekuvan, kirjaa kehityslokin ja valmistelee seuraavan istunnon handoffin.      |
-| **Lifecycle** | `/build`     | `app-deploy`      | Tuotantobuildin varmistus, Docker-monivaihekontit ja hosting-julkaisut.                       |
-| **Domain**    | `/ui`        | `app-ui`          | Responsiiviset komponentit tiukasti `STYLE_GUIDE.md`-tokeneilla (Dark & Light).               |
-| **Domain**    | `/api`       | `app-api`         | Zod-validoitu REST/RPC-päätepiste, roolipohjainen suojaus ja standardi envelope.              |
-| **Domain**    | `/db`        | `app-db`          | Relaatiotietokantamallit, indeksointi, migraatiot (Prisma/Drizzle) ja siementiedot.           |
-| **Domain**    | `/ai`        | `app-ai`          | LLM-integraatiot: Vercel AI SDK, stream-vastaukset, strukturoitu JSON ja token-budjetit.      |
-| **Domain**    | `/email`     | `app-email`       | Transaktiosähköpostit: React Email -pohjat, monitoimittajatuki (Resend/SendGrid), SPF/DKIM.   |
-| **Domain**    | `/perf`      | `app-perf`        | Core Web Vitals (INP < 200ms, LCP < 2.5s), bundle-analyysi ja välimuistit.                    |
-| **Domain**    | `/security`  | `app-security`    | OWASP Top 10 tarkastus, kovakoodattujen salaisuuksien skannaus ja CVE-tarkistukset.           |
+| **Lifecycle** | `/resume`    | `app-memory`      | Restores previous session state token-efficiently.                                            |
+| **Lifecycle** | `/init`      | `app-init`        | 6-question Grill-Me architecture interview, PRD & stack initialization.                       |
+| **Lifecycle** | `/onboard`   | `app-onboard`     | Audits an existing codebase and builds a full `.agents/blueprint/` structure for it.          |
+| **Lifecycle** | `/test`      | `app-test`        | Headless browser agent: rendering, console exceptions, forms, and responsiveness.             |
+| **Lifecycle** | `/test-unit` | `app-test-unit`   | Automated Vitest/Jest unit, integration, and Zod schema tests with coverage guards.           |
+| **Lifecycle** | `/ci`        | `app-ci`          | GitHub Actions CI/CD pipeline, PR review gates, and Dependabot configuration.                 |
+| **Lifecycle** | `/docs`      | `app-docs`        | README, Changelog, REST API documentation, and Operational Runbook.                           |
+| **Lifecycle** | `/debug`     | `app-debug`       | Root cause analysis (CORS, hydration, JWT), fixes, and logging to `KNOWN_BUGS.md`.            |
+| **Lifecycle** | `/review`    | `app-review`      | Code review: WCAG 2.1 AA, Core Web Vitals, and architectural cleanliness.                     |
+| **Lifecycle** | `/optimize`  | `app-optimize`    | Refactoring: decomposing monoliths and optimizing modularity.                                 |
+| **Lifecycle** | `/save`      | `app-memory`      | Updates status snapshot, writes dev log, and prepares next session handoff.                   |
+| **Lifecycle** | `/build`     | `app-deploy`      | Production build verification, multi-stage Docker containers, and hosting deployments.        |
+| **Domain**    | `/ui`        | `app-ui`          | Responsive components strictly using `STYLE_GUIDE.md` tokens (Dark & Light).                  |
+| **Domain**    | `/api`       | `app-api`         | Zod-validated REST/RPC endpoint, role-based protection, and standard envelope.                |
+| **Domain**    | `/db`        | `app-db`          | Relational database models, indexing, migrations (Prisma/Drizzle), and seed data.             |
+| **Domain**    | `/ai`        | `app-ai`          | LLM integrations: Vercel AI SDK, streaming responses, structured JSON, and token budgets.     |
+| **Domain**    | `/email`     | `app-email`       | Transactional emails: React Email templates, multi-provider support (Resend/SendGrid), SPF/DKIM.|
+| **Domain**    | `/perf`      | `app-perf`        | Core Web Vitals (INP < 200ms, LCP < 2.5s), bundle analysis, and caching.                      |
+| **Domain**    | `/security`  | `app-security`    | OWASP Top 10 audit, hardcoded secret scanning, and CVE checks.                                |
 
 ---
 
-### 2.6 Teknologiapino ja Framework-agnostisuus
+### 2.6 Technology Stack and Framework Agnosticism
 
-Järjestelmä on riippumaton yksittäisestä koodikehyksestä ja mukautuu organisaation teknologiapolitiikkaan:
+The system is independent of any single framework and adapts to the organization's technology policy:
 
-- **Frontend**: Next.js (App Router), Vite + React, SvelteKit, Astro tai Vanilla HTML/CSS/TS.
-- **Backend**: Next.js Server Actions / Route Handlers, Fastify, Express, Hono tai Serverless Functions.
-- **Data & Tallennus**: PostgreSQL, SQLite, Supabase, MongoDB (Prisma, Drizzle tai raw SQL).
-- **Autentikaatio**: NextAuth / Auth.js, Clerk, Supabase Auth tai HTTP-only JWT-evästeet.
-- **Infrastruktuuri**: Docker, Vercel, Netlify, Railway, AWS ECS tai staattinen hosting CDN:n takana.
-
----
-
-## 3. Järjestelmän Tuotantovalmius
-
-Tämä kehys toimii suoraan perustana nykyaikaiselle ohjelmistokehitykselle ja vaativalle tekoälyintegraatioiden hallinnalle.
-
-### 3.1 Järjestelmätason Kyvykkyydet
-
-Kehyksen rakenne heijastaa nykyaikaisia vaatimuksia ohjelmistotuotannon eri osa-alueilla:
-
-1. **Metatason Arkkitehtuuri**: Mahdollisuus luoda automatisoituja, virheitä ennaltaehkäiseviä kehitysympäristöjä, jotka skaalaavat ohjelmistotuotannon laatua.
-2. **Käytännön LLM-ohjaus**: Tekoälymallien rajoitteiden (hallusinointi, kontekstihävikki, tyylidrifti) ratkaiseminen deterministisillä koodisäännöillä.
-3. **Päästä-päähän -laadunvarmistus**: Sisäänrakennettu tuki design-systeemeille (CSS tokens, esteettömyys), backend-arkkitehtuurille, tietoturva-auditoinnille ja automatisoiduille CI/CD-putkille.
-4. **Liiketoimintakeskeinen Suunnittelu**: Työkalujen optimointi lyhentämään toimitusaikoja ja pienentämään ylläpitokustannuksia.
+- **Frontend**: Next.js (App Router), Vite + React, SvelteKit, Astro, or Vanilla HTML/CSS/TS.
+- **Backend**: Next.js Server Actions / Route Handlers, Fastify, Express, Hono, or Serverless Functions.
+- **Data & Storage**: PostgreSQL, SQLite, Supabase, MongoDB (Prisma, Drizzle, or raw SQL).
+- **Authentication**: NextAuth / Auth.js, Clerk, Supabase Auth, or HTTP-only JWT cookies.
+- **Infrastructure**: Docker, Vercel, Netlify, Railway, AWS ECS, or static hosting behind a CDN.
 
 ---
 
-### 3.2 Välitön Tuotantoarvo ja Käyttöönotto
+## 3. System Production Readiness
 
-Järjestelmä tarjoaa suoran pohjan tuotantokäyttöön:
+This framework serves directly as a foundation for modern software development and demanding AI integration governance.
 
-- **Välitön Tuottavuus**: Standardoidut menetelmät, laatuportit ja arkkitehtuurikäytännöt ovat valmiina käyttöönotettavaksi ilman erillistä alustusaikaa.
-- **Kontrolloitu Tekoälyhyöty**: Mahdollistaa turvallisen ja auditoitavissa olevan tekoälyavusteisen koodituotannon organisaatiossa.
-- **Ylläpidettävä Koodikanta**: Automaattisesti ylläpidetyt laatuportit varmistavat, että sovellus pysyy laajennettavana ja puhtaana läpi koko elinkaarensa.
+### 3.1 System-Level Capabilities
 
----
+The framework's structure reflects modern requirements across all areas of software production:
 
-### 📌 Tekninen Katselmointi
-
-- **Julkaisu**: `Agentic Fullstack Development System` (MIT-lisenssi)
-- **Tekijä & Arkkitehti**: Sami Rautanen ([samirautanen.fi](https://samirautanen.fi))
-- **Käyttöönotto**: Valmis kloonattavaksi ja suoraan hyödynnettävissä tuotantoprojekteissa (`/init` tai `/onboard`).
+1. **Meta-Level Architecture**: The ability to create automated, defect-preventing development environments that scale software engineering quality.
+2. **Practical LLM Governance**: Solving language model limitations (hallucination, context loss, style drift) with deterministic code rules.
+3. **End-to-End Quality Assurance**: Built-in support for design systems (CSS tokens, accessibility), backend architecture, security auditing, and automated CI/CD pipelines.
+4. **Business-Centric Design**: Tooling optimized to shorten delivery times and reduce maintenance costs.
 
 ---
 
-## 🏛️ Dokumentaatiosarjan Kokonaisuus
+### 3.2 Immediate Production Value and Adoption
 
-* 📚 **[docs/README.md](./README.md)** — *Dokumentaatiokeskus (Lukujärjestys & roolioppaat)*
-* 📜 **[01-master-brief-agentic-suite.md](./01-master-brief-agentic-suite.md)** — *Pääteos: Agentic Engineering Suite — Master Executive Brief*
-* 📘 **[02-part1-agentic-development-system.md](./02-part1-agentic-development-system.md)** — *OSA 1: Agentic Fullstack Development System — Insinööristandardit [TÄMÄ DOKUMENTTI]*
-* 📗 **[03-part2-agentic-architect-platform.md](./03-part2-agentic-architect-platform.md)** — *OSA 2: Agentic Architect — Visuaalinen Tuotealusta & Arkkitehtuurikangas*
-* 📁 **[adr/](./adr/README.md)** — *Arkkitehtuuripäätökset (ADR)*
+The system provides an immediate foundation for production use:
+
+- **Immediate Productivity**: Standardized methods, quality gates, and architectural practices are ready for adoption without extra setup overhead.
+- **Controlled AI Leverage**: Enables safe, auditable AI-assisted code production across the organization.
+- **Maintainable Codebase**: Automatically enforced quality gates ensure the application remains extensible and clean throughout its entire lifecycle.
+
+---
+
+### 📌 Technical Review
+
+- **Release**: `Agentic Fullstack Development System` (MIT License)
+- **Author & Architect**: Sami Rautanen ([samirautanen.fi](https://samirautanen.fi))
+- **Deployment**: Ready to clone and use directly in production projects (`/init` or `/onboard`).
+
+---
+
+## 🏛️ Documentation Series Overview
+
+* 📚 **[docs/README.md](./README.md)** — *Documentation Hub (Reading order & role guides)*
+* 📜 **[01-master-brief-agentic-suite.md](./01-master-brief-agentic-suite.md)** — *Master Overview: Agentic Engineering Suite — Master Executive Brief*
+* 📘 **[02-part1-agentic-development-system.md](./02-part1-agentic-development-system.md)** — *PART 1: Agentic Fullstack Development System — Engineering Standards [THIS DOCUMENT]*
+* 📗 **[03-part2-agentic-architect-platform.md](./03-part2-agentic-architect-platform.md)** — *PART 2: Agentic Architect — Visual Product Platform & Architecture Canvas*
+* 📁 **[adr/](./adr/README.md)** — *Architecture Decision Records (ADR)*
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────────┐
-│  AGENTIC ENGINEERING SUITE — JULKAISUSARJA                                                 │
+│  AGENTIC ENGINEERING SUITE — PUBLICATION SERIES                                            │
 ├────────────────────────────────────────────────────────────────────────────────────────────┤
 │  [01] Agentic Engineering Suite — Master Executive Brief                                   │
-│       Yksikköekonomia, laatuportit, arvolupaus, teknologiamatriisi (CEO/CTO/Board)         │
+│       Unit economics, quality gates, value proposition, technology matrix (CEO/CTO/Board)  │
 ├────────────────────────────────────────────────────────────────────────────────────────────┤
-│  [02] Part 1 — Agentic Fullstack Development System [TÄMÄ DOKUMENTTI]                      │
-│       18 agenttityökalua, kognitiivinen muisti, OWASP-turvallisuus, laatusykli (CTO/Lead)  │
+│  [02] Part 1 — Agentic Fullstack Development System [THIS DOCUMENT]                        │
+│       21 agent skills, cognitive memory, OWASP security, quality loop (CTO/Lead)           │
 ├────────────────────────────────────────────────────────────────────────────────────────────┤
-│  [03] Part 2 — Agentic Architect (Tuotealusta & Visuaalinen Kangas)                        │
-│       4-tasoinen interaktiivinen kangas, 3x data gates, turvalevykirjoitus (CTO/Product)   │
+│  [03] Part 2 — Agentic Architect (Product Platform & Visual Canvas)                        │
+│       4-tier interactive canvas, 3x data gates, safe disk writes (CTO/Product)             │
 └────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-*Agentic Engineering Suite &nbsp;·&nbsp; Arkkitehtuuri & Tekninen Toteutus: **Sami Rautanen** &nbsp;·&nbsp; Lisenssi: MIT*
+*Agentic Engineering Suite &nbsp;·&nbsp; Architecture & Technical Implementation: **Sami Rautanen** &nbsp;·&nbsp; License: MIT*

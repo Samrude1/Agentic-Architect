@@ -49,12 +49,12 @@ export const CodeViewer = memo(function CodeViewer({
           {copied ? (
             <>
               <Check className="mr-1.5 h-3.5 w-3.5 text-green-400" />
-              Kopioitu!
+              Copied!
             </>
           ) : (
             <>
               <Copy className="mr-1.5 h-3.5 w-3.5" />
-              Kopioi koodi
+              Copy code
             </>
           )}
         </Button>

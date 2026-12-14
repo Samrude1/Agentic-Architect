@@ -104,7 +104,7 @@ export interface ApiResponse<T = unknown> {
  */
 export function buildProjectScaffoldFiles(options: ProjectScaffoldOptions): Record<string, string> {
   const slug = cleanSlug(options.projectName);
-  const displayName = options.projectName?.trim() || "Fullstack Sovellus";
+  const displayName = options.projectName?.trim() || "Fullstack Application";
 
   const packageJson = JSON.stringify(
     {
@@ -253,7 +253,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "${displayName}",
-  description: "Generoitu Agentic Architect -alustalla",
+  description: "Generated with Agentic Architect",
 };
 
 export default function RootLayout({
@@ -262,7 +262,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fi">
+    <html lang="en">
       <body className="antialiased min-h-screen bg-background text-foreground">
         {children}
       </body>
@@ -282,12 +282,12 @@ export default function HomePage() {
             ${displayName}
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 mt-1">
-            Käynnistysvalmis Fullstack-sovellus • Generoitu Agentic Architectilla
+            Ready-to-run Fullstack Application • Generated with Agentic Architect
           </p>
         </div>
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            ✓ Tuotantovalmis koodipohja
+            ✓ Production-ready codebase
           </span>
         </div>
       </header>
@@ -305,16 +305,16 @@ export default function HomePage() {
     : false;
 
   const envContent = isPostgres
-    ? `# PostgreSQL -tietokantayhteys (Prisma)
-DATABASE_URL="postgresql://postgres:salasana@localhost:5432/${slug}?schema=public"
+    ? `# PostgreSQL database connection (Prisma)
+DATABASE_URL="postgresql://postgres:password@localhost:5432/${slug}?schema=public"
 
-# Sovelluksen URL
+# Application URL
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 `
-    : `# SQLite -tietokantayhteys (Prisma - toimii heti ilman erillistä tietokantapalvelinta)
+    : `# SQLite database connection (Prisma - works immediately without a separate database server)
 DATABASE_URL="file:./dev.db"
 
-# Sovelluksen URL
+# Application URL
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 `;
 
@@ -359,55 +359,55 @@ next-env.d.ts
 
   const readmeMd = `# ${displayName}
 
-Tämä on **Agentic Architect** -alustalla suunniteltu ja generoitu tuotantovalmis Fullstack Next.js 15 -sovellus.
+This is a production-ready Fullstack Next.js 15 application designed and generated with **Agentic Architect**.
 
 ---
 
-## 🚀 Pika-aloitus (Zero-Config käynnistys)
+## 🚀 Quick Start (Zero-Config Setup)
 
-Tämä sovellus on konfiguroitu toimimaan välittömästi ilman ulkoisia tietokanta-asennuksia (SQLite \`file:./dev.db\`).
+This application is configured to run immediately without external database installations (SQLite \`file:./dev.db\`).
 
-### 1. Asenna riippuvuudet
+### 1. Install dependencies
 \`\`\`bash
 npm install
 \`\`\`
 
-### 2. Alusta tietokanta ja käynnistä sovellus
-Aja yhdistetty setup-komento, joka luo SQLite-tietokannan skeeman mukaan ja käynnistää kehityspalvelimen:
+### 2. Initialize the database and start the app
+Run the combined setup command, which creates the SQLite database from the schema and starts the development server:
 \`\`\`bash
 npm run setup
 \`\`\`
 
-Avaa selain osoitteessa **[http://localhost:3000](http://localhost:3000)**! 🎉
+Open your browser at **[http://localhost:3000](http://localhost:3000)**! 🎉
 
 ---
 
-## 🛠️ Hyödylliset Komennot
+## 🛠️ Useful Commands
 
-| Komento | Kuvaus |
+| Command | Description |
 | :--- | :--- |
-| \`npm run setup\` | Alustaa tietokannan (\`prisma db push\`) ja käynnistää dev-palvelimen |
-| \`npm run dev\` | Käynnistää Next.js Turbopack kehityspalvelimen |
-| \`npm run build\` | Kääntää tuotantobundlen |
-| \`npx prisma db push\` | Synkronoi \`schema.prisma\` -mallit tietokantaan |
-| \`npx prisma studio\` | Avaa visuaalisen tietokantaselaimen osoitteeseen http://localhost:5555 |
-| \`npx prisma generate\` | Generoi tuoreen PrismaClientin TypeScript-tyypit |
+| \`npm run setup\` | Initializes the database (\`prisma db push\`) and starts the dev server |
+| \`npm run dev\` | Starts the Next.js Turbopack development server |
+| \`npm run build\` | Builds the production bundle |
+| \`npx prisma db push\` | Syncs \`schema.prisma\` models to the database |
+| \`npx prisma studio\` | Opens the visual database browser at http://localhost:5555 |
+| \`npx prisma generate\` | Generates fresh PrismaClient TypeScript types |
 
 ---
 
-## 📁 Projektin Rakenne & Tiedostot
+## 📁 Project Structure & Files
 
-- **\`prisma/schema.prisma\`**: Tietokantamallit ja relaatiot (Data Gate 1 - SQLite/PostgreSQL).
-- **\`src/types/index.ts\`**: Jaetut TypeScript-tyyppisopimukset (Prisma-mallit ja API-vastaukset).
-- **\`src/app/api/endpoints/route.ts\`**: REST API Route Handlerit ja Zod-syötevalidoinnit (Data Gate 2).
-- **\`src/components/features/dashboard.tsx\`**: Reaktiivinen React 19 + Tailwind CSS käyttöliittymä (Data Gate 3).
-- **\`src/lib/prisma.ts\`**: PrismaClient-yhteys singleton Next.js -ympäristöön.
-- **\`src/app/layout.tsx\` & \`src/app/page.tsx\`**: Sovelluksen pääsivu ja tyylit.
-- **\`.env\`**: Valmiiksi asetettu \`DATABASE_URL="file:./dev.db"\` -konfiguraatio.
-- **\`docs/\`**: Arkkitehtuurikaaviot, tietoturva- ja optimointiraportit.
+- **\`prisma/schema.prisma\`**: Database models and relations (Data Gate 1 - SQLite/PostgreSQL).
+- **\`src/types/index.ts\`**: Shared TypeScript type contracts (Prisma models and API responses).
+- **\`src/app/api/endpoints/route.ts\`**: REST API Route Handlers and Zod input validations (Data Gate 2).
+- **\`src/components/features/dashboard.tsx\`**: Reactive React 19 + Tailwind CSS UI (Data Gate 3).
+- **\`src/lib/prisma.ts\`**: PrismaClient connection singleton for Next.js.
+- **\`src/app/layout.tsx\` & \`src/app/page.tsx\`**: Application root layout, main page, and styles.
+- **\`.env\`**: Pre-configured \`DATABASE_URL="file:./dev.db"\` setup.
+- **\`docs/\`**: Architecture diagrams, security audits, and optimization reports.
 
 ---
-*Luotu ja validoitu Agentic Architect -kehitysympäristöllä.*
+*Created and validated with the Agentic Architect development environment.*
 `;
 
   const files: Record<string, string> = {
@@ -428,7 +428,7 @@ Avaa selain osoitteessa **[http://localhost:3000](http://localhost:3000)**! 🎉
   };
 
   if (options.mermaidDiagram) {
-    files["docs/ARCHITECTURE.md"] = `# ${displayName} - Arkkitehtuuri\n\n\`\`\`mermaid\n${options.mermaidDiagram}\n\`\`\`\n`;
+    files["docs/ARCHITECTURE.md"] = `# ${displayName} - Architecture\n\n\`\`\`mermaid\n${options.mermaidDiagram}\n\`\`\`\n`;
   }
 
   return files;

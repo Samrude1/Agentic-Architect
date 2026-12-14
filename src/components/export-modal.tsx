@@ -36,7 +36,7 @@ export function ExportModal({
   onOpenChange,
   nodes,
   edges,
-  projectName = "arkkitehtuuri",
+  projectName = "architecture",
 }: ExportModalProps) {
   const [activeTab, setActiveTab] = useState<"mermaid" | "image">("mermaid");
   const [copied, setCopied] = useState(false);
@@ -44,7 +44,7 @@ export function ExportModal({
   const [isExportingSvg, setIsExportingSvg] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
 
-  const cleanProjectName = (projectName || "arkkitehtuuri")
+  const cleanProjectName = (projectName || "architecture")
     .toLowerCase()
     .replace(/[^a-z0-9_-]/gi, "-")
     .replace(/-+/g, "-");
@@ -70,8 +70,8 @@ export function ExportModal({
   };
 
   const handleDownloadMd = () => {
-    const markdownWithMermaid = `# ${projectName} - Arkkitehtuurikaavio\n\n\`\`\`mermaid\n${mermaidCode}\`\`\`\n`;
-    downloadTextFile(`${cleanProjectName}-arkkitehtuuri.md`, markdownWithMermaid, "text/markdown");
+    const markdownWithMermaid = `# ${projectName} - Architecture Diagram\n\n\`\`\`mermaid\n${mermaidCode}\`\`\`\n`;
+    downloadTextFile(`${cleanProjectName}-architecture.md`, markdownWithMermaid, "text/markdown");
   };
 
   const handleExportPng = async () => {
@@ -80,7 +80,7 @@ export function ExportModal({
     try {
       const flowElement = document.querySelector(".react-flow") as HTMLElement;
       if (!flowElement) {
-        throw new Error("Kaavioelementtiä ei löydetty näytöltä. Varmista että Visuaalinen Kaavio -välilehti on auki.");
+        throw new Error("Diagram element not found on screen. Make sure the Visual Canvas tab is open.");
       }
 
       const { toPng } = await import("html-to-image");
@@ -104,7 +104,7 @@ export function ExportModal({
       document.body.removeChild(anchor);
     } catch (err: unknown) {
       console.error("PNG export error:", err);
-      const msg = err instanceof Error ? err.message : "Virhe PNG-kuvan luomisessa.";
+      const msg = err instanceof Error ? err.message : "Error generating PNG image.";
       setExportError(msg);
     } finally {
       setIsExportingPng(false);
@@ -117,7 +117,7 @@ export function ExportModal({
     try {
       const flowElement = document.querySelector(".react-flow") as HTMLElement;
       if (!flowElement) {
-        throw new Error("Kaavioelementtiä ei löydetty näytöltä. Varmista että Visuaalinen Kaavio -välilehti on auki.");
+        throw new Error("Diagram element not found on screen. Make sure the Visual Canvas tab is open.");
       }
 
       const { toSvg } = await import("html-to-image");
@@ -139,7 +139,7 @@ export function ExportModal({
       document.body.removeChild(anchor);
     } catch (err: unknown) {
       console.error("SVG export error:", err);
-      const msg = err instanceof Error ? err.message : "Virhe SVG-kuvan luomisessa.";
+      const msg = err instanceof Error ? err.message : "Error generating SVG image.";
       setExportError(msg);
     } finally {
       setIsExportingSvg(false);
@@ -158,10 +158,10 @@ export function ExportModal({
               </div>
               <div>
                 <DialogTitle className="text-xl font-bold tracking-tight">
-                  Vie Kaavio & Arkkitehtuuri
+                  Export Diagram & Architecture
                 </DialogTitle>
                 <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-                  Lataa kaavio kuvana (PNG, SVG) tai vie Mermaid.js -markdownina dokumentaatioon
+                  Download the diagram as an image (PNG, SVG) or export as Mermaid.js Markdown for documentation
                 </DialogDescription>
               </div>
             </div>
@@ -208,10 +208,10 @@ export function ExportModal({
               <div className="p-3.5 bg-muted/40 rounded-xl border border-border/50 text-xs space-y-1">
                 <div className="font-semibold text-foreground flex items-center space-x-1.5">
                   <Sparkles className="h-4 w-4 text-purple-400" />
-                  <span>Mermaid.js -yhteensopivuus:</span>
+                  <span>Mermaid.js Compatibility:</span>
                 </div>
                 <p className="text-muted-foreground leading-relaxed pl-5">
-                  Tämä syntaksi toimii heti sellaisenaan <b>GitHubin README.md</b> -tiedostoissa, <b>Notionissa</b>, <b>Obsidianissa</b> tai suoraan verkkopohjaisessa renderöijässä.
+                  This syntax works out of the box in <b>GitHub README.md</b> files, <b>Notion</b>, <b>Obsidian</b>, or any web-based Mermaid renderer.
                 </p>
               </div>
 
@@ -227,12 +227,12 @@ export function ExportModal({
                     {copied ? (
                       <>
                         <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-500" />
-                        Kopioitu leikepöydälle!
+                        Copied to clipboard!
                       </>
                     ) : (
                       <>
                         <Copy className="mr-1.5 h-3.5 w-3.5" />
-                        Kopioi Mermaid-koodi
+                        Copy Mermaid code
                       </>
                     )}
                   </Button>
@@ -243,7 +243,7 @@ export function ExportModal({
                     className="h-8 text-xs"
                   >
                     <Download className="mr-1.5 h-3.5 w-3.5" />
-                    Lataa .mmd
+                    Download .mmd
                   </Button>
                   <Button
                     variant="outline"
@@ -252,7 +252,7 @@ export function ExportModal({
                     className="h-8 text-xs"
                   >
                     <Download className="mr-1.5 h-3.5 w-3.5" />
-                    Lataa .md
+                    Download .md
                   </Button>
                 </div>
 
@@ -262,7 +262,7 @@ export function ExportModal({
                   rel="noreferrer"
                   className="text-xs text-purple-400 hover:text-purple-300 flex items-center space-x-1 font-medium transition-colors"
                 >
-                  <span>Avaa Mermaid Live Editor</span>
+                  <span>Open Mermaid Live Editor</span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
@@ -277,10 +277,10 @@ export function ExportModal({
               <div className="p-3.5 bg-muted/40 rounded-xl border border-border/50 text-xs space-y-1">
                 <div className="font-semibold text-foreground flex items-center space-x-1.5">
                   <ImageIcon className="h-4 w-4 text-blue-400" />
-                  <span>Korkearesoluutioinen Kuva- ja Vektorivienti:</span>
+                  <span>High-Resolution Image & Vector Export:</span>
                 </div>
                 <p className="text-muted-foreground leading-relaxed pl-5">
-                  Lataa visuaalinen arkkitehtuurikaavio suoraan laadukkaana PNG-kuvana (2x retina-tarkkuus) tai skaalautuvana SVG-vektoritiedostona esityksiä, arkkitehtuuridokumentteja ja tiimipalavereita varten.
+                  Download your visual architecture diagram directly as a high-quality PNG image (2x retina resolution) or scalable SVG vector file for presentations, architecture docs, and team meetings.
                 </p>
               </div>
 
@@ -291,9 +291,9 @@ export function ExportModal({
                     <div className="p-2.5 w-fit rounded-xl bg-purple-500/10 text-purple-500">
                       <ImageIcon className="h-5 w-5" />
                     </div>
-                    <h4 className="font-bold text-sm text-foreground">PNG Bittikarttakuva</h4>
+                    <h4 className="font-bold text-sm text-foreground">PNG Raster Image</h4>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Laadukas, 2x skaalattu tummataustainen PNG-tiedosto. Erinomainen dioihin, Slackiin ja raportteihin.
+                      High-quality, 2x scaled dark-background PNG file. Great for slides, Slack, and reports.
                     </p>
                   </div>
                   <Button
@@ -306,7 +306,7 @@ export function ExportModal({
                     ) : (
                       <Download className="mr-2 h-4 w-4" />
                     )}
-                    Lataa PNG-kuva (.png)
+                    Download PNG (.png)
                   </Button>
                 </div>
 
@@ -316,9 +316,9 @@ export function ExportModal({
                     <div className="p-2.5 w-fit rounded-xl bg-blue-500/10 text-blue-500">
                       <FileCode className="h-5 w-5" />
                     </div>
-                    <h4 className="font-bold text-sm text-foreground">SVG Vektorigrafiikka</h4>
+                    <h4 className="font-bold text-sm text-foreground">SVG Vector Graphics</h4>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Skaalautuva ja terävä vektorigrafiikka. Soveltuu täydellisesti verkkosivustoille ja painotuotteisiin ilman laadun heikkenemistä.
+                      Scalable and crisp vector graphics. Ideal for websites and print materials with zero quality loss.
                     </p>
                   </div>
                   <Button
@@ -332,7 +332,7 @@ export function ExportModal({
                     ) : (
                       <Download className="mr-2 h-4 w-4" />
                     )}
-                    Lataa SVG-vektori (.svg)
+                    Download SVG (.svg)
                   </Button>
                 </div>
               </div>
@@ -343,7 +343,7 @@ export function ExportModal({
         {/* Footer */}
         <div className="flex-none pt-4 border-t border-border/50 flex items-center justify-end">
           <Button size="sm" onClick={() => onOpenChange(false)}>
-            Sulje
+            Close
           </Button>
         </div>
       </DialogContent>

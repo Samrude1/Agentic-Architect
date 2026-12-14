@@ -115,18 +115,18 @@ export function evaluateSecurityAudit(
     findings.push({
       id: "sec-auth-missing",
       type: "warning",
-      title: "Autentikaatiokerros puuttuu kaaviosta",
-      detail: "Arkkitehtuurikaaviossa ei havaittu erillistä autentikaatio- tai käyttäjätunnistuskomponenttia.",
+      title: "Authentication layer missing from diagram",
+      detail: "No dedicated authentication or user identity component was detected in the architecture diagram.",
       recommendation:
-        "Lisää arkkitehtuuriin tunnistautumispalvelu (esim. NextAuth, Clerk tai Supabase Auth) suojatuille toiminnoille.",
+        "Add an authentication service (e.g., NextAuth, Clerk, or Supabase Auth) to the architecture for protected operations.",
     });
   } else {
     findings.push({
       id: "sec-auth-present",
       type: "success",
-      title: "Käyttäjätunnistus määritelty",
-      detail: "Arkkitehtuurissa on huomioitu autentikaatiokerros käyttäjäistuntojen hallintaan.",
-      recommendation: "Varmista, että istuntotokeneissa käytetään HttpOnly- ja Secure-evästeitä.",
+      title: "User authentication defined",
+      detail: "The architecture includes an authentication layer for managing user sessions.",
+      recommendation: "Ensure that session tokens use HttpOnly and Secure cookies.",
     });
   }
 
@@ -135,27 +135,27 @@ export function evaluateSecurityAudit(
       findings.push({
         id: "sec-zod-present",
         type: "success",
-        title: "Syötteiden validointi (Zod) käytössä",
-        detail: "API-koodipohjassa käytetään tiukkaa Zod-skeemavalidointia pyyntöjen tarkastamiseen.",
-        recommendation: "Pidä validaatiomallit synkronoituna tietokantamallien kanssa.",
+        title: "Input validation (Zod) enabled",
+        detail: "The API codebase uses strict Zod schema validation to verify incoming requests.",
+        recommendation: "Keep validation schemas synchronized with database models.",
       });
     } else {
       score -= 20;
       findings.push({
         id: "sec-zod-missing",
         type: "critical",
-        title: "API-pyyntöjen skeemavalidointi puutteellinen",
-        detail: "Taustajärjestelmän reiteistä ei löytynyt kattavaa syötteiden validointia (Zod / schema validation).",
-        recommendation: "Määritä Zod-skeemat kaikille POST/PUT/PATCH-pyynnöille injektioiden ja virhesyötteiden estämiseksi.",
+        title: "API request schema validation incomplete",
+        detail: "Comprehensive input validation (Zod / schema validation) was not found in backend routes.",
+        recommendation: "Define Zod schemas for all POST/PUT/PATCH requests to prevent injection and malformed input.",
       });
     }
   } else {
     findings.push({
       id: "sec-api-unbuilt",
       type: "info",
-      title: "API-koodia ei ole vielä generoitu",
-      detail: "Data Gate 2 (API & Actions) on vielä generoimatta, joten rajapintakohtaista koodianalyysiä ei voitu suorittaa.",
-      recommendation: "Generoi ja katselmoi API-koodi Gate 2 -välilehdeltä.",
+      title: "API code has not been generated yet",
+      detail: "Data Gate 2 (API & Actions) has not been generated yet, so endpoint-level code analysis could not be performed.",
+      recommendation: "Generate and review the API code from the Gate 2 tab.",
     });
   }
 
@@ -164,9 +164,9 @@ export function evaluateSecurityAudit(
       findings.push({
         id: "sec-db-env",
         type: "success",
-        title: "Tietokantaosoite eristetty ympäristömuuttujaan",
-        detail: "Tietokannan yhteysosoite ladataan turvallisesti ympäristömuuttujasta (DATABASE_URL).",
-        recommendation: "Varmista, ettei .env-tiedostoa koskaan kommitoida versionhallintaan.",
+        title: "Database URL isolated in environment variable",
+        detail: "The database connection string is safely loaded from an environment variable (DATABASE_URL).",
+        recommendation: "Ensure that the .env file is never committed to version control.",
       });
     }
     if (prismaSchema.toLowerCase().includes("password") && !prismaSchema.toLowerCase().includes("hash")) {
@@ -174,9 +174,9 @@ export function evaluateSecurityAudit(
       findings.push({
         id: "sec-db-plaintext-pwd",
         type: "warning",
-        title: "Tarkista salasanojen tallennusmuoto",
-        detail: "Tietokantamallissa havaittiin salasana- tai tunnussarakkeita. Varmista ettei salasanoja tallenneta selväkielisenä.",
-        recommendation: "Käytä aina vahvaa hajautusalgoritmia (esim. bcrypt tai argon2) ennen tallennusta.",
+        title: "Verify password storage format",
+        detail: "Password or credential columns were detected in the database schema. Ensure passwords are not stored in plain text.",
+        recommendation: "Always use a strong hashing algorithm (e.g., bcrypt or argon2) before storing passwords.",
       });
     }
   }
@@ -185,9 +185,9 @@ export function evaluateSecurityAudit(
     findings.push({
       id: "sec-isolation-good",
       type: "success",
-      title: "Kerrosjaettu arkkitehtuuri",
-      detail: "Sovelluksessa on selkeä jaottelu esitys-, logiikka- ja tietokerrosten välillä.",
-      recommendation: "Pidä huoli, ettei käyttöliittymä ota suoraa yhteyttä tietokantaan ohi API-rajapinnan.",
+      title: "Layered architecture separation",
+      detail: "The application has a clear separation between presentation, logic, and data layers.",
+      recommendation: "Ensure the UI does not connect directly to the database bypassing the API layer.",
     });
   }
 
@@ -195,13 +195,13 @@ export function evaluateSecurityAudit(
 
   return {
     type: "security",
-    title: "Tietoturva-auditointi (Security Check)",
+    title: "Security Audit (Security Check)",
     score,
     grade: calculateGrade(score),
     summary:
       score >= 85
-        ? "Arkkitehtuurin ja koodipohjan suojaustaso on erinomainen. Keskeiset OWASP-tietoturvakäytännöt ovat kunnossa."
-        : "Arkkitehtuurissa havaittiin tärkeitä tietoturvaparannuksia, jotka kannattaa huomioida ennen tuotantovaihetta.",
+        ? "The security posture of the architecture and codebase is excellent. Core OWASP security practices are in place."
+        : "Important security improvements were detected in the architecture that should be addressed before production.",
     findings,
     timestamp: new Date().toISOString(),
   };
@@ -236,17 +236,17 @@ export function evaluateOptimizationAudit(
     findings.push({
       id: "opt-bloated-files",
       type: "warning",
-      title: `Turvonneita tiedostoja havaittu (${bloatedFiles.length} kpl yli 1 000 riviä)`,
-      detail: `Seuraavat kooditiedostot ylittävät 1 000 rivin rajan ja uhkaavat muuttua monoliiteiksi: ${bloatedFiles.map((f) => `${f.file} (${f.lines} riviä)`).join(", ")}.`,
-      recommendation: "Pura monoliittitiedostot pienempiin alikomponentteihin ja moduuleihin (Single Responsibility Principle).",
+      title: `Bloated files detected (${bloatedFiles.length} over 1,000 lines)`,
+      detail: `The following code files exceed the 1,000-line threshold and risk becoming monoliths: ${bloatedFiles.map((f) => `${f.file} (${f.lines} lines)`).join(", ")}.`,
+      recommendation: "Split monolithic files into smaller subcomponents and modules (Single Responsibility Principle).",
     });
   } else {
     findings.push({
       id: "opt-clean-file-sizes",
       type: "success",
-      title: "Tiedostokoot optimaaliset (Ei turvonneita tiedostoja)",
-      detail: `Kaikki kooditiedostot (${totalFilesScanned > 0 ? `${totalFilesScanned} kpl tarkastettu` : "tarkastetut moduulit"}) ovat alle 1 000 rivin rajan. Koodipohja on kompakti ja helposti ylläpidettävä.`,
-      recommendation: "Pidä tiedostojen vastuut rajattuina ja vältä monoliittitiedostojen kasvua.",
+      title: "Optimal file sizes (No bloated files)",
+      detail: `All code files (${totalFilesScanned > 0 ? `${totalFilesScanned} scanned` : "inspected modules"}) are under the 1,000-line limit. The codebase is compact and maintainable.`,
+      recommendation: "Keep file responsibilities focused and avoid growing monolithic files.",
     });
   }
 
@@ -259,17 +259,17 @@ export function evaluateOptimizationAudit(
     findings.push({
       id: "opt-spaghetti-detected",
       type: "critical",
-      title: "Spagettikoodia havaittu (Vastuiden sekoittuminen)",
-      detail: "Kerrosjako on rikkoutunut: esitys- ja tietokantakerroksen vastuut ovat sekoittuneet keskenään.",
-      recommendation: "Erota käyttöliittymä, API-rajapinta ja tietokantakutsut omiin tiedostoihinsa.",
+      title: "Spaghetti code detected (Mixed concerns)",
+      detail: "Layer separation is broken: presentation and database layer responsibilities are mixed together.",
+      recommendation: "Separate UI components, API endpoints, and database queries into dedicated files.",
     });
   } else {
     findings.push({
       id: "opt-clean-architecture",
       type: "success",
-      title: "Puhdas kerrosjaettu arkkitehtuuri (Ei spagettikoodia)",
-      detail: "Koodipohjassa on selkeä jaottelu esitys- (UI), logiikka- (API) ja tietokerrosten (Prisma) välillä. Ei spagettikytkentöjä.",
-      recommendation: "Jatka yksisuuntaisen datavirran ja puhtaan rajapintajaon periaatetta.",
+      title: "Clean layered architecture (No spaghetti code)",
+      detail: "The codebase maintains clear separation between presentation (UI), logic (API), and data (Prisma) layers. No spaghetti coupling.",
+      recommendation: "Maintain unidirectional data flow and clean interface boundaries.",
     });
   }
 
@@ -278,18 +278,18 @@ export function evaluateOptimizationAudit(
       findings.push({
         id: "opt-db-indexes",
         type: "success",
-        title: "Tietokantaindeksit käytössä",
-        detail: "Skeemassa on määritelty indeksejä (@unique / @@index), mikä nopeuttaa kyselyitä huomattavasti.",
-        recommendation: "Lisää indeksit erityisesti usein haettaville vierasavaimille ja monikriteerihauille (@@index([userId, status])).",
+        title: "Database indexes configured",
+        detail: "The schema defines indexes (@unique / @@index), significantly accelerating database queries.",
+        recommendation: "Add indexes especially for frequently queried foreign keys and multi-criteria lookups (@@index([userId, status])).",
       });
     } else {
       score -= 15;
       findings.push({
         id: "opt-db-no-index",
         type: "warning",
-        title: "Hakujen indeksit puuttuvat",
-        detail: "Tietokantamalleissa ei havaittu erillisiä @@index-määrityksiä usein haettaville kentille.",
-        recommendation: "Lisää @@index([kenttä]) -määritykset tauluihin, joita suodatetaan usein.",
+        title: "Query indexes missing",
+        detail: "No explicit @@index definitions were detected in the database models for frequently queried fields.",
+        recommendation: "Add @@index([field]) definitions to tables that are filtered frequently.",
       });
     }
   }
@@ -299,9 +299,9 @@ export function evaluateOptimizationAudit(
       findings.push({
         id: "opt-api-trycatch",
         type: "success",
-        title: "Rakenteellinen virheenkäsittely",
-        detail: "API-reiteissä on asianmukainen try/catch-suojaus odottamattomien virheiden hallitsemiseksi.",
-        recommendation: "Käytä yhdenmukaista virhevastemuotoa (esim. { success: false, error: string }).",
+        title: "Structured error handling",
+        detail: "API routes include proper try/catch protection to handle unexpected errors gracefully.",
+        recommendation: "Use a consistent error response format (e.g., { success: false, error: string }).",
       });
     }
 
@@ -309,18 +309,18 @@ export function evaluateOptimizationAudit(
       findings.push({
         id: "opt-api-cache",
         type: "success",
-        title: "Välimuistitus ja uudelleenvalidointi",
-        detail: "Koodissa hyödynnetään Next.js-välimuistin hallintaa ja välimuistiohjausta.",
-        recommendation: "Varmista sopivat TTL-ajat dynaamiselle datalle.",
+        title: "Caching and revalidation",
+        detail: "The code utilizes Next.js cache management and cache-control headers.",
+        recommendation: "Ensure appropriate TTL values for dynamic data.",
       });
     } else {
       score -= 10;
       findings.push({
         id: "opt-api-no-cache",
         type: "info",
-        title: "Välimuistituksen tehostusmahdollisuus",
-        detail: "API-kutsuissa ei havaittu eksplisiittistä Next.js-välimuistin tai revalidointistrategian määritystä.",
-        recommendation: "Käytä Next.js revalidateTag- tai unstable_cache -menetelmiä usein luettavalle datalle.",
+        title: "Caching optimization opportunity",
+        detail: "No explicit Next.js caching or revalidation strategy was detected in API calls.",
+        recommendation: "Use Next.js revalidateTag or unstable_cache for frequently read data.",
       });
     }
   }
@@ -330,18 +330,18 @@ export function evaluateOptimizationAudit(
       findings.push({
         id: "opt-ui-memo",
         type: "success",
-        title: "Käyttöliittymän renderöinti optimoitu",
-        detail: "Komponentissa käytetään useMemo-muistiointia datalistoille ja suodatukselle, mikä estää turhat uudelleenrenderöinnit.",
-        recommendation: "Pidä riippuvuuslistat ajantasaisina.",
+        title: "UI rendering optimized",
+        detail: "The component uses useMemo memoization for data lists and filtering, preventing unnecessary re-renders.",
+        recommendation: "Keep dependency arrays up to date.",
       });
     } else {
       score -= 5;
       findings.push({
         id: "opt-ui-no-memo",
         type: "info",
-        title: "UI-hakusuodatuksen muistiointimahdollisuus",
-        detail: "Käyttöliittymäkomponentissa ei havaittu useMemo-muistiointia suodatetuille listoille.",
-        recommendation: "Käytä useMemo-hookia hakutulosten ja laskettujen metriikoiden suodattamiseen suurilla datamäärillä.",
+        title: "UI search filtering memoization opportunity",
+        detail: "No useMemo memoization was detected in the UI component for filtered lists.",
+        recommendation: "Use the useMemo hook for filtering search results and computed metrics on large datasets.",
       });
     }
   }
@@ -350,9 +350,9 @@ export function evaluateOptimizationAudit(
     findings.push({
       id: "opt-arch-modular",
       type: "info",
-      title: "Laaja järjestelmäarkkitehtuuri",
-      detail: `Kaaviossa on ${nodes.length} komponenttia. Modulaarinen rakenne ehkäisee monoliittiongelmia.`,
-      recommendation: "Pidä komponenttien väliset riippuvuussuunnat yksisuuntaisina (unidirectional flow).",
+      title: "Large system architecture",
+      detail: `The diagram contains ${nodes.length} components. A modular structure helps prevent monolith issues.`,
+      recommendation: "Keep dependencies between components unidirectional.",
     });
   }
 
@@ -360,13 +360,13 @@ export function evaluateOptimizationAudit(
 
   return {
     type: "optimization",
-    title: "Suorituskyky & Koodin Optimointi (Optimize Audit)",
+    title: "Performance & Code Optimization (Optimize Audit)",
     score,
     grade: calculateGrade(score),
     summary:
       score >= 85
-        ? "Koodipohja ja arkkitehtuuri ovat erinomaisesti optimoituja. Ei spagettikoodia, ei turvonneita monoliitteja (> 1000 riviä), ja suorituskykykäytännöt ovat kunnossa."
-        : "Järjestelmässä on potentiaalia nopeuden ja tehokkuuden optimointiin erityisesti koodirakenteen, tietokannan ja välimuistin osalta.",
+        ? "The codebase and architecture are well optimized. No spaghetti code, no bloated monoliths (> 1,000 lines), and performance best practices are in place."
+        : "There is potential to optimize speed and efficiency, particularly in code structure, database indexing, and caching.",
     findings,
     timestamp: new Date().toISOString(),
   };

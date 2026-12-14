@@ -35,7 +35,7 @@ describe("writeProjectFileToDisk Security & Path Bounds", () => {
   it("returns error if projectId is empty", async () => {
     const result = await writeProjectFileToDisk("", "schema.prisma", "content");
     expect(result.success).toBe(false);
-    expect(result.error).toContain("Projektin id puuttuu");
+    expect(result.error).toContain("Project ID is missing.");
   });
 
   it("returns error if project has no targetPath set", async () => {
@@ -46,7 +46,7 @@ describe("writeProjectFileToDisk Security & Path Bounds", () => {
 
     const result = await writeProjectFileToDisk("proj-1", "schema.prisma", "content");
     expect(result.success).toBe(false);
-    expect(result.error).toContain("Kotikansiota");
+    expect(result.error).toContain("Homebase Directory");
   });
 
   it("blocks directory traversal attacks attempting to escape target directory (..)", async () => {

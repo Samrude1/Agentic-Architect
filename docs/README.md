@@ -1,41 +1,41 @@
-# 📚 Agentic Engineering Suite — Dokumentaatiokeskus
+# 📚 Agentic Engineering Suite — Documentation Hub
 
-Tämä kansio sisältää **Agentic Engineering Suite** -kokonaisuuden strategiset, arkkitehtoniset ja tekniset dokumentit. 
+This directory contains the strategic, architectural, and technical documentation for the **Agentic Engineering Suite**.
 
-Kokonaisuus koostuu kahdesta toisiaan täydentävästä osasta:
-1. **Osa 1 (Kehitysmoottori & Metodologia)**: Ammattilaisen kognitiivinen kehityskehys, 18 taitoa ja muistiprotokolla.
-2. **Osa 2 (Visuaalinen Tuotealusta)**: Moottorin avulla rakennettu *Agentic Architect* -työkalu (4-tasoinen kangas, 3 Data Gatea ja turvalevykirjoitus).
+The suite consists of two complementary pillars:
+1. **Part 1 (Development Engine & Methodology)**: A professional cognitive development framework, 21 skills, and a memory protocol.
+2. **Part 2 (Visual Product Platform)**: The *Agentic Architect* tool built with the engine (4-tier canvas, 3 Data Gates, and safe disk writes).
 
-Tiedostot on numeroitu loogisessa lukujärjestyksessä **makrotasolta (johdon visio) mikrotasolle (tekninen syväsukellus)**:
+The files are numbered in logical reading order from the **macro level (executive vision) to the micro level (technical deep dive)**:
 
 ---
 
-## 🧭 Suositeltu Lukujärjestys
+## 🧭 Recommended Reading Order
 
-| Nro | Tiedosto | Asiakirjan Tyyppi | Kohdeyleisö | Kuvaus & Pääteemat |
+| No. | File | Document Type | Target Audience | Description & Key Themes |
 | :---: | :--- | :--- | :--- | :--- |
-| **01** | [**01-master-brief-agentic-suite.md**](./01-master-brief-agentic-suite.md) | **Master Executive Brief** | CEO, CTO, Sijoittajat, Päättäjät | **Kokoava pääteos (Part 1 + Part 2).**<br>• Mikä on Agentic Engineering Suite?<br>• "Vibe codingin" riskit vs. deterministinen arkkitehtuuri.<br>• Miten kehitysmoottori (Osa 1) ja visuaalinen studio (Osa 2) toimivat yhdessä.<br>• Liiketoimintahyödyt, ROI, -70 % token-säästöt ja tiekartta. |
-| **02** | [**02-part1-agentic-development-system.md**](./02-part1-agentic-development-system.md) | **Tekninen Raportti: Osa 1 (Moottori)** | CTO, Lead Architect, Kehittäjät | **Kehitysjärjestelmä & Metodologia.**<br>• `.agents/`-arkkitehtuuri ja tilanhallinta.<br>• "Context Rot" -ongelman ratkaisu (`/resume` & `/save`).<br>• 18 taitoa (`.agents/skills/`), CLI ja autonominen laatusykli.<br>• Shift-Left OWASP -tietoturvastandardit. |
-| **03** | [**03-part2-agentic-architect-platform.md**](./03-part2-agentic-architect-platform.md) | **Tekninen Raportti: Osa 2 (Tuote)** | CTO, Tuotejohto, Arkkitehdit | **Agentic Architect -tuotealusta.**<br>• 4-tasoinen interaktiivinen React Flow -kangas.<br>• 3 Data Gatea (Prisma Schema, Next.js API, React 19 UI).<br>• Live Workspace Bridge & topologiatietoisuus.<br>• Diff-esikatselu ja turvallinen sandboxed-levykirjoitus. |
-| 📁 | [**adr/**](./adr/README.md) | **Arkkitehtuuripäätökset (ADR)** | Arkkitehdit & Insinöörit | Formalisoidut teknologiavalinnat ja perustelut (esim. Next.js 16, React 19, Prisma v7). |
+| **01** | [**01-master-brief-agentic-suite.md**](./01-master-brief-agentic-suite.md) | **Master Executive Brief** | CEO, CTO, Investors, Decision-Makers | **Comprehensive Overview (Part 1 + Part 2).**<br>• What is the Agentic Engineering Suite?<br>• Risks of "vibe coding" vs. deterministic architecture.<br>• How the development engine (Part 1) and visual studio (Part 2) work together.<br>• Business benefits, ROI, -70% token savings, and roadmap. |
+| **02** | [**02-part1-agentic-development-system.md**](./02-part1-agentic-development-system.md) | **Technical Report: Part 1 (Engine)** | CTO, Lead Architect, Developers | **Development System & Methodology.**<br>• `.agents/` architecture and state management.<br>• Solving "Context Rot" (`/resume` & `/save`).<br>• 21 skills (`.agents/skills/`), CLI, and autonomous quality loop.<br>• Shift-Left OWASP security standards. |
+| **03** | [**03-part2-agentic-architect-platform.md**](./03-part2-agentic-architect-platform.md) | **Technical Report: Part 2 (Product)** | CTO, Product Management, Architects | **Agentic Architect Product Platform.**<br>• 4-tier interactive React Flow canvas.<br>• 3 Data Gates (Prisma Schema, Next.js API, React 19 UI).<br>• Live Workspace Bridge & topology awareness.<br>• Diff preview and safe sandboxed disk writes. |
+| 📁 | [**adr/**](./adr/README.md) | **Architecture Decision Records (ADR)** | Architects & Engineers | Formalized technology choices and rationales (e.g., Next.js 16, React 19, Prisma v7). |
 
 ---
 
-## 🎯 Lukusuositus Roolin Mukaan
+## 🎯 Reading Guide by Role
 
-### 👔 Johdolle, Asiakkaalle & Päättäjille (Executive & Business)
-1. Aloita ja lue [**01-master-brief-agentic-suite.md**](./01-master-brief-agentic-suite.md). Se antaa täydellisen 10 minuutin tiivistelmän tuotteen strategiasta, ROI:sta ja liiketoiminta-arvosta.
+### 👔 Executives, Clients & Decision-Makers (Executive & Business)
+1. Start by reading [**01-master-brief-agentic-suite.md**](./01-master-brief-agentic-suite.md). It provides a complete 10-minute summary of product strategy, ROI, and business value.
 
-### 🏛️ Ohjelmistoarkkitehdeille & Tiiminvetäjille (Architects & Leads)
-1. Lue [**01-master-brief-agentic-suite.md**](./01-master-brief-agentic-suite.md) saadaksesi kokonaiskuvan kahden pilarin symbioosista.
-2. Siirry dokumenttiin [**02-part1-agentic-development-system.md**](./02-part1-agentic-development-system.md) tutustuaksesi kehitysjärjestelmän arkkitehtuuriin ja muistiprotokollaan.
-3. Katselmoi tuotearkkitehtuuri dokumentista [**03-part2-agentic-architect-platform.md**](./03-part2-agentic-architect-platform.md) sekä arkkitehtuuripäätökset kansiosta [**adr/**](./adr/README.md).
+### 🏛️ Software Architects & Team Leads (Architects & Leads)
+1. Read [**01-master-brief-agentic-suite.md**](./01-master-brief-agentic-suite.md) to get the big picture of the symbiosis between the two pillars.
+2. Move on to [**02-part1-agentic-development-system.md**](./02-part1-agentic-development-system.md) to explore the development system architecture and memory protocol.
+3. Review the product architecture in [**03-part2-agentic-architect-platform.md**](./03-part2-agentic-architect-platform.md) as well as the architecture decisions in [**adr/**](./adr/README.md).
 
-### 💻 Koodaajille & Tietoturva-auditoijille (Engineers & SecOps)
-1. Lue [**02-part1-agentic-development-system.md**](./02-part1-agentic-development-system.md) (työkalut, testikattavuus ja laatuportit).
-2. Tutki [**03-part2-agentic-architect-platform.md**](./03-part2-agentic-architect-platform.md) (kankaan koodirakenne, Zod-skeemat ja levykirjoitus).
-3. Tarkista tekniset toteutussäännöt ja agenttikomennot juuren [README.md](../README.md) -tiedostosta.
+### 💻 Developers & Security Auditors (Engineers & SecOps)
+1. Read [**02-part1-agentic-development-system.md**](./02-part1-agentic-development-system.md) (skills, test coverage, and quality gates).
+2. Inspect [**03-part2-agentic-architect-platform.md**](./03-part2-agentic-architect-platform.md) (canvas code structure, Zod schemas, and disk writes).
+3. Check technical implementation rules and agent commands in the root [README.md](../README.md) file.
 
 ---
 
-> 💡 *Vinkki: Paikallisen kehitysympäristön pystytysohjeet ja pika-aloitus löytyvät projektin juuren [README.md](../README.md) -tiedostosta.*
+> 💡 *Tip: Local development environment setup instructions and a quick start guide can be found in the project's root [README.md](../README.md) file.*

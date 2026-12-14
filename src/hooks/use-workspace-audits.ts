@@ -90,19 +90,19 @@ export function useWorkspaceAudits({
   const executeOptimizationAudit = useCallback(async () => {
     if (isOptimizing) return;
     const targetLabel = currentProjectName?.trim()
-      ? `projektin ${currentProjectName.trim()}`
-      : "projektin";
+      ? `project ${currentProjectName.trim()}`
+      : "project";
     setIsOptimizing(true);
-    setOptimizingStatus(`Käynnistetään optimointityökalu ja luetaan ${targetLabel} tiedostot...`);
+    setOptimizingStatus(`Starting optimization tool and reading ${targetLabel} files...`);
 
     const t1 = setTimeout(() => {
       setOptimizingStatus(
-        "Skannataan koodipohjan tiedostokokoja (> 1 000 riviä) ja tarkastetaan spagettikoodi..."
+        "Scanning codebase file sizes (> 1,000 lines) and checking for spaghetti code..."
       );
     }, 400);
 
     const t2 = setTimeout(() => {
-      setOptimizingStatus("Analysoidaan tietokantamallien yhdistelmäindeksit ja Next.js-välimuisti...");
+      setOptimizingStatus("Analyzing database model composite indexes and Next.js caching...");
     }, 900);
 
     try {
@@ -113,12 +113,12 @@ export function useWorkspaceAudits({
         apiCode,
         uiCode
       );
-      setOptimizingStatus("Analyysi valmis! Avataan optimointiraportti...");
+      setOptimizingStatus("Analysis complete! Opening optimization report...");
       setAuditReport(report);
       setIsAuditModalOpen(true);
     } catch (err) {
       console.error("Optimization audit failed:", err);
-      setOptimizingStatus("Optimointianalyysi epäonnistui.");
+      setOptimizingStatus("Optimization analysis failed.");
     } finally {
       clearTimeout(t1);
       clearTimeout(t2);

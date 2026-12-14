@@ -72,18 +72,18 @@ export function useDiskDiffWriter({
   const handleOpenDiffPreview = useCallback(
     async (relativePath: string, content: string, title: string) => {
       if (!currentProjectId) {
-        setDiskMessage({ type: "error", text: "Tallenna projekti ensin ennen levylle kirjoittamista." });
+        setDiskMessage({ type: "error", text: "Please save the project first before writing to disk." });
         return;
       }
       if (!targetPath.trim()) {
         setDiskMessage({
           type: "error",
-          text: "Syötä projektin kotikansio (Project Homebase Directory) ensin.",
+          text: "Please enter a Project Homebase Directory first.",
         });
         return;
       }
       if (!content.trim()) {
-        setDiskMessage({ type: "error", text: "Ei kirjoitettavaa koodia." });
+        setDiskMessage({ type: "error", text: "No code to write." });
         return;
       }
 
@@ -112,7 +112,7 @@ export function useDiskDiffWriter({
           setDiffDialog((prev) => ({ ...prev, open: false }));
           setDiskMessage({
             type: "error",
-            text: previewRes.error || "Esikatselun laskeminen epäonnistui.",
+            text: previewRes.error || "Failed to compute diff preview.",
           });
           return;
         }
@@ -124,7 +124,7 @@ export function useDiskDiffWriter({
           isLoadingPreview: false,
         }));
       } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : "Esikatselu epäonnistui.";
+        const msg = err instanceof Error ? err.message : "Preview failed.";
         setDiffDialog((prev) => ({ ...prev, open: false }));
         setDiskMessage({ type: "error", text: msg });
       }
@@ -147,11 +147,11 @@ export function useDiskDiffWriter({
 
       if (result.success) {
         const backupNote = result.backupCreated
-          ? ` (Varmuuskopio tallennettu: ${result.backupPath})`
+          ? ` (Backup saved: ${result.backupPath})`
           : "";
         setDiskMessage({
           type: "success",
-          text: `Tiedosto tallennettu onnistuneesti! (${result.fullPath})${backupNote}`,
+          text: `File saved successfully! (${result.fullPath})${backupNote}`,
         });
         setDiffDialog((prev) => ({
           ...prev,
@@ -171,12 +171,12 @@ export function useDiskDiffWriter({
       } else {
         setDiskMessage({
           type: "error",
-          text: result.error || "Tiedoston kirjoitus epäonnistui.",
+          text: result.error || "Failed to write file.",
         });
         setDiffDialog((prev) => ({ ...prev, isWriting: false }));
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Tiedoston kirjoitus epäonnistui.";
+      const msg = err instanceof Error ? err.message : "Failed to write file.";
       setDiskMessage({ type: "error", text: msg });
       setDiffDialog((prev) => ({ ...prev, isWriting: false }));
     } finally {

@@ -15,8 +15,8 @@ export function AgentWorkingHud({ step }: AgentWorkingHudProps) {
             <Bot className="h-5 w-5 animate-pulse" />
           </div>
           <div>
-            <h3 className="font-bold text-base text-foreground">Tekoäly-arkkitehti työskentelee</h3>
-            <p className="text-xs text-muted-foreground">Muodostetaan 4-tasoista järjestelmärakennetta...</p>
+            <h3 className="font-bold text-base text-foreground">AI Architect is working</h3>
+            <p className="text-xs text-muted-foreground">Building 4-tier system architecture...</p>
           </div>
         </div>
 
@@ -30,7 +30,7 @@ export function AgentWorkingHud({ step }: AgentWorkingHudProps) {
               <Circle className="h-4 w-4 text-muted-foreground/40 flex-none" />
             )}
             <span className={step === 1 ? "font-semibold text-foreground" : "text-muted-foreground"}>
-              1. Puretaan vaatimusmäärittely ja tunnistetaan integraatiot
+              1. Parsing requirements and identifying integrations
             </span>
           </div>
 
@@ -43,7 +43,7 @@ export function AgentWorkingHud({ step }: AgentWorkingHudProps) {
               <Circle className="h-4 w-4 text-muted-foreground/40 flex-none" />
             )}
             <span className={step === 2 ? "font-semibold text-foreground" : "text-muted-foreground"}>
-              2. Muotoillaan 4-kerroksinen arkkitehtuuri (Client, API, Services, DB)
+              2. Designing 4-tier architecture (Client, API, Services, DB)
             </span>
           </div>
 
@@ -54,7 +54,7 @@ export function AgentWorkingHud({ step }: AgentWorkingHudProps) {
               <Circle className="h-4 w-4 text-muted-foreground/40 flex-none" />
             )}
             <span className={step === 3 ? "font-semibold text-foreground" : "text-muted-foreground"}>
-              3. Sijoitetaan solmut ja kytketään tietovirrat
+              3. Placing nodes and connecting data flows
             </span>
           </div>
         </div>

@@ -46,17 +46,17 @@ export function Gate1SchemaTab({
             </h3>
             {isSaved && !hasStagedChanges && (
               <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center gap-1">
-                <Check className="h-3 w-3" /> Tallennettu levylle
+                <Check className="h-3 w-3" /> Saved to disk
               </span>
             )}
             {hasStagedChanges && (
               <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center gap-1">
-                <AlertCircle className="h-3 w-3" /> Odottaa tallennusta
+                <AlertCircle className="h-3 w-3" /> Pending save
               </span>
             )}
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Generoi tuotantovalmis Prisma-tietokantamalli kaaviossa määriteltyjen komponenttien pohjalta (<code className="text-foreground font-mono">prisma/schema.prisma</code>).
+            Generate a production-ready Prisma database schema from the components defined in your diagram (<code className="text-foreground font-mono">prisma/schema.prisma</code>).
           </p>
         </div>
 
@@ -75,7 +75,7 @@ export function Gate1SchemaTab({
               ) : (
                 <HardDrive className="h-4 w-4" />
               )}
-              <span>Tallenna muutokset levylle</span>
+              <span>Save changes to disk</span>
             </Button>
           ) : isSaved ? (
             // State: Saved -> ONE primary button: Siirry seuraavaan vaiheeseen
@@ -86,10 +86,10 @@ export function Gate1SchemaTab({
                 variant="outline"
                 size="sm"
                 className="text-xs border-green-500/30 text-green-600 hover:bg-green-500/10"
-                title="Päivitä levylle uudestaan tarvittaessa"
+                title="Re-write to disk if needed"
               >
                 <Check className="mr-1.5 h-3.5 w-3.5 text-green-500" />
-                Kirjoitettu levylle
+                Written to disk
               </Button>
               {onNavigateNext && (
                 <Button
@@ -97,7 +97,7 @@ export function Gate1SchemaTab({
                   size="sm"
                   className="bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-sm h-9 px-4 flex items-center gap-1.5"
                 >
-                  <span>Siirry Gate 2:een (API)</span>
+                  <span>Go to Gate 2 (API)</span>
                   <span className="text-sm font-black">➔</span>
                 </Button>
               )}
@@ -111,7 +111,7 @@ export function Gate1SchemaTab({
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md h-9 px-4 flex items-center gap-2"
             >
               {isWritingToDisk ? <Loader2 className="h-4 w-4 animate-spin" /> : <HardDrive className="h-4 w-4" />}
-              <span>Kirjoita levylle</span>
+              <span>Write to disk</span>
             </Button>
           ) : (
             // State: Empty -> Generate code
@@ -122,7 +122,7 @@ export function Gate1SchemaTab({
               className="bg-purple-600 hover:bg-purple-700 text-white font-medium"
             >
               {isGeneratingSchema ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Sparkles className="mr-1.5 h-4 w-4" />}
-              <span>Generoi tietokantamalli AI:lla</span>
+              <span>Generate Schema with AI</span>
             </Button>
           )}
 
@@ -134,10 +134,10 @@ export function Gate1SchemaTab({
               variant="ghost"
               size="sm"
               className="text-xs text-muted-foreground hover:text-foreground"
-              title="Generoi skeema uudelleen arkkitehtuurin pohjalta"
+              title="Regenerate schema from architecture"
             >
               <Sparkles className="mr-1 h-3.5 w-3.5" />
-              <span>Generoi uudelleen</span>
+              <span>Regenerate</span>
             </Button>
           )}
         </div>
@@ -153,10 +153,10 @@ export function Gate1SchemaTab({
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm font-bold text-foreground">
-                  ⚡ Vaihe 1/3: Tekoäly on päivittänyt tietokantamallin työtilassa
+                  ⚡ Step 1/3: AI updated the database schema in workspace
                 </span>
                 <span className="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold px-2 py-0.5 rounded-full">
-                  Odottaa tallennusta levylle
+                  Pending disk save
                 </span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -165,7 +165,7 @@ export function Gate1SchemaTab({
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold pt-0.5 flex items-center gap-1.5">
                 <span>👉</span>
                 <span>
-                  <strong>Mitä teet nyt:</strong> Paina vihreää <strong>[ Tallenna muutokset levylle ]</strong> -painiketta. Pääset tarkastamaan Diff-esikatselun ennen tallennusta!
+                  <strong>What to do next:</strong> Click the green <strong>[ Save changes to disk ]</strong> button. You will review the Diff preview before saving!
                 </span>
               </p>
             </div>
@@ -183,7 +183,7 @@ export function Gate1SchemaTab({
               ) : (
                 <HardDrive className="h-4 w-4" />
               )}
-              <span>Tallenna muutokset levylle</span>
+              <span>Save changes to disk</span>
             </Button>
             {onDismissAgentUpdate && (
               <button
@@ -191,7 +191,7 @@ export function Gate1SchemaTab({
                 onClick={onDismissAgentUpdate}
                 className="text-xs text-muted-foreground hover:text-foreground px-2.5 py-1.5 rounded-lg hover:bg-muted transition-colors"
               >
-                Sulje
+                Dismiss
               </button>
             )}
           </div>
@@ -207,11 +207,11 @@ export function Gate1SchemaTab({
             </div>
             <div>
               <div className="text-xs font-bold text-foreground flex items-center gap-2">
-                <span>✅ Gate 1 (Prisma) on valmis ja tallennettu levylle!</span>
+                <span>✅ Gate 1 (Prisma) is complete and saved to disk!</span>
                 <span className="text-[10px] text-muted-foreground font-mono">prisma/schema.prisma</span>
               </div>
               <p className="text-[11px] text-muted-foreground mt-0.5">
-                Tietokantamalli on tallennettu. Siirry seuraavaksi Gate 2:een (API & Server Actions) tarkastamaan rajapintakoodi.
+                Database schema saved. Proceed to Gate 2 (API & Server Actions) to review the API routes.
               </p>
             </div>
           </div>
@@ -232,9 +232,9 @@ export function Gate1SchemaTab({
       <div className="p-3 bg-purple-500/10 border border-purple-500/20 rounded-xl flex items-start space-x-2.5 text-xs text-purple-300 flex-none">
         <Sparkles className="h-4 w-4 text-purple-400 flex-none mt-0.5" />
         <div>
-          <span className="font-semibold text-purple-200">AI Co-Pilot -apukuljettaja:</span>{" "}
+          <span className="font-semibold text-purple-200">AI Co-Pilot Advisory:</span>{" "}
           <span className="text-foreground/80">
-            Generoitu koodi on arkkitehtuurikaavion pohjalta luotu ehdotus. Voit tarkastella koodia vapaasti, ja levykirjoitus avaa aina <strong>Diff-esikatselun</strong> ennen kuin tiedostoja tallennetaan paikallisesti.
+            Generated code is a proposal based on your architecture diagram. Review freely—disk writes always open a <strong>Diff Preview</strong> before saving locally.
           </span>
         </div>
       </div>
@@ -245,10 +245,10 @@ export function Gate1SchemaTab({
           <Sparkles className="h-4 w-4 text-emerald-500 flex-none mt-0.5" />
           <div className="space-y-0.5">
             <span className="font-bold text-emerald-600 dark:text-emerald-400">
-              Kevyt sovellus ({techProfile.tierLabel}): Erillistä palvelintietokantaa ei tarvita!
+              Lightweight app ({techProfile.tierLabel}): No separate server database required!
             </span>
             <p className="text-foreground/80 leading-relaxed">
-              {techProfile.database.reason} Voit käyttää suoraan selaimen LocalStoragea tai siirtyä käyttöliittymäkehitykseen. Voit kuitenkin generoida Prisma-skeeman alla olevasta napista, jos haluat myöhemmin laajentaa sovellusta.
+              {techProfile.database.reason} You can use browser LocalStorage directly or proceed to UI development. You can still generate a Prisma schema below if you plan to scale later.
             </p>
           </div>
         </div>
@@ -284,9 +284,9 @@ export function Gate1SchemaTab({
           <div className="h-full border border-dashed rounded-lg flex flex-col items-center justify-center p-8 text-center bg-muted/20 space-y-3">
             <Database className="h-10 w-10 text-muted-foreground/50" />
             <div>
-              <h4 className="font-semibold text-sm">Ei vielä generoitua tietokantamallia</h4>
+              <h4 className="font-semibold text-sm">No database schema generated yet</h4>
               <p className="text-xs text-muted-foreground max-w-sm mt-1">
-                Paina &quot;Generoi tietokantamalli AI:lla&quot; -painiketta luodaksesi arkkitehtuurikaaviosi pohjalta tuotantovalmiin Prisma-skeeman.
+                Click &quot;Generate Schema with AI&quot; to create a production-ready Prisma schema from your architecture diagram.
               </p>
             </div>
             <Button
@@ -300,7 +300,7 @@ export function Gate1SchemaTab({
               ) : (
                 <Sparkles className="mr-1.5 h-4 w-4" />
               )}
-              Generoi tietokantamalli AI:lla
+              Generate Schema with AI
             </Button>
           </div>
         )}

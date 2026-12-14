@@ -65,10 +65,10 @@ export function AuditModal({
         <DialogContent className="sm:max-w-md p-6 bg-card border-border shadow-2xl rounded-2xl flex flex-col items-center justify-center py-12 text-center">
           <Loader2 className="h-8 w-8 text-purple-500 animate-spin mb-3" />
           <DialogTitle className="text-base font-semibold text-foreground">
-            Ladataan auditointiraporttia...
+            Loading audit report...
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground mt-1">
-            Haetaan tallennetut löydökset ja terveysindeksi.
+            Fetching saved findings and health index.
           </DialogDescription>
         </DialogContent>
       </Dialog>
@@ -107,14 +107,14 @@ export function AuditModal({
 
   const handleCopy = () => {
     const text = `=== ${report.title} ===
-Arvosana: ${report.grade} (${report.score}/100)
-Yhteenveto: ${report.summary}
+Grade: ${report.grade} (${report.score}/100)
+Summary: ${report.summary}
 
-Löydökset:
+Findings:
 ${report.findings
   .map(
     (f, i) =>
-      `${i + 1}. [${f.type.toUpperCase()}] ${f.title}\n   - Kuvaus: ${f.detail}\n   - Suositus: ${f.recommendation}`
+      `${i + 1}. [${f.type.toUpperCase()}] ${f.title}\n   - Description: ${f.detail}\n   - Recommendation: ${f.recommendation}`
   )
   .join("\n\n")}`;
 
@@ -129,14 +129,14 @@ ${report.findings
     if (!projectId) {
       setSaveDiskMessage({
         type: "error",
-        text: "Tallenna projekti ensin ennen tiedostotallennusta.",
+        text: "Save the project first before saving to disk.",
       });
       return;
     }
     if (!targetPath || !targetPath.trim()) {
       setSaveDiskMessage({
         type: "error",
-        text: "Aseta projektin kotikansio työtilassa ensin.",
+        text: "Set the project root folder in the workspace first.",
       });
       return;
     }
@@ -147,16 +147,16 @@ ${report.findings
       if (res.success) {
         setSaveDiskMessage({
           type: "success",
-          text: `Dokumentti luotu: ${res.relativePath}!`,
+          text: `Document created: ${res.relativePath}!`,
         });
       } else {
         setSaveDiskMessage({
           type: "error",
-          text: res.error || "Tallennus epäonnistui.",
+          text: res.error || "Failed to save.",
         });
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Virhe raporttia tallennettaessa.";
+      const msg = err instanceof Error ? err.message : "Error while saving report.";
       setSaveDiskMessage({ type: "error", text: msg });
     } finally {
       setIsSavingToDisk(false);
@@ -168,8 +168,8 @@ ${report.findings
     if (!report) return;
 
     const promptText = isSecurity
-      ? `🛡️ Suorita tietoturvakorjaus: Päivitä arkkitehtuurikaavio ja koodit (Gate 1 Prisma & Gate 2 API) vastaamaan raportin suosituksia.`
-      : `⚡ Suorita koodin optimointi: Päivitä koodipohja ja arkkitehtuuri (Gate 1, 2 ja 3) vastaamaan optimointiraportin suosituksia (yhdistelmäindeksit, välimuistitus, ei spagettia eikä turvonneita tiedostoja).`;
+      ? `🛡️ Perform security remediation: Update the architecture diagram and code (Gate 1 Prisma & Gate 2 API) to match the report recommendations.`
+      : `⚡ Perform code optimization: Update the codebase and architecture (Gates 1, 2, and 3) to match the optimization report recommendations (composite indexes, caching, no spaghetti code or bloated files).`;
 
     onSendToAgent?.(promptText);
     onOpenChange(false);
@@ -192,14 +192,14 @@ ${report.findings
               <div>
                 <DialogTitle className="text-xl font-bold tracking-tight">{report.title}</DialogTitle>
                 <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-                  Automatisoitu laadunvarmistus ja järjestelmäanalyysi
+                  Automated quality assurance and system analysis
                 </DialogDescription>
               </div>
             </div>
 
             {/* Grade Badge */}
             <div className={`px-3 py-1.5 rounded-xl border flex items-center space-x-2 ${getGradeColor(report.grade)}`}>
-              <span className="text-xs font-medium uppercase tracking-wider">Arvosana</span>
+              <span className="text-xs font-medium uppercase tracking-wider">Grade</span>
               <span className="text-xl font-black">{report.grade}</span>
             </div>
           </div>
@@ -210,7 +210,7 @@ ${report.findings
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {/* Score box */}
             <div className="p-3 bg-muted/40 rounded-xl border border-border/40 flex flex-col items-center justify-center text-center">
-              <span className="text-xs text-muted-foreground uppercase font-medium">Terveysindeksi</span>
+              <span className="text-xs text-muted-foreground uppercase font-medium">Health Index</span>
               <div className="flex items-baseline space-x-1 mt-1">
                 <span className={`text-3xl font-extrabold ${getScoreColor(report.score)}`}>
                   {report.score}
@@ -235,7 +235,7 @@ ${report.findings
                   : "bg-muted text-muted-foreground hover:text-foreground"
               }`}
             >
-              Kaikki ({report.findings.length})
+              All ({report.findings.length})
             </button>
             {criticalCount > 0 && (
               <button
@@ -247,7 +247,7 @@ ${report.findings
                 }`}
               >
                 <XCircle className="h-3 w-3" />
-                <span>Kriittiset ({criticalCount})</span>
+                <span>Critical ({criticalCount})</span>
               </button>
             )}
             {warningCount > 0 && (
@@ -260,7 +260,7 @@ ${report.findings
                 }`}
               >
                 <AlertTriangle className="h-3 w-3" />
-                <span>Huomioitavaa ({warningCount})</span>
+                <span>Warnings ({warningCount})</span>
               </button>
             )}
             {successCount > 0 && (
@@ -273,7 +273,7 @@ ${report.findings
                 }`}
               >
                 <CheckCircle2 className="h-3 w-3" />
-                <span>Kunnossa ({successCount})</span>
+                <span>Passed ({successCount})</span>
               </button>
             )}
           </div>
@@ -283,7 +283,7 @@ ${report.findings
         <div className="flex-1 overflow-y-auto py-3 space-y-2.5 pr-1">
           {filteredFindings.length === 0 ? (
             <div className="text-center py-8 text-xs text-muted-foreground">
-              Ei valitun suodattimen mukaisia löydöksiä.
+              No findings matching the selected filter.
             </div>
           ) : (
             filteredFindings.map((finding) => {
@@ -346,14 +346,14 @@ ${report.findings
                     <div className="px-3.5 pb-3.5 pt-1 space-y-2 border-t border-border/30 mt-1">
                       <div>
                         <span className="font-semibold text-muted-foreground text-[11px] block">
-                          Kuvaus:
+                          Description:
                         </span>
                         <p className="text-foreground/90 mt-0.5 leading-relaxed">{finding.detail}</p>
                       </div>
                       <div className="p-2.5 rounded-lg bg-background/60 border border-border/40">
                         <span className="font-semibold text-purple-400 text-[11px] flex items-center space-x-1">
                           <Zap className="h-3 w-3" />
-                          <span>Suositeltu toimenpide:</span>
+                          <span>Recommended action:</span>
                         </span>
                         <p className="text-muted-foreground mt-0.5 leading-relaxed">
                           {finding.recommendation}
@@ -392,12 +392,12 @@ ${report.findings
               {copied ? (
                 <>
                   <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-500" />
-                  Kopioitu!
+                  Copied!
                 </>
               ) : (
                 <>
                   <Copy className="mr-1.5 h-3.5 w-3.5" />
-                  Kopioi
+                  Copy
                 </>
               )}
             </Button>
@@ -408,14 +408,14 @@ ${report.findings
               onClick={handleSaveToDisk}
               disabled={isSavingToDisk}
               className="text-xs h-8 border-purple-500/30 hover:bg-purple-500/10 text-foreground"
-              title={`Tallenna raportti tiedostoksi: ${targetDocName}`}
+              title={`Save report to file: ${targetDocName}`}
             >
               {isSavingToDisk ? (
                 <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
               ) : (
                 <HardDrive className="mr-1.5 h-3.5 w-3.5 text-purple-500" />
               )}
-              <span>Tallenna tiedostoksi</span>
+              <span>Save to file</span>
             </Button>
 
             {onRerunAudit && (
@@ -425,21 +425,21 @@ ${report.findings
                 onClick={onRerunAudit}
                 disabled={isRerunning}
                 className="text-xs h-8 text-muted-foreground hover:text-foreground"
-                title="Suorita uusi tarkastus tekoälyllä"
+                title="Run a new AI audit"
               >
                 {isRerunning ? (
                   <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
                 ) : (
                   <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
                 )}
-                <span>Aja uusi tarkastus</span>
+                <span>Re-run audit</span>
               </Button>
             )}
           </div>
 
           <div className="flex items-center space-x-2">
             <Button variant="ghost" size="sm" onClick={() => onOpenChange(false)} className="text-xs h-8">
-              Sulje
+              Close
             </Button>
 
             {onSendToAgent && (
@@ -447,10 +447,10 @@ ${report.findings
                 size="sm"
                 onClick={handleSendToAgent}
                 className="text-xs h-8 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-semibold shadow-md flex items-center space-x-1.5"
-                title="Lähetä raportti suoraan AI Co-Pilotille analysoitavaksi ja korjattavaksi"
+                title="Send report directly to AI Co-Pilot for analysis and remediation"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>🚀 Anna agentille korjattavaksi</span>
+                <span>🚀 Send to agent to fix</span>
               </Button>
             )}
           </div>

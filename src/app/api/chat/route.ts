@@ -23,15 +23,15 @@ export const maxDuration = 30;
 
 const applySecurityRemediationSchema = z
   .object({
-    reason: z.string().optional().default("Tietoturvakorjaus OWASP Top 10 suositusten mukaisesti"),
-    summary: z.string().optional().default("Korjattu puuttuvat todennukset ja salasanasuojaukset"),
+    reason: z.string().optional().default("Security remediation according to OWASP Top 10 recommendations"),
+    summary: z.string().optional().default("Fixed missing authentication and password protection"),
   })
   .passthrough();
 
 const applyCodeOptimizationSchema = z
   .object({
-    reason: z.string().optional().default("Koodin ja arkkitehtuurin suorituskykyoptimointi"),
-    summary: z.string().optional().default("Optimoitu tietokantaindeksit, välimuistitus ja komponenttien renderöinti"),
+    reason: z.string().optional().default("Code and architecture performance optimization"),
+    summary: z.string().optional().default("Optimized database indexes, caching, and component rendering"),
   })
   .passthrough();
 
@@ -41,13 +41,13 @@ const nodeSchema = z
     type: z.string().optional(),
     data: z
       .object({
-        label: z.string().optional().default("Komponentti"),
+        label: z.string().optional().default("Component"),
         description: z.string().optional().default(""),
         tech: z.string().optional().default(""),
       })
       .passthrough()
       .optional()
-      .default({ label: "Komponentti", description: "", tech: "" }),
+      .default({ label: "Component", description: "", tech: "" }),
     position: z
       .object({
         x: z.number().optional().default(100),
@@ -77,7 +77,7 @@ const architectureSchema = z.object({
 const updateGateCodeSchema = z.object({
   gate: z.enum(["gate1", "gate2", "gate3"]),
   code: z.string().optional(),
-  summary: z.string().optional().default("Päivitetty koodi"),
+  summary: z.string().optional().default("Updated code"),
 });
 
 const ChatRequestSchema = z.object({
@@ -119,7 +119,7 @@ export async function POST(req: Request) {
     }
     return {
       role: m.role || "user",
-      content: content || "Jatka arkkitehtuurin analysointia.",
+      content: content || "Continue analyzing the architecture.",
     };
   });
 
@@ -147,24 +147,36 @@ export async function POST(req: Request) {
     p.includes("suorita koodin optimointi") ||
     p.includes("päivitä optimoitu koodi") ||
     p.includes("toteuta parannusehdotukset") ||
-    ((p === "kyllä" || p.includes("kyllä") || p.includes("toteuta") || p.includes("anna mennä") || p.includes("hyväksyn")) &&
-      (workspaceContext?.latestAudit?.type === "optimization" || p.includes("optimoi")));
+    p.includes("apply optimization") ||
+    p.includes("approve optimization") ||
+    p.includes("run optimization") ||
+    p.includes("apply the optimizations") ||
+    ((p === "kyllä" || p.includes("kyllä") || p.includes("toteuta") || p.includes("anna mennä") || p.includes("hyväksyn") || p === "yes" || p.includes("yes, apply") || p.includes("go ahead")) &&
+      (workspaceContext?.latestAudit?.type === "optimization" || p.includes("optimoi") || p.includes("optimi")));
 
   const isOptimizationAnalysis =
     p.includes("optimoi") ||
     p.includes("optimointi") ||
+    p.includes("optimize") ||
+    p.includes("optimization") ||
     p.includes("spagetti") ||
+    p.includes("spaghetti") ||
     p.includes("bloated") ||
     p.includes("suorituskyky") ||
+    p.includes("performance") ||
     p.includes("pullonkaula") ||
+    p.includes("bottleneck") ||
     p.includes("refaktoroi") ||
+    p.includes("refactor") ||
     p.includes("siisti koodi") ||
+    p.includes("clean code") ||
     p.includes("koodin laatu") ||
+    p.includes("code quality") ||
     p.includes("paisuneet tiedostot") ||
     p.includes("analysoi koodipohja");
 
-  // Deterministiset studiotason rutiinit suoritetaan AINA ensisijaisesti
-  // Tämä takaa 100% täydellisen ja laadukkaan koodin sekä estää LLM:n epämääräiset "/* lähtötilanne */" -placeholderit.
+  // Deterministic studio-grade routines are ALWAYS executed first
+  // This guarantees 100% complete, high-quality code and prevents vague LLM placeholders.
   if (isSecurityRemediation) {
     return handleDeterministicSecurityRemediation(workspaceContext);
   }
@@ -196,7 +208,7 @@ export async function POST(req: Request) {
     if (workspaceContext) {
       const { activeTab, projectName, targetPath, nodes, edges, gateStatus, latestAudit } = workspaceContext;
       const tabNames: Record<string, string> = {
-        canvas: "Arkkitehtuurikaavio (Canvas)",
+        canvas: "Architecture Diagram (Canvas)",
         schema: "Gate 1 (Prisma Database)",
         api: "Gate 2 (Backend API & Actions)",
         ui: "Gate 3 (React 19 UI Dashboard)",
@@ -204,10 +216,10 @@ export async function POST(req: Request) {
 
       const nodesSummary = (nodes || [])
         .map((n) => {
-          const label = n.data?.label || "Komponentti";
+          const label = n.data?.label || "Component";
           const tech = n.data?.tech || "N/A";
-          const desc = n.data?.description ? ` | Kuvaus: ${n.data.description}` : "";
-          return `- Solmu [id: "${n.id}"] "${label}" (${tech}) @ (${n.position?.x ?? 0}, ${n.position?.y ?? 0})${desc}`;
+          const desc = n.data?.description ? ` | Description: ${n.data.description}` : "";
+          return `- Node [id: "${n.id}"] "${label}" (${tech}) @ (${n.position?.x ?? 0}, ${n.position?.y ?? 0})${desc}`;
         })
         .join("\n");
 
@@ -222,65 +234,65 @@ export async function POST(req: Request) {
         .join("\n");
 
       contextSection = `
-=== TYÖTILAN REAALIAIKAINEN TILANNE JA ARKKITEHTUURI ===
-- Käyttäjän aktiivinen näkymä: ${tabNames[activeTab] || activeTab}
-- Projekti: ${projectName || "Nimetön projekti"}
-- Kohdekansio: ${targetPath || "Ei vielä asetettu"}
-- Kankaan komponentit (${nodes?.length || 0} kpl):
-${nodesSummary || "Ei komponentteja vielä kankaalla."}
-- Kankaan yhteydet (${edges?.length || 0} kpl):
-${edgesSummary || "Ei yhteyksiä vielä kankaalla."}
-- Koodiluonnokset työtilassa:
-  * Gate 1 (Prisma): ${gateStatus?.hasSchema ? "Generoitu" : "Ei generoitu"}
-${gateStatus?.schemaPreview ? `    [Prisma Schema esikatselu]:\n${gateStatus.schemaPreview.slice(0, 1000)}\n` : ""}
-  * Gate 2 (API): ${gateStatus?.hasApi ? "Generoitu" : "Ei generoitu"}
-${gateStatus?.apiPreview ? `    [API Code esikatselu]:\n${gateStatus.apiPreview.slice(0, 1000)}\n` : ""}
-  * Gate 3 (UI): ${gateStatus?.hasUi ? "Generoitu" : "Ei generoitu"}
-${gateStatus?.uiPreview ? `    [UI Code esikatselu]:\n${gateStatus.uiPreview.slice(0, 1000)}\n` : ""}
+=== REAL-TIME WORKSPACE STATE AND ARCHITECTURE ===
+- Active user view: ${tabNames[activeTab] || activeTab}
+- Project: ${projectName || "Untitled Project"}
+- Target directory: ${targetPath || "Not set yet"}
+- Canvas components (${nodes?.length || 0}):
+${nodesSummary || "No components on canvas yet."}
+- Canvas connections (${edges?.length || 0}):
+${edgesSummary || "No connections on canvas yet."}
+- Code drafts in workspace:
+  * Gate 1 (Prisma): ${gateStatus?.hasSchema ? "Generated" : "Not generated"}
+${gateStatus?.schemaPreview ? `    [Prisma Schema preview]:\n${gateStatus.schemaPreview.slice(0, 1000)}\n` : ""}
+  * Gate 2 (API): ${gateStatus?.hasApi ? "Generated" : "Not generated"}
+${gateStatus?.apiPreview ? `    [API Code preview]:\n${gateStatus.apiPreview.slice(0, 1000)}\n` : ""}
+  * Gate 3 (UI): ${gateStatus?.hasUi ? "Generated" : "Not generated"}
+${gateStatus?.uiPreview ? `    [UI Code preview]:\n${gateStatus.uiPreview.slice(0, 1000)}\n` : ""}
 ${
   latestAudit
-    ? `- Viimeisin auditointi (${latestAudit.type}): Arvosana ${latestAudit.grade} (${latestAudit.score}/100)
-  Päähavainnot: ${(latestAudit.criticalFindings || []).map((f) => f.title).join(", ")}`
+    ? `- Latest audit (${latestAudit.type}): Grade ${latestAudit.grade} (${latestAudit.score}/100)
+  Key findings: ${(latestAudit.criticalFindings || []).map((f) => f.title).join(", ")}`
     : ""
 }
 ======================================================
 `;
     }
 
-    const systemPrompt = `Olet kokenut Principal Software Architect ja reaaliaikainen Co-Pilot -tekoäly kehitysympäristössä.
-Toimit kehittäjän proaktiivisena ja asiantuntevana työparina: kehittäjä tekee työtä vasemmalla työtilassa, ja sinä avustat oikealla chatissa.
+    const systemPrompt = `You are an experienced Principal Software Architect and real-time AI Co-Pilot in the development environment.
+You act as a proactive and knowledgeable pair programmer for the developer: the developer works in the workspace on the left, and you assist in the chat on the right.
 
 ${contextSection}
 
-TÄRKEIMMÄT TOIMINTAOHJEET JA TIETOISUUS ARKKITEHTUURISTA:
-1. PROJEKTIKOHTAINEN TARKKUUS (EI RISTIINSEKOITTUMISTA):
-   - Käsittele JOKAISTA projektia täysin itsenäisesti yllä olevan kontekstin (\`projectName\`, \`nodes\`, \`edges\`) pohjalta.
-   - ÄLÄ KOSKAAN viittaa muihin projekteihin (kuten PulseDesk), jos ne eivät ole yllä olevan kontekstin aktiivinen projekti!
-   - ÄLÄ KOSKAAN keksi olemattomia solmuja (esim. Solmu 6/7/8, Redis tai Webhooks), jos niitä ei ole tämän projektin kankaalla tai käyttäjä ei ole niitä pyytänyt.
-   - Kun käyttäjä pyytää muokkaamaan arkkitehtuuria — esimerkiksi vaihtamaan tietokannan lokaaliin tietokantaan (SQLite / LocalStorage), poistamaan autentikoinnin, tai lisäämään/poistamaan komponentteja — kutsu HETI työkalua \`update_architecture\` (\`mode: "replace"\`) ja anna päivitetty \`nodes\`- ja \`edges\`-lista kokonaisuudessaan (ilman poistettuja solmuja tai niihin osoittavia katkenneita yhteyksiä).
-   - Käytä \`mode: "merge"\` VAIN silloin, kun päivität yksittäisen olemassa olevan solmun kuvausta tai teknologiaa poistamatta muita solmuja.
+KEY OPERATING INSTRUCTIONS AND ARCHITECTURE AWARENESS:
+1. PROJECT-SPECIFIC PRECISION (NO CROSS-CONTAMINATION):
+   - Treat EACH project completely independently based on the context above (\`projectName\`, \`nodes\`, \`edges\`).
+   - NEVER refer to other projects (such as PulseDesk) if they are not the active project in the context above!
+   - NEVER invent non-existent nodes (e.g., Node 6/7/8, Redis, or Webhooks) if they are not on this project's canvas or requested by the user.
+   - When the user asks to modify the architecture — for example switching the database to a local database (SQLite / LocalStorage), removing authentication, or adding/removing components — IMMEDIATELY call the \`update_architecture\` tool (\`mode: "replace"\`) and provide the complete updated \`nodes\` and \`edges\` list (without removed nodes or dangling edges pointing to them).
+   - Use \`mode: "merge"\` ONLY when updating an existing single node's description or technology without removing other nodes.
 
-2. KOODIN OPTIMOINTI, SPAGETTIKOODI JA PAISUNEET TIEDOSTOT (BLOATED FILES):
-   - Kun käyttäjä pyytää koodin optimointia tai spagettikoodin ja bloated files -analyysiä:
-     * Vaihe 1 (Analyysi & ehdotus): Tee selkeä visuaalinen analyysi nykyisen projektin koodipohjasta ja työtilan Gateista.
-     * Esitä konkreettiset parannusehdotukset ja kysy vahvistus käyttäjältä: "Haluatko että toteutan nämä optimoinnit suoraan työtilaan (Gatet 1–3)?"
-     * Vaihe 2 (Toteutus): Kun käyttäjä hyväksyy tai pyytää suoraan toteuttamaan, kutsu työkalua "apply_code_optimization" viedäksesi optimoidut koodit ja kaavion työtilaan!
+2. CODE OPTIMIZATION, SPAGHETTI CODE, AND BLOATED FILES:
+   - When the user asks for code optimization or spaghetti code and bloated files analysis:
+     * Phase 1 (Analysis & proposal): Provide a clear visual analysis of the current project's codebase and workspace Gates.
+     * Present concrete improvement suggestions and ask the user for confirmation: "Would you like me to apply these optimizations directly to the workspace (Gates 1–3)?"
+     * Phase 2 (Execution): When the user approves or asks to apply directly, call the "apply_code_optimization" tool to push the optimized code and diagram to the workspace!
 
-3. TYÖKALUJEN KÄYTTÖ:
-   - "update_architecture": Kun arkkitehtuuria tulee päivittää, vaihtaa tietokantaa, poistaa solmuja (esim. autentikointi) tai lisätä uusia komponentteja.
-   - "apply_security_remediation": Kun käyttäjä pyytää tietoturvakorjausta tai OWASP-suositusten toteutusta.
-   - "apply_code_optimization": Kun käyttäjä pyytää koodin ja arkkitehtuurin suorituskykyoptimointia.
-   - "update_gate_code": Kun käyttäjä haluaa muokata yksittäistä Gate 1 (Prisma), Gate 2 (API) tai Gate 3 (UI) koodia.
+3. TOOL USAGE:
+   - "update_architecture": When the architecture needs to be updated, database switched, nodes removed (e.g., authentication), or new components added.
+   - "apply_security_remediation": When the user requests security fixes or OWASP recommendation implementation.
+   - "apply_code_optimization": When the user requests code and architecture performance optimization.
+   - "update_gate_code": When the user wants to edit a specific Gate 1 (Prisma), Gate 2 (API), or Gate 3 (UI) code file.
 
-4. VIESTINTÄTYYLI:
-   - Vastaa selkeästi, ytimekkäästi ja ammattimaisesti suomeksi.
-   - Käytä selkeitä otsikoita, listoja ja lihavointeja.`;
+4. COMMUNICATION STYLE:
+   - Respond clearly, concisely, and professionally in English.
+   - Use clear headings, lists, and bold text.`;
 
     // Real AI SDK Tools using standard inputSchema
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const applySecurityRemediationTool: any = tool({
       description:
-        "Suorittaa tietoturva-auditoinnin suosittelemat korjaukset: lisää Auth Servicen ja kytkee PostgreSQL:ään kankaalla, sekä luo suojatun Gate 1 Prisma -skeeman ja Gate 2 API -koodin.",
+        "Applies security audit recommendations: adds an Auth Service and connects it to PostgreSQL on the canvas, and generates a secured Gate 1 Prisma schema and Gate 2 API code.",
       inputSchema: applySecurityRemediationSchema,
       execute: async () => {
         const secureGraph = buildSecureArchitecture(workspaceContext?.nodes, workspaceContext?.edges);
@@ -290,7 +302,7 @@ TÄRKEIMMÄT TOIMINTAOHJEET JA TIETOISUUS ARKKITEHTUURISTA:
           edges: secureGraph.edges,
           gate1Code: PATCHED_PRISMA_SCHEMA,
           gate2Code: PATCHED_API_CODE,
-          summary: "Päivitetty Auth Service, PostgreSQL, NextAuth User/Session -mallit ja suojatut API-reitit.",
+          summary: "Updated Auth Service, PostgreSQL, NextAuth User/Session models, and protected API routes.",
         };
       },
     } as never);
@@ -298,7 +310,7 @@ TÄRKEIMMÄT TOIMINTAOHJEET JA TIETOISUUS ARKKITEHTUURISTA:
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const applyCodeOptimizationTool: any = tool({
       description:
-        "Toteuttaa koodin ja arkkitehtuurin suorituskykyoptimoinnin: päivittää Gate 1 Prisma -skeeman yhdistelmäindeksit, Gate 2 API -reittien revalidoinnin ja välimuistiohjauksen, Gate 3 UI -komponentin memooidun suodatuksen sekä optimoi infrastruktuurisolmut kankaalla.",
+        "Applies code and architecture performance optimization: updates Gate 1 Prisma schema composite indexes, Gate 2 API route revalidation and cache control, Gate 3 UI component memoized filtering, and optimizes infrastructure nodes on the canvas.",
       inputSchema: applyCodeOptimizationSchema,
       execute: async () => {
         const optimizedGraph = buildOptimizedArchitecture(workspaceContext?.nodes, workspaceContext?.edges);
@@ -309,7 +321,7 @@ TÄRKEIMMÄT TOIMINTAOHJEET JA TIETOISUUS ARKKITEHTUURISTA:
           gate1Code: OPTIMIZED_PRISMA_SCHEMA,
           gate2Code: OPTIMIZED_API_CODE,
           gate3Code: OPTIMIZED_UI_CODE,
-          summary: "Optimoitu Gate 1 (Prisma yhdistelmäindeksit), Gate 2 (API revalidointi & välimuisti) ja Gate 3 (UI memoointi).",
+          summary: "Optimized Gate 1 (Prisma composite indexes), Gate 2 (API revalidation & caching), and Gate 3 (UI memoization).",
         };
       },
     } as never);
@@ -317,7 +329,7 @@ TÄRKEIMMÄT TOIMINTAOHJEET JA TIETOISUUS ARKKITEHTUURISTA:
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const updateArchitectureTool: any = tool({
       description:
-        "Päivittää arkkitehtuurikaavion solmut ja yhteydet kankaalle. Käytä mode='replace' (oletus), kun lisäät, vaihdat tai poistat solmuja; käytä mode='merge' vain yksittäisen solmun rikastamiseen.",
+        "Updates the architecture diagram nodes and edges on the canvas. Use mode='replace' (default) when adding, replacing, or removing nodes; use mode='merge' only to enrich a single node.",
       inputSchema: architectureSchema,
       execute: async (args: z.infer<typeof architectureSchema>) => {
         const currentNodes = workspaceContext?.nodes || [];
@@ -343,7 +355,7 @@ TÄRKEIMMÄT TOIMINTAOHJEET JA TIETOISUUS ARKKITEHTUURISTA:
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const updateGateCodeTool: any = tool({
-      description: "Päivittää lähdekoodin työtilan Gate-välilehdelle.",
+      description: "Updates source code in the workspace Gate tab.",
       inputSchema: updateGateCodeSchema,
       execute: async (args: z.infer<typeof updateGateCodeSchema>) => {
         let code = args.code;
@@ -354,7 +366,7 @@ TÄRKEIMMÄT TOIMINTAOHJEET JA TIETOISUUS ARKKITEHTUURISTA:
           success: true,
           gate: args.gate,
           code,
-          summary: args.summary || "Koodi päivitetty.",
+          summary: args.summary || "Code updated.",
         };
       },
     } as never);

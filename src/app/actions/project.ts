@@ -34,7 +34,7 @@ export async function createProject(name: string, prompt: string) {
 export async function createProjectWithArchitecture(name: string, prompt: string, architecture: string) {
   const project = await prisma.project.create({
     data: {
-      name: name.trim() || "Uusi Arkkitehtuuriprojekti",
+      name: name.trim() || "New Architecture Project",
       prompt,
       architecture,
       status: "PLANNING",
@@ -72,7 +72,7 @@ export async function updateProjectTargetPath(id: string, targetPath: string) {
   if (targetPath && targetPath.trim()) {
     const val = validateProjectTargetPath(targetPath);
     if (!val.isValid) {
-      throw new Error(val.error || "Virheellinen kotikansio.");
+      throw new Error(val.error || "Invalid homebase directory.");
     }
     targetPath = val.normalizedPath || targetPath;
   }

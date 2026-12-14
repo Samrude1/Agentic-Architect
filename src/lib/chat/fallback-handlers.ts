@@ -34,7 +34,7 @@ export function buildSecureArchitecture(existingNodes?: any[], existingEdges?: a
           ...n.data,
           label: "Redis Cache & Queue",
           tech: "Redis / Upstash",
-          description: "Nopea välimuisti istunnoille ja AI-analyysin suorituksille",
+          description: "Fast cache for sessions and AI analysis runs",
         },
       };
     }
@@ -47,7 +47,7 @@ export function buildSecureArchitecture(existingNodes?: any[], existingEdges?: a
           ...n.data,
           label: "External Webhooks & APIs",
           tech: "Slack / GitHub / Resend",
-          description: "Ilmoituspalvelun ulkoiset integraatiot ja webhookit",
+          description: "External integrations and webhooks for notification service",
         },
       };
     }
@@ -60,7 +60,7 @@ export function buildSecureArchitecture(existingNodes?: any[], existingEdges?: a
           ...n.data,
           label: "PostgreSQL Database",
           tech: "PostgreSQL",
-          description: "Tuotantotietokanta käyttäjille, rooleille ja sovellusdatalle",
+          description: "Production database for users, roles, and application data",
         },
       };
     }
@@ -82,7 +82,7 @@ export function buildSecureArchitecture(existingNodes?: any[], existingEdges?: a
       data: {
         label: "Auth Service",
         tech: "NextAuth v5",
-        description: "Käyttäjien todennus, istuntojen hallinta ja roolipohjainen pääsynhallinta (RBAC)",
+        description: "User authentication, session management, and role-based access control (RBAC)",
       },
       position: { x: authX, y: authY },
     });
@@ -146,7 +146,7 @@ export function buildOptimizedArchitecture(existingNodes?: any[], existingEdges?
           ...n.data,
           label: "Redis Cache & Queue",
           tech: "Redis / Upstash",
-          description: "In-memory välimuisti ja suoritusjono nopeille hauille ja tausta-ajoille",
+          description: "In-memory cache and execution queue for fast lookups and background jobs",
         },
       };
     }
@@ -158,7 +158,7 @@ export function buildOptimizedArchitecture(existingNodes?: any[], existingEdges?
           ...n.data,
           label: "PostgreSQL Database",
           tech: "PostgreSQL",
-          description: "Pääasiallinen relaatiotietokanta (Prisma ORM) optimoiduilla yhdistelmäindekseillä",
+          description: "Primary relational database (Prisma ORM) with optimized composite indexes",
         },
       };
     }
@@ -177,25 +177,25 @@ export function buildOptimizedArchitecture(existingNodes?: any[], existingEdges?
 export function handleDeterministicSecurityRemediation(workspaceContext?: WorkspaceContext) {
   const secureGraph = buildSecureArchitecture(workspaceContext?.nodes, workspaceContext?.edges);
 
-  const responseText = `🛡️ **Tietoturvakorjaukset toteutettu suoraan työtilaan!**
+  const responseText = `🛡️ **Security fixes applied directly to the workspace!**
 
-Olen analysoinut laadunvarmistusraportin havainnot ja suorittanut seuraavat konkreettiset toimenpiteet:
+I have analyzed the quality assurance report findings and executed the following concrete actions:
 
-1. **Visuaalinen kaavio päivitetty**:
-   - Lisätty **Auth Service** (NextAuth v5) API Gatewayn rinnalle.
-   - Kytketty istunnon varmennus (\`validateSession\`) ja liitetty tuotantotietokantaan (**PostgreSQL**).
+1. **Visual Diagram Updated**:
+   - Added **Auth Service** (NextAuth v5) alongside the API Gateway.
+   - Connected session validation (\`validateSession\`) and linked to the production database (**PostgreSQL**).
 
-2. **Gate 1 (Prisma Tietokanta)**:
-   - Päivitetty Zero-Config SQLite -yhteensopiva skeema (tuotanto-PostgreSQL-valmiudella).
-   - Lisätty NextAuth-mallit (\`User\`, \`Account\`, \`Session\`, \`VerificationToken\`).
-   - Korvattu selväkielinen salasana \`passwordHash String\` -kentällä ja lisätty tarvittavat indeksit.
+2. **Gate 1 (Prisma Database)**:
+   - Updated to a Zero-Config SQLite-compatible schema (with production PostgreSQL readiness).
+   - Added NextAuth models (\`User\`, \`Account\`, \`Session\`, \`VerificationToken\`).
+   - Replaced plain-text password with \`passwordHash String\` and added necessary indexes.
 
 3. **Gate 2 (Backend API & Actions)**:
-   - Lisätty istunnon varmennus (\`getAuthenticatedUser\`) ja suojattu reitit 401 Unauthorized -tarkistuksella.
-   - Toteutettu tiukka Zod-syötevalidointi ja suojattu roolipohjainen pääsy (RBAC).
+   - Added session verification (\`getAuthenticatedUser\`) and protected routes with 401 Unauthorized checks.
+   - Implemented strict Zod input validation and role-based access control (RBAC).
 
-👉 **Mitä teet seuraavaksi:**
-Työtilasi yläreunaan on ilmestynyt ilmoitusbanneri. Voit siirtyä **Gate 1** ja **Gate 2** -välilehdille tarkastelemaan uutta koodia ja tallentaa muutokset levylle Diff-esikatselun kautta!`;
+👉 **Next steps:**
+A notification banner has appeared at the top of your workspace. You can switch to the **Gate 1** and **Gate 2** tabs to inspect the new code and save changes to disk via the Diff preview!`;
 
   const remResult = {
     success: true,
@@ -203,7 +203,7 @@ Työtilasi yläreunaan on ilmestynyt ilmoitusbanneri. Voit siirtyä **Gate 1** j
     edges: secureGraph.edges,
     gate1Code: PATCHED_PRISMA_SCHEMA,
     gate2Code: PATCHED_API_CODE,
-    summary: "Päivitetty Auth Service, PostgreSQL, NextAuth User/Session -mallit ja suojatut API-reitit.",
+    summary: "Updated Auth Service, PostgreSQL, NextAuth User/Session models, and protected API routes.",
   };
 
   const stream = createUIMessageStream({
@@ -233,7 +233,7 @@ Työtilasi yläreunaan on ilmestynyt ilmoitusbanneri. Voit siirtyä **Gate 1** j
 export function handleArchitectureTopologyDebrief(prompt: string, workspaceContext?: WorkspaceContext) {
   const currentNodes = workspaceContext?.nodes || [];
   const currentEdges = workspaceContext?.edges || [];
-  const projectLabel = workspaceContext?.projectName?.trim() || "Nykyinen projekti";
+  const projectLabel = workspaceContext?.projectName?.trim() || "Current Project";
   const p = prompt.toLowerCase();
 
   let updatedNodes = [...currentNodes];
@@ -261,7 +261,7 @@ export function handleArchitectureTopologyDebrief(prompt: string, workspaceConte
       );
     });
     if (updatedNodes.length < beforeCount) {
-      appliedChanges.push("Poistettu **Autentikointi / Auth**-komponentti ja siihen liitetyt yhteydet.");
+      appliedChanges.push("Removed **Authentication / Auth** component and its connected edges.");
     }
   }
 
@@ -273,7 +273,7 @@ export function handleArchitectureTopologyDebrief(prompt: string, workspaceConte
       return !(label.includes("redis") || label.includes("cache") || tech.includes("redis"));
     });
     if (updatedNodes.length < beforeCount) {
-      appliedChanges.push("Poistettu **Välimuisti (Redis)** -solmu.");
+      appliedChanges.push("Removed **Cache (Redis)** node.");
     }
   }
 
@@ -284,7 +284,7 @@ export function handleArchitectureTopologyDebrief(prompt: string, workspaceConte
       return !label.includes("webhook");
     });
     if (updatedNodes.length < beforeCount) {
-      appliedChanges.push("Poistettu **Webhook**-solmu.");
+      appliedChanges.push("Removed **Webhook** node.");
     }
   }
 
@@ -294,13 +294,19 @@ export function handleArchitectureTopologyDebrief(prompt: string, workspaceConte
     p.includes("ota") ||
     p.includes("muuta") ||
     p.includes("korvaa") ||
-    p.includes("siirry");
-  const wantsLocalStorage = p.includes("localstorage") || p.includes("selaimen muisti");
+    p.includes("siirry") ||
+    p.includes("switch") ||
+    p.includes("change") ||
+    p.includes("replace") ||
+    p.includes("use");
+  const wantsLocalStorage = p.includes("localstorage") || p.includes("selaimen muisti") || p.includes("browser storage");
   const wantsLocalDb =
     p.includes("lokaal") ||
+    p.includes("local") ||
     p.includes("sqlite") ||
     p.includes("helppo") ||
     p.includes("kevyt") ||
+    p.includes("lightweight") ||
     p.includes("paikall");
 
   if (wantsSwap && (wantsLocalDb || wantsLocalStorage)) {
@@ -330,7 +336,7 @@ export function handleArchitectureTopologyDebrief(prompt: string, workspaceConte
             ...n.data,
             label: "Browser LocalStorage",
             tech: "LocalStorage / Client State",
-            description: "Kevyt selaimen paikallinen tallennus ilman palvelintietokantaa",
+            description: "Lightweight browser local storage without a server database",
           },
         };
       }
@@ -341,7 +347,7 @@ export function handleArchitectureTopologyDebrief(prompt: string, workspaceConte
           ...n.data,
           label: "SQLite Local Database",
           tech: "SQLite / Prisma",
-          description: "Kevyt paikallinen tiedostotietokanta (file:./dev.db) ilman erillistä tietokantapalvelinta",
+          description: "Lightweight local file database (file:./dev.db) without a separate database server",
         },
       };
     });
@@ -349,8 +355,8 @@ export function handleArchitectureTopologyDebrief(prompt: string, workspaceConte
     if (swappedDb) {
       appliedChanges.push(
         wantsLocalStorage
-          ? "Vaihdettu tallennusratkaisuksi **Browser LocalStorage**."
-          : "Vaihdettu tietokannaksi kevyt **SQLite Local Database** (`file:./dev.db`)."
+          ? "Switched storage solution to **Browser LocalStorage**."
+          : "Switched database to lightweight **SQLite Local Database** (`file:./dev.db`)."
       );
     }
   }
@@ -359,24 +365,24 @@ export function handleArchitectureTopologyDebrief(prompt: string, workspaceConte
   const didModify = appliedChanges.length > 0;
 
   const nodesSummaryList = updatedNodes
-    .map((n) => `- **${String(n.data?.label || n.id)}** (${String(n.data?.tech || "Komponentti")})`)
+    .map((n) => `- **${String(n.data?.label || n.id)}** (${String(n.data?.tech || "Component")})`)
     .join("\n");
 
   const responseText = didModify
-    ? `✅ **Arkkitehtuurikaavio päivitetty projektille ${projectLabel}!**
+    ? `✅ **Architecture diagram updated for ${projectLabel}!**
 
-Suoritetut muutokset nykyiseen kaavioon:
+Applied changes to the current diagram:
 ${appliedChanges.map((c) => `- ${c}`).join("\n")}
 
-**Päivitetyt komponentit (${updatedNodes.length} kpl):**
-${nodesSummaryList || "- Ei komponentteja"}`
-    : `🏛️ **Arkkitehtuurikatsaus: ${projectLabel}**
+**Updated components (${updatedNodes.length}):**
+${nodesSummaryList || "- No components"}`
+    : `🏛️ **Architecture Overview: ${projectLabel}**
 
-Tarkastelin tämän työtilan nykyistä kaaviota (**${updatedNodes.length}** komponenttia, **${updatedEdges.length}** yhteyttä):
+I inspected the current diagram in this workspace (**${updatedNodes.length}** components, **${updatedEdges.length}** connections):
 
-${nodesSummaryList || "- Kaaviossa ei ole vielä komponentteja."}
+${nodesSummaryList || "- There are no components in the diagram yet."}
 
-Voit pyytää minua lisäämään, vaihtamaan tai poistamaan minkä tahansa solmun tästä kaaviosta (esim. *"vaihda tietokanta SQLiteen"* tai *"poista autentikointi"*).`;
+You can ask me to add, swap, or remove any node in this diagram (e.g., *"switch database to SQLite"* or *"remove authentication"*).`;
 
   const updatedGraph = {
     nodes: updatedNodes,
@@ -413,33 +419,33 @@ Voit pyytää minua lisäämään, vaihtamaan tai poistamaan minkä tahansa solm
 export function handleDeterministicCodeOptimization(workspaceContext?: WorkspaceContext) {
   const optimizedGraph = buildOptimizedArchitecture(workspaceContext?.nodes, workspaceContext?.edges);
   const projectLabel = workspaceContext?.projectName?.trim()
-    ? `${workspaceContext.projectName.trim()}-projektille`
-    : "projektille";
+    ? `for project ${workspaceContext.projectName.trim()}`
+    : "for the project";
 
-  const responseText = `⚡ **Koodin ja arkkitehtuurin optimoinnit toteutettu suoraan työtilaan!**
+  const responseText = `⚡ **Code and architecture optimizations applied directly to the workspace!**
 
-Olen toteuttanut kattavan suorituskyky- ja koodioptimoinnin ${projectLabel}:
+I have completed a comprehensive performance and code optimization ${projectLabel}:
 
-1. **Gate 1 (Prisma Tietokanta)**:
-   - Lisätty suorituskykyoptimoidut yhdistelmäindeksit (Composite Indexes):
-     * \`@@index([userId, status])\` — Nopeuttaa käyttäjäkohtaisten avointen tikettien suodatusta jopa 10-kertaisesti.
-     * \`@@index([status, priority])\` — Nopeuttaa tikettijonon triage-lajittelua.
+1. **Gate 1 (Prisma Database)**:
+   - Added performance-optimized Composite Indexes:
+     * \`@@index([userId, status])\` — Accelerates user-specific open ticket filtering by up to 10x.
+     * \`@@index([status, priority])\` — Speeds up ticket queue triage sorting.
 
 2. **Gate 2 (Backend API & Actions)**:
-   - Lisätty Next.js \`revalidatePath("/dashboard")\` ja \`revalidateTag("tickets")\` uusien tikettien luontiin.
-   - Määritelty dynaaminen välimuistiohjaus: \`Cache-Control: private, no-cache, stale-while-revalidate=60\`.
-   - Modulaarinen rakenne: Poistettu spagettikoodi ja erotettu syötevalidointi, virheenkäsittely ja autentikaatiotarkistus.
+   - Added Next.js \`revalidatePath("/dashboard")\` and \`revalidateTag("tickets")\` on new ticket creation.
+   - Configured dynamic cache control: \`Cache-Control: private, no-cache, stale-while-revalidate=60\`.
+   - Modular structure: Eliminated spaghetti code and separated input validation, error handling, and authentication checks.
 
 3. **Gate 3 (React 19 UI Dashboard)**:
-   - Poistettu tiedoston paisuminen (bloated file): suodatettu data ja metriikat on muistioitu (\`useMemo\`).
-   - Tikettien haku ja filtteröinti eivät enää laukaise turhia uudelleenrenderöintejä.
-   - Puhdas tilakone tilansiirtymille (Avoin → Työn alla → Ratkaistu) ja nopea tikettien luontimodaali.
+   - Eliminated bloated file patterns: filtered data and metrics are memoized (\`useMemo\`).
+   - Ticket search and filtering no longer trigger unnecessary re-renders.
+   - Clean state machine for status transitions (Open → In Progress → Resolved) and a fast ticket creation modal.
 
-4. **Visuaalinen kaavio (Canvas)**:
-   - Optimoitu infrastruktuuri: Redis Cache & Queue rooli välimuistina ja jonona varmistettu.
+4. **Visual Diagram (Canvas)**:
+   - Optimized infrastructure: Verified Redis Cache & Queue role for caching and background jobs.
 
-👉 **Mitä teet seuraavaksi:**
-Työtilasi yläreunaan on ilmestynyt huomiopalkki. Voit siirtyä **Gate 1**, **Gate 2** ja **Gate 3** -välilehdille tarkastelemaan optimoitua koodia ja tallentaa muutokset levylle Diff-esikatselun kautta!`;
+👉 **Next steps:**
+A notification banner has appeared at the top of your workspace. You can switch to the **Gate 1**, **Gate 2**, and **Gate 3** tabs to inspect the optimized code and save changes to disk via the Diff preview!`;
 
   const optResult = {
     success: true,
@@ -448,7 +454,7 @@ Työtilasi yläreunaan on ilmestynyt huomiopalkki. Voit siirtyä **Gate 1**, **G
     gate1Code: OPTIMIZED_PRISMA_SCHEMA,
     gate2Code: OPTIMIZED_API_CODE,
     gate3Code: OPTIMIZED_UI_CODE,
-    summary: "Optimoitu Gate 1 (Prisma), Gate 2 (API) ja Gate 3 (UI).",
+    summary: "Optimized Gate 1 (Prisma), Gate 2 (API), and Gate 3 (UI).",
   };
 
   const stream = createUIMessageStream({
@@ -476,53 +482,53 @@ Työtilasi yläreunaan on ilmestynyt huomiopalkki. Voit siirtyä **Gate 1**, **G
 }
 
 export function handleOptimizationAnalysis(workspaceContext?: WorkspaceContext) {
-  const projectTitle = workspaceContext?.projectName?.trim() || "Projektin";
-  const responseText = `⚡ **${projectTitle} Koodipohjan & Arkkitehtuurin Optimointianalyysi**
+  const projectTitle = workspaceContext?.projectName?.trim() || "Project";
+  const responseText = `⚡ **${projectTitle} Codebase & Architecture Optimization Analysis**
 
-Olen analysoinut kohteen ${projectTitle} koodipohjan, työtilan Gate-luonnokset ja arkkitehtuurin havaitakseni spagettikoodin, paisuneet tiedostot (bloated files) ja suorituskykypullonkaulat.
+I have analyzed ${projectTitle}'s codebase, workspace Gate drafts, and architecture to detect spaghetti code, bloated files, and performance bottlenecks.
 
 ---
 
-### 📊 Suorituskykyindeksi & Yhteenveto
+### 📊 Performance Index & Summary
 
-| Tarkastuskohde | Nykytila | Havainto | Parannus |
+| Inspection Target | Current State | Finding | Improvement |
 | :--- | :--- | :--- | :--- |
-| **Terveysindeksi** | **80 / 100 (Arvosana B)** | Pullonkauloja havaittu | Tavoite: **95 / 100 (Arvosana A)** |
-| **Prisma ORM (Gate 1)** | 🟡 Perusindeksit | Yhdistelmäindeksit puuttuvat | Lisätään \`@@index([userId, status])\` & \`@@index([status, priority])\` |
-| **API & Actions (Gate 2)** | 🟡 Ei revalidointia | Next.js-välimuistin puute | Lisätään \`revalidatePath\`, \`revalidateTag\` & \`Cache-Control\` |
-| **React 19 UI (Gate 3)** | 🟡 Renderöintikuorma | Puuttuva memoointi, raskas haku | Lisätään \`useMemo\`, siistitään tilanhallinta ja komponenttirakenne |
+| **Health Index** | **80 / 100 (Grade B)** | Bottlenecks detected | Target: **95 / 100 (Grade A)** |
+| **Prisma ORM (Gate 1)** | 🟡 Basic indexes | Missing composite indexes | Add \`@@index([userId, status])\` & \`@@index([status, priority])\` |
+| **API & Actions (Gate 2)** | 🟡 No revalidation | Missing Next.js caching | Add \`revalidatePath\`, \`revalidateTag\` & \`Cache-Control\` |
+| **React 19 UI (Gate 3)** | 🟡 Render load | Missing memoization, heavy search | Add \`useMemo\`, clean up state & component structure |
 
 ---
 
-### 🔍 Löydökset: Spagettikoodi ja Paisuneet Tiedostot
+### 🔍 Findings: Spaghetti Code and Bloated Files
 
-#### 1. 🐘 Paisuneet tiedostot (Bloated Files & Monolith Detection)
-- **Gate 3 (\`dashboard.tsx\` / UI-komponentti)**:
-  * Suodatus- ja hakulogiikka oli sekoitettu suoraan renderöintipuuhun ilman \`useMemo\`-suojausta.
-  * Jokainen merkin kirjoitus hakukenttään aiheutti koko komponentin ja kaikkien tikettirivien turhan uudelleenlaskennan.
-- **Gate 2 (\`route.ts\` / API-reitit)**:
-  * POST-kutsun jälkeen asiakkaan tila jäi ilman palvelinpuolen revalidointia, mikä pakotti käyttöliittymän tekemään turhia manuaalisia uudelleenhakuja.
+#### 1. 🐘 Bloated Files & Monolith Detection
+- **Gate 3 (\`dashboard.tsx\` / UI component)**:
+  * Filtering and search logic were mixed directly into the render tree without \`useMemo\` protection.
+  * Every keystroke in the search input caused unnecessary recalculation of the entire component and all ticket rows.
+- **Gate 2 (\`route.ts\` / API routes)**:
+  * After a POST request, client state lacked server-side revalidation, forcing the UI to perform unnecessary manual refetches.
 
-#### 2. 🍝 Spagettikoodi ja Arkkitehtuurikytkökset (Spaghetti Code)
-- Tikettien tilasiirtymät (Avoin → Työn alla → Ratkaistu) ja prioriteettien käsittely olivat hajallaan käyttöliittymän inline-funktioissa.
-- Infrastruktuurikerroksen välimuistisolmu (**Redis Cache & Queue**) ei ollut kytketty tukemaan API-vastausten suorituskykyä.
+#### 2. 🍝 Spaghetti Code and Architecture Coupling
+- Ticket status transitions (Open → In Progress → Resolved) and priority handling were scattered across inline UI functions.
+- The infrastructure cache node (**Redis Cache & Queue**) was not wired to support API response performance.
 
-#### 3. 🗄️ Tietokannan Monikriteerihakujen Hitaus
-- Yksittäiset indeksit (\`@@index([userId])\`, \`@@index([status])\`) eivät riitä, kun käyttäjä avaa hallintapaneelin ("näytä minun avoimet tiketit"). PostgreSQL joutuu tekemään kaksi erillistä indeksihakua tai sekvenssiskannauksen. Yhdistelmäindeksi \`@@index([userId, status])\` poistaa tämän pullonkaulan kokonaan.
-
----
-
-### 💡 Konkreettiset Parannusehdotukset
-
-1. **Gate 1 (Prisma)**: Lisätään yhdistelmäindeksit (\`@@index([userId, status])\`, \`@@index([status, priority])\`) nopeuttamaan monikriteerihakuja.
-2. **Gate 2 (API)**: Lisätään Next.js \`revalidatePath("/dashboard")\`, \`revalidateTag("tickets")\` ja \`Cache-Control: private, no-cache, stale-while-revalidate=60\`.
-3. **Gate 3 (UI)**: Siistitään komponenttirakenne, lisätään \`useMemo\` hakusuodatukselle ja metriikoille, sekä estetään turhat uudelleenrenderöinnit.
-4. **Arkkitehtuurikangas**: Kytketään Redis Cache & Queue täydentämään välimuistitusta.
+#### 3. 🗄️ Slow Multi-Criteria Database Queries
+- Single-column indexes (\`@@index([userId])\`, \`@@index([status])\`) are insufficient when a user opens the dashboard ("show my open tickets"). PostgreSQL has to perform two separate index scans or a sequential scan. A composite index \`@@index([userId, status])\` eliminates this bottleneck completely.
 
 ---
 
-👉 **Hyväksytkö tämän optimointisuunnitelman?**  
-Vastaa *"Kyllä, toteuta optimointi"*, niin päivitän koodit suoraan työtilaan Gate 1, Gate 2 ja Gate 3 -välilehdille!`;
+### 💡 Concrete Improvement Proposals
+
+1. **Gate 1 (Prisma)**: Add composite indexes (\`@@index([userId, status])\`, \`@@index([status, priority])\`) to speed up multi-criteria queries.
+2. **Gate 2 (API)**: Add Next.js \`revalidatePath("/dashboard")\`, \`revalidateTag("tickets")\`, and \`Cache-Control: private, no-cache, stale-while-revalidate=60\`.
+3. **Gate 3 (UI)**: Clean up component structure, add \`useMemo\` for search filtering and metrics, and prevent unnecessary re-renders.
+4. **Architecture Canvas**: Connect Redis Cache & Queue to enhance caching.
+
+---
+
+👉 **Do you approve this optimization plan?**  
+Reply *"Yes, apply optimization"*, and I will update the code directly in the workspace across the Gate 1, Gate 2, and Gate 3 tabs!`;
 
   const stream = createUIMessageStream({
     execute: async ({ writer }) => {
@@ -548,8 +554,12 @@ export function respondWithSmartFallback(prompt: string, workspaceContext?: Work
     p.includes("suorita optimointi") ||
     p.includes("päivitä optimoitu koodi") ||
     p.includes("toteuta parannusehdotukset") ||
-    ((p === "kyllä" || p.includes("kyllä") || p.includes("toteuta") || p.includes("anna mennä")) &&
-      (workspaceContext?.latestAudit?.type === "optimization" || p.includes("optimoi")));
+    p.includes("apply optimization") ||
+    p.includes("approve optimization") ||
+    p.includes("run optimization") ||
+    p.includes("apply the optimizations") ||
+    ((p === "kyllä" || p.includes("kyllä") || p.includes("toteuta") || p.includes("anna mennä") || p === "yes" || p.includes("yes, apply") || p.includes("go ahead")) &&
+      (workspaceContext?.latestAudit?.type === "optimization" || p.includes("optimoi") || p.includes("optimi")));
 
   if (isOptimizationApply) {
     return handleDeterministicCodeOptimization(workspaceContext);
@@ -558,12 +568,19 @@ export function respondWithSmartFallback(prompt: string, workspaceContext?: Work
   const isOptimizationAnalysis =
     p.includes("optimoi") ||
     p.includes("optimointi") ||
+    p.includes("optimize") ||
+    p.includes("optimization") ||
     p.includes("spagetti") ||
+    p.includes("spaghetti") ||
     p.includes("bloated") ||
     p.includes("suorituskyky") ||
+    p.includes("performance") ||
     p.includes("pullonkaula") ||
+    p.includes("bottleneck") ||
     p.includes("refaktoroi") ||
-    p.includes("siisti koodi");
+    p.includes("refactor") ||
+    p.includes("siisti koodi") ||
+    p.includes("clean code");
 
   if (isOptimizationAnalysis) {
     return handleOptimizationAnalysis(workspaceContext);
@@ -576,7 +593,8 @@ export function respondWithSmartFallback(prompt: string, workspaceContext?: Work
     p.includes("korjaa tietoturva") ||
     p.includes("auth service") ||
     p.includes("tietoturva") ||
-    (p.includes("audit") && p.includes("korja"));
+    (p.includes("security") && (p.includes("fix") || p.includes("apply") || p.includes("remediat"))) ||
+    (p.includes("audit") && (p.includes("korja") || p.includes("fix")));
 
   if (isSecurityRemediation) {
     return handleDeterministicSecurityRemediation(workspaceContext);
@@ -593,12 +611,19 @@ export function respondWithSmartFallback(prompt: string, workspaceContext?: Work
     p.includes("lisää") ||
     p.includes("muuta") ||
     p.includes("korvaa") ||
+    p.includes("switch") ||
+    p.includes("remove") ||
+    p.includes("add") ||
+    p.includes("change") ||
+    p.includes("replace") ||
     p.includes("autentik") ||
     p.includes("auth") ||
     p.includes("node") ||
     p.includes("solmu") ||
     p.includes("kaavio") ||
+    p.includes("diagram") ||
     p.includes("arkkitehtuuri") ||
+    p.includes("architecture") ||
     p.includes("oikein") ||
     p.includes("onko");
 
@@ -607,13 +632,13 @@ export function respondWithSmartFallback(prompt: string, workspaceContext?: Work
   }
 
   const smartGraph = generateSmartPromptArchitecture(prompt || "Fullstack App");
-  const responseText = `⚡ **Arkkitehtuuri ja työtila analysoitu!**
+  const responseText = `⚡ **Architecture and workspace analyzed!**
 
-Olen tarkastellut työtilan tilannetta${workspaceContext?.projectName ? ` projektille **${workspaceContext.projectName}**` : ""}.
-- **Aktiivinen näkymä:** ${workspaceContext?.activeTab || "Kangas"}
-- **Arkkitehtuurin kerrokset:** 4-kerroksinen rakenne (Client, Gateway/Auth, Services, Data).
+I have reviewed the workspace state${workspaceContext?.projectName ? ` for project **${workspaceContext.projectName}**` : ""}.
+- **Active view:** ${workspaceContext?.activeTab || "Canvas"}
+- **Architecture layers:** 4-tier structure (Client, Gateway/Auth, Services, Data).
 
-Voit pyytää minua tekemään suoria koodimuutoksia tai korjaamaan tietoturvapuutteita.`;
+You can ask me to make direct code changes or fix security issues.`;
 
   const stream = createUIMessageStream({
     execute: async ({ writer }) => {

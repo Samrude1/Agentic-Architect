@@ -1,48 +1,48 @@
-# 🏛️ Agentic Engineering Suite — Strateginen ja Tekninen Järjestelmäkatsaus
-## Deterministisen tekoälyagenttituotannon viitekehys, laatuportit ja visuaalinen arkkitehtuurialusta
+# 🏛️ Agentic Engineering Suite — Strategic and Technical System Overview
+## Framework for Deterministic AI Agent Production, Quality Gates, and Visual Architecture Platform
 
-[![Status](https://img.shields.io/badge/Status-Tuotantovalmis%20Arkkitehtuuri-emerald.svg)](#2-järjestelmäarkkitehtuuri-ja-kaksi-pilaria)
-[![Standard](https://img.shields.io/badge/Standardi-Deterministinen%20AI%20Governance-purple.svg)](#3-tekninen-hallintajärjestelmä-ja-laadunvarmistus)
-![Security](https://img.shields.io/badge/Tietoturva-OWASP%20Shift--Left%20--%20Arvosana%20A-brightgreen.svg)
-[![Efficiency](https://img.shields.io/badge/Token--optimointi--70%25%20Context%20Rot%20Eliminated-blue.svg)](#12-yksikköekonomia-ja-token-optimointi)
-[![Stack](https://img.shields.io/badge/Pino-Next.js%2016%20%7C%20React%2019%20%7C%20TypeScript%20Strict-black.svg)](https://nextjs.org/)
+[![Status](https://img.shields.io/badge/Status-Production--Ready%20Architecture-emerald.svg)](#2-system-architecture-and-the-two-pillars)
+[![Standard](https://img.shields.io/badge/Standard-Deterministic%20AI%20Governance-purple.svg)](#3-technical-governance-and-quality-assurance)
+![Security](https://img.shields.io/badge/Security-OWASP%20Shift--Left%20--%20Grade%20A-brightgreen.svg)
+[![Efficiency](https://img.shields.io/badge/Token%20Optimization--70%25%20Context%20Rot%20Eliminated-blue.svg)](#12-unit-economics-and-token-optimization)
+[![Stack](https://img.shields.io/badge/Stack-Next.js%2016%20%7C%20React%2019%20%7C%20TypeScript%20Strict-black.svg)](https://nextjs.org/)
 
-> 🏛️ **Agentic Engineering Suite — Master Executive Brief (Kokoava Pääteos)**  
-> Tämä strateginen johdon katsaus antaa kokonaiskuvan tekoälyavusteisen ohjelmistotuotannon kokonaisuudesta (Part 1 + Part 2).  
-> Se toimii emo- ja yleiskatsausdokumenttina kahdelle itsenäiselle tekniselle erikoisraportille:  
-> • **Osa 1 (Kehitysjärjestelmä & Metodologia):** *[02-part1-agentic-development-system.md](./02-part1-agentic-development-system.md)*  
-> • **Osa 2 (Visuaalinen Tuotealusta):** *[03-part2-agentic-architect-platform.md](./03-part2-agentic-architect-platform.md)*
+> 🏛️ **Agentic Engineering Suite — Master Executive Brief (Comprehensive Overview)**  
+> This strategic executive overview presents the full picture of AI-assisted software engineering (Part 1 + Part 2).  
+> It serves as the parent overview document for two standalone technical specialty reports:  
+> • **Part 1 (Development System & Methodology):** *[02-part1-agentic-development-system.md](./02-part1-agentic-development-system.md)*  
+> • **Part 2 (Visual Product Platform):** *[03-part2-agentic-architect-platform.md](./03-part2-agentic-architect-platform.md)*
 
 ---
 
-## Executive Summary: Tekoälyavusteisen ohjelmistokehityksen murrosvaihe
+## Executive Summary: The Inflection Point in AI-Assisted Software Development
 
-Vuonna 2026 ohjelmistokehityksen suurin pullonkaula ei ole enää koodirivien kirjoittamisen nopeus. Generatiiviset mallit kykenevät tuottamaan toiminnallista syntaksia sekunneissa. 
+In 2026, the primary bottleneck in software development is no longer the speed of writing lines of code. Generative models can produce functional syntax in seconds.
 
-Ongelmaksi on muodostunut **hallitsematon koodigenerointi ("Vibe Coding")**, joka johtaa suuriin liiketoiminta- ja teknologiakriiseihin:
-1. **Arkkitehtuurin mureneminen (Architectural Drift):** LLM-mallit tekevät paikallisia mikropäätöksiä ilman käsitystä koko järjestelmän eheydestä, jolloin syntyy ristiriitaisia rajapintoja ja arkkitehtonista spagettia.
-2. **Kontekstin rapautuminen (Context Rot):** Laajojen koodikantojen massasyöttö tekoälylle johtaa hallusinointiin, eksponentiaalisiin API-kustannuksiin ja päättelykyvyn romahtamiseen.
-3. **Piilevät tietoturvariskit & IP-vastuut:** Ilman automaattisia rajauksia ja analyysia agentit generoivat haavoittuvia riippuvuuksia, puutteellisia validointeja ja luvattomia tiedostojärjestelmäkutsuja.
+The real problem has become **uncontrolled code generation ("Vibe Coding")**, which leads to major business and technology crises:
+1. **Architectural Drift:** LLM models make local micro-decisions without understanding the integrity of the whole system, resulting in conflicting interfaces and architectural spaghetti.
+2. **Context Rot:** Feeding massive codebases wholesale to an AI leads to hallucinations, exponential API costs, and a collapse in reasoning accuracy.
+3. **Hidden Security Risks & IP Liabilities:** Without automated boundaries and analysis, agents generate vulnerable dependencies, missing validations, and unauthorized filesystem calls.
 
-**Agentic Engineering Suite** tarjoaa ammattilaistason ratkaisun tähän haasteeseen: **deterministisen, ihmisen valvoman (Human-in-the-Loop) ja arkkitehtuurivetoisen ohjelmistotuotantoputken.** 
+**Agentic Engineering Suite** provides a professional-grade solution to this challenge: **a deterministic, Human-in-the-Loop, architecture-driven software production pipeline.**
 
-Kokonaisuus yhdistää kaksi toisiaan todentavaa tasoa:
-* **Pilari I (Metodologia & Moottori):** Kognitiivinen kehityskehys, 18 automatisoitua laatutaitoa ja muistiprotokolla, joka estää kontekstihävikin.
-* **Pilari II (Tuote & Visuaalinen Alusta):** Selainpohjainen visuaalinen arkkitehtuurikangas, joka kääntää vaatimusdokumentaation suoraan 4-tasoiseksi järjestelmäksi ja auditoitavaksi lähdekoodiksi kolmen laatuportin läpi.
+The suite combines two mutually reinforcing layers:
+* **Pillar I (Methodology & Engine):** A cognitive development framework, 21 automated quality skills, and a memory protocol that prevents context loss.
+* **Pillar II (Product & Visual Platform):** A browser-based visual architecture canvas that translates requirements documentation directly into a 4-tier system and auditable source code through three quality gates.
 
 ```mermaid
 flowchart TD
-    PRD["📄 1. Vaatimukset & Konsepti<br/>Spesifikaatio / PRD (PDF, MD, Teksti)"]
-    P1["🏛️ Pilari I: Development System (.agents/)<br/>🧠 Kognitiivinen Hallinta · 18 Laatutaitoa · Zod · OWASP Top 10<br/>💾 Kontekstinhallinta (/resume & /save) · -70 % Token-kulut"]
+    PRD["📄 1. Requirements & Concept<br/>Specification / PRD (PDF, MD, Text)"]
+    P1["🏛️ Pillar I: Development System (.agents/)<br/>🧠 Cognitive Governance · 21 Quality Skills · Zod · OWASP Top 10<br/>💾 Context Management (/resume & /save) · -70% Token Cost"]
 
-    Canvas["📐 Pilari II: 4-Tasoinen Arkkitehtuurikangas<br/>Client → Gateway → Services → DB"]
-    Gates["🛡️ 3 Laatuporttia (Data Gates)<br/>🗄️ Skeema · 🔌 API · 🖼️ UI"]
-    Diff["💾 Diff-esikatselu & Turvalevykirjoitus<br/>Path Containment + Varmuuskopiot"]
+    Canvas["📐 Pillar II: 4-Tier Architecture Canvas<br/>Client → Gateway → Services → DB"]
+    Gates["🛡️ 3 Quality Gates (Data Gates)<br/>🗄️ Schema · 🔌 API · 🖼️ UI"]
+    Diff["💾 Diff Preview & Safe Disk Write<br/>Path Containment + Backups"]
 
-    Code["🚀 Lopputulos: Tuotantovalmis Järjestelmä<br/>Next.js 16 · Strict TS · 83 Testiä (A-luokka)"]
+    Code["🚀 Outcome: Production-Ready System<br/>Next.js 16 · Strict TS · 83 Tests (Grade A)"]
 
     PRD ==> Canvas
-    P1 -.->|Valvoo standardeja| Canvas
+    P1 -.->|Enforces standards| Canvas
     Canvas --> Gates
     Gates --> Diff
     Diff ==> Code
@@ -57,178 +57,178 @@ flowchart TD
 
 ---
 
-## 1. Strateginen Arvolupaus & Liiketoimintavaikutus
+## 1. Strategic Value Proposition & Business Impact
 
-Teknologiajohtajalle (CTO / Head of AI) ja liiketoimintajohdolle (CEO / Managing Director) järjestelmä ratkaisee kolme ydinkysymystä: **toimitusvarmuuden, kustannustehokkuuden ja teknologisen riskienhallinnan.**
+For technology leadership (CTO / Head of AI) and business executives (CEO / Managing Director), the system solves three core challenges: **delivery reliability, cost efficiency, and technological risk management.**
 
-### 1.1 Konsultointi- ja Tuotekehitystoiminnan Skaalaus
+### 1.1 Scaling Consulting and Product Engineering Operations
 
-Digitaalisen tuotekehityksen talous perustuu asiantuntijatuntien tehokkuuteen ja toimitusten ennustettavuuteen. Agentic Engineering Suite muuttaa tuotantofunktiota:
+The economics of digital product development depend on expert-hour efficiency and delivery predictability. Agentic Engineering Suite transforms the production function:
 
-| Strateginen Ulottuvuus          | Perinteinen Ohjelmistokehitys                        | Hallitsematon Tekoäly ("Vibe Coding")        | Agentic Engineering Suite                                         |
-| :------------------------------ | :--------------------------------------------------- | :------------------------------------------- | :---------------------------------------------------------------- |
-| **Time-to-Prototype**           | 2–4 viikkoa (arkkitehtuurisuunnittelu + pohjakoodi)  | 1–2 päivää (hauras, ei arkkitehtuuria)       | **1–2 tuntia (visuaalinen malli + validoidut rungot)**            |
-| **Arkkitehtuurin Koheesio**     | Riippuvainen lead-arkkitehdin jatkuvasta valvonnasta | Satunnainen ja sirpaloitunut                 | **Deterministinen: lukittu `.agents/blueprint/`-sopimuksilla**    |
-| **Senior/Junior -vipuvaikutus** | Seniorien aika kuluu pohjakoodin katselmointiin      | Koodikanta murenee juniorien tekoälykäytöllä | **Senioritason standardit pakotettu suoraan agenteille**          |
-| **Koodin Omistajuus & IP**      | Täysi omistajuus                                     | Epäselvä lisenssi- ja tietoturvapohja        | **100 % asiakkaan omistama standardikoodi ilman lock-inia**       |
-| **Tietoturvan Auditointi**      | Sprinttien lopussa tehtävä erillinen vaihe           | Jää usein kokonaan tekemättä                 | **Shift-Left: automaattinen OWASP-tarkastus jokaisessa syklissä** |
+| Strategic Dimension             | Traditional Software Development                   | Uncontrolled AI ("Vibe Coding")             | Agentic Engineering Suite                                           |
+| :------------------------------ | :------------------------------------------------- | :------------------------------------------ | :------------------------------------------------------------------ |
+| **Time-to-Prototype**           | 2–4 weeks (architecture design + boilerplate)      | 1–2 days (fragile, no architecture)         | **1–2 hours (visual model + validated scaffolds)**                  |
+| **Architectural Cohesion**      | Dependent on continuous lead architect oversight   | Random and fragmented                       | **Deterministic: locked via `.agents/blueprint/` contracts**        |
+| **Senior/Junior Leverage**      | Senior time spent reviewing boilerplate            | Codebase erodes under junior AI usage       | **Senior-level standards enforced directly on agents**              |
+| **Code Ownership & IP**         | Full ownership                                     | Unclear licensing and security baseline     | **100% client-owned standard code with zero lock-in**               |
+| **Security Auditing**           | Separate phase at the end of sprints               | Often skipped entirely                      | **Shift-Left: automated OWASP check in every cycle**                |
 
-### 1.2 Yksikköekonomia ja Token-optimointi
+### 1.2 Unit Economics and Token Optimization
 
-Tekoälyagenttien suoraviivainen ajaminen tuotantokoodikantoja vasten synnyttää valtavia kustannuksia. Jos jokainen prompti lataa 100k+ tokenia projektikontekstia, kustannukset ja mallin päättelyviiveet karkaavat käsistä.
+Running AI agents directly against production codebases generates massive costs. If every prompt loads 100k+ tokens of project context, costs and model reasoning latencies spiral out of control.
 
-* **Kohdennettu Tilasiirtoprotokolla (`app-memory`):** Kehityssykli käynnistetään komennolla `/resume`, joka lukee ainoastaan 2–4 kriittistä tilatiedostoa (`SESSION_STATE.md`, `PROJECT_STATUS.md` ja aktiivisen spesifikaation).
-* **Mitatut Tulokset:** Token-kulutuksen leikkaus **jopa 70 %** suhteessa naiviin kontekstin lataamiseen.
-* **Deterministiset Varajärjestelmät (Graceful Degradation):** Järjestelmä kykenee generoimaan skeemat, rajapinnat ja komponentit sääntöpohjaisilla pohjilla (`smart-templates.ts`) ilman lainkaan ulkoisia tekoälykuluja tai API-viiveitä.
+* **Targeted State-Transfer Protocol (`app-memory`):** Each development cycle starts with `/resume`, which reads only 2–4 critical state files (`SESSION_STATE.md`, `PROJECT_STATUS.md`, and the active specification).
+* **Measured Results:** Up to a **70% reduction** in token consumption compared to naive context loading.
+* **Deterministic Fallbacks (Graceful Degradation):** The system can generate schemas, APIs, and components using rule-based templates (`smart-templates.ts`) with zero external AI costs or API latency.
 
 ---
 
-## 2. Järjestelmäarkkitehtuuri ja Kaksi Pilaria
+## 2. System Architecture and the Two Pillars
 
-Agentic Engineering Suite ei ole joukko satunnaisia prompteja, vaan toisiinsa kytkeytyvä, kaksitasoinen ohjelmistotuotantoympäristö.
+Agentic Engineering Suite is not a collection of ad-hoc prompts, but an interconnected, two-tier software production environment.
 
 ```
 AGENTIC ENGINEERING SUITE
-├── PILARI I: Agentic Fullstack Development System (Kehitysjärjestelmä)
-│   ├── .agents/blueprint/      --> Versionhallittu totuuden lähde (PRD, Arkkitehtuuri, Tyyli, Tila)
-│   ├── .agents/rules/          --> Sitovat insinöörisäännöt (Zod, API-envelope, WCAG, CORS)
-│   └── .agents/skills/         --> 18 erikoistunutta agenttityökalua (UI, API, DB, Sec, Test, CI)
+├── PILLAR I: Agentic Fullstack Development System (Development System)
+│   ├── .agents/blueprint/      --> Version-controlled source of truth (PRD, Architecture, Style, State)
+│   ├── .agents/rules/          --> Binding engineering rules (Zod, API envelope, WCAG, CORS)
+│   └── .agents/skills/         --> 21 specialized agent skills (UI, API, DB, Sec, Test, CI)
 │
-└── PILARI II: Agentic Architect (Tuotealusta & Visuaalinen Kangas)
-    ├── Interactive Canvas      --> 4-tasoinen graafimallinnus (xyflow v12, React 19)
-    ├── 3x Data Gates           --> Tietomalli (Prisma) -> Rajapinnat (Zod/API) -> UI (Tailwind)
-    ├── Path Security Engine    --> Sandboxed FS -kirjoitus, allowlist, varmuuskopiot
-    └── Audit Engine            --> Sisäänrakennettu arkkitehtuuri- ja tietoturva-arviointi
+└── PILLAR II: Agentic Architect (Product Platform & Visual Canvas)
+    ├── Interactive Canvas      --> 4-tier graph modeling (xyflow v12, React 19)
+    ├── 3x Data Gates           --> Data Model (Prisma) -> APIs (Zod/API) -> UI (Tailwind)
+    ├── Path Security Engine    --> Sandboxed FS writes, allowlist, backups
+    └── Audit Engine            --> Built-in architecture and security evaluation
 ```
 
-### 2.1 Pilari I: Kehitysjärjestelmä ja Insinööristandardit
-*(Tarkempi dokumentaatio: Executive Report — Pilari I: Kehitysjärjestelmä ja Insinööristandardit)*
+### 2.1 Pillar I: Development System and Engineering Standards
+*(Detailed documentation: Technical Report — Pillar I: Agentic Fullstack Development System)*
 
-Pilari I toimii ohjelmistotuotannon laadunvalvojana ja moottorina:
-* **Single Source of Truth (`.agents/blueprint/`):** Kaikki tuotevaatimukset (`PRD.md`), tekniset valinnat (`ARCHITECTURE.md`), värijärjestelmät (`STYLE_GUIDE.md`) ja tietoturvatulokset (`SECURITY_AUDIT.md`) pidetään koodin rinnalla versionhallinnassa. Agentti ei tee arvauksia muistinsa varassa.
-* **18 Automatisoitua Työkalua:** Kattaa koko elinkaaren (`/init`, `/onboard`, `/test`, `/debug`, `/security`, `/perf`, `/ci`, `/docs`, `/save`).
-* **Shift-Left Security:** Jokainen API-reitti pakottaa Zod-syötevalidoinnin, standardoidun virheenkäsittelykuoren ja parametrisoidut tietokantakyselyt.
+Pillar I acts as the quality controller and engine of software production:
+* **Single Source of Truth (`.agents/blueprint/`):** All product requirements (`PRD.md`), technical choices (`ARCHITECTURE.md`), color systems (`STYLE_GUIDE.md`), and security findings (`SECURITY_AUDIT.md`) are kept under version control alongside the code. The agent never guesses from memory.
+* **21 Automated Skills:** Covers the full lifecycle (`/init`, `/onboard`, `/test`, `/debug`, `/security`, `/perf`, `/ci`, `/docs`, `/save`).
+* **Shift-Left Security:** Every API route enforces Zod input validation, a standardized error envelope, and parameterized database queries.
 
-### 2.2 Pilari II: Agentic Architect — Visuaalinen Tuotealusta
-*(Tarkempi dokumentaatio: Executive Brief — Pilari II: Agentic Architect — Visuaalinen Tuotealusta)*
+### 2.2 Pillar II: Agentic Architect — Visual Product Platform
+*(Detailed documentation: Technical Report — Pillar II: Agentic Architect)*
 
-Pilari II kääntää abstraktit vaatimukset tarkastettavaksi järjestelmäksi ja tuotantokoodiksi:
-* **4-Tasoinen Visuaalinen Mallinnus:** Jäsentää sovelluksen automaattisesti kerroksiin: *Asiakas → API-yhdyskäytävä → Palvelut → Data*. Arkkitehtuuria voi muokata reaaliajassa visuaalisesti tai keskustelemalla.
-* **Kolme Laatuporttia (Data Gates):**
-  1. *Gate 1: Tietomalli* — Relaatiot, indeksit ja Prisma-skeemat.
-  2. *Gate 2: Rajapinnat* — Tyypitetyt, Zod-validoidut Next.js Route Handlerit.
-  3. *Gate 3: Käyttöliittymä* — Design-tokeneihin sidotut React 19 -komponentit.
-* **Rivitason Diff & Turvallinen Levykirjoitus:** Mikään koodirivi ei päädy levylle ilman ihmisen visuaalista hyväksyntää. Järjestelmä suojaa tiedostojärjestelmän polkurajauksilla ja luo automaattisen palautuspisteen (`.agentic-backup/`).
+Pillar II translates abstract requirements into an inspectable system and production code:
+* **4-Tier Visual Modeling:** Automatically structures the application into layers: *Client → API Gateway → Services → Data*. Architecture can be modified in real time visually or conversationally.
+* **Three Quality Gates (Data Gates):**
+  1. *Gate 1: Data Model* — Relations, indexes, and Prisma schemas.
+  2. *Gate 2: APIs* — Typed, Zod-validated Next.js Route Handlers.
+  3. *Gate 3: User Interface* — React 19 components bound to design tokens.
+* **Line-Level Diff & Safe Disk Write:** No line of code reaches disk without human visual approval. The system protects the filesystem with path containment and creates an automatic restore point (`.agentic-backup/`).
 
-### 2.3 Todistettu Teoria Käytännössä (Dogfooding)
+### 2.3 Proven Theory in Practice (Dogfooding)
 
-Pilari I ja Pilari II eivät ole erillisiä konsepteja, vaan muodostavat suljetun kehityskehän:
-* **Pilari II (Agentic Architect) on rakennettu, auditoitu ja testattu Pilari I:n (Development System) sääntöjen ja agenttityökalujen avulla.**
-* Yli 15 300 riviä strict TypeScriptiä, 83 automaattista Vitest-yksikkötestiä ja virheetön tuotantokäännös saavutettiin ilman arkkitehtuurin murenemista juuri siksi, että taustakehys valvoi jokaista koodaustapahtumaa.
+Pillar I and Pillar II are not separate concepts—they form a closed development loop:
+* **Pillar II (Agentic Architect) was built, audited, and tested using Pillar I's (Development System) rules and agent skills.**
+* Over 15,300 lines of strict TypeScript, 83 automated Vitest unit tests (19 suites), and an error-free production build were achieved without architectural drift precisely because the underlying framework governed every coding step.
 
 ---
 
-## 3. Tekninen Hallintajärjestelmä ja Laadunvarmistus
+## 3. Technical Governance and Quality Assurance
 
-Tuotantoympäristöissä tekoälyä ei voida päästää suorittamaan mielivaltaisia komentoja tai muokkaamaan tiedostoja ilman eristettyjä turvakerroksia.
+In production environments, AI cannot be allowed to execute arbitrary commands or modify files without isolated security layers.
 
-### 3.1 Monikerroksinen Tiedostojärjestelmän Suojaus (Sandboxing)
+### 3.1 Multi-Layered Filesystem Protection (Sandboxing)
 
-Agentic Architectin levykirjoitusarkkitehtuuri perustuu viiteen itsenäiseen suojakerrokseen:
+Agentic Architect's disk write architecture relies on five independent protection layers:
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────┐
-│                          TIEDOSTOJÄRJESTELMÄN SUOJAUS                          │
+│                             FILESYSTEM PROTECTION                              │
 ├────────────────────────────────────────────────────────────────────────────────┤
-│ 1. Kohdekansiotarkastus:   Järjestelmäkansiot (System32, /etc) estetty         │
-│ 2. Canonical Containment:  path.relative -varmennus estää '..' -ylitykset      │
-│ 3. Kirjoituksen Allowlist: Vain ennalta määritellyt kohdepolut sallittu        │
-│ 4. Varmuuskopiointi:       Automaattinen snapshot .agentic-backup/ -kansioon   │
-│ 5. Human-in-the-Loop:      Visuaalinen diff-esikatselu ennen kirjoitusta       │
+│ 1. Target Directory Check:  System directories (System32, /etc) blocked        │
+│ 2. Canonical Containment:   path.relative check prevents '..' traversal        │
+│ 3. Write Allowlist:         Only predefined target paths are permitted         │
+│ 4. Automated Backups:       Automatic snapshot to .agentic-backup/ directory   │
+│ 5. Human-in-the-Loop:       Visual diff preview before writing to disk         │
 └────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 3.2 Tietoturvan ja Koodin Laadun Mittarit
+### 3.2 Security and Code Quality Metrics
 
-| Laatu- ja Turvamittari            | Tila / Tulos                             | Varmennusmenetelmä                   |
-| :-------------------------------- | :--------------------------------------- | :----------------------------------- |
-| **Yksikkö- ja Integraatiotestit** | 83 testiä, 19 testisettiä, 100 % läpäisy | Vitest v5 automaatiotesteissä        |
-| **Staattinen Tyyppianalyysi**     | 0 virhettä (`tsc --noEmit`)              | TypeScript 5.8 Strict Mode           |
-| **Lint & Tyylisäännöt**           | 0 virhettä, 0 varoitusta                 | ESLint 9 Flat Config                 |
-| **OWASP Top 10 Auditointi**       | Arvosana A (95 / 100 pistettä)           | Sisäänrakennettu tietoturva-agentti  |
-| **Tunnetut CVE-haavoittuvuudet**  | 0 ajonaikaista haavoittuvuutta           | Next.js 16.3.5 (korjattu SSRF & RCE) |
-| **Tuotantokäännös (Turbopack)**   | 100 % onnistunut esirenderöinti          | Next.js Production Build (~16 s)     |
-
----
-
-## 4. Soveltuvuus ja Käyttökohteet Organisaatioissa
-
-Järjestelmä on suunniteltu vastaamaan kahden eri toimintaympäristön vaatimuksiin: korkean toimitusvolyymin ohjelmistotuotantoon sekä vaativiin tekoäly- ja alustakehityshankkeisiin.
-
-### 4.1 Asiakastoimitukset ja Digitaalinen Tuotekehitys
-* **Katteiden ja toimitusnopeuden parantaminen MVP-hankkeissa:** Ensimmäinen toiminnallinen prototyyppi saadaan validoitavaksi päivissä viikkojen sijaan, mikä nopeuttaa arvontuottoa ja vähentää hukkatyötä.
-* **Yhtenäinen toimituslaatu tiimirajoista riippumatta:** Kaikki tiimit ja kehittäjät noudattavat samoja versionhallittuja laatusääntöjä (`.agents/rules/`), jolloin koodikatselmointien kuorma kevenee ja koodikannan ylläpidettävyys säilyy korkeana.
-* **Täysi lähdekoodin omistajuus:** Lopputuloksena toimitetaan standardia, modernia TypeScript/Next.js/React -koodia ilman toimittajaloukkua tai kolmansien osapuolten lisenssikuluja.
-
-### 4.2 Teollinen ja ammattilaistason tekoälykehitys
-* **Deterministinen silta tekoälymallien ja ohjelmistotuotannon välillä:** Kielimallit eivät toimi hallitsemattomina generaattoreina, vaan niiden tuotokset pakotetaan tiukkojen Zod-skeemojen ja validoitujen arkkitehtuurisolmujen läpi.
-* **Infrastruktuurin malli- ja toimittajariippumattomuus:** Monimallireititys mahdollistaa minkä tahansa huippumallin hyödyntämisen ilman muutoksia järjestelmän sovelluslogiikkaan.
-* **Täysi auditoitavuus ja vaatimustenmukaisuus:** Kaikki tekoälyn tekemät toimenpiteet, diff-hyväksynnät ja tiedostomuutokset tallentuvat versionhallintaan, mikä takaa täyden jäljitettävyyden myös säännellyissä ympäristöissä (kuten EU AI Act).
+| Quality & Security Metric         | Status / Result                           | Verification Method                    |
+| :-------------------------------- | :---------------------------------------- | :------------------------------------- |
+| **Unit & Integration Tests**      | 83 tests, 19 test suites, 100% pass rate  | Vitest v5 automated test suite         |
+| **Static Type Analysis**          | 0 errors (`tsc --noEmit`)                 | TypeScript 5.8 Strict Mode             |
+| **Lint & Style Rules**            | 0 errors, 0 warnings                      | ESLint 9 Flat Config                   |
+| **OWASP Top 10 Audit**            | Grade A (95 / 100 points)                 | Built-in security agent                |
+| **Known CVE Vulnerabilities**     | 0 runtime vulnerabilities                 | Next.js 16.3.5 (SSRF & RCE patched)    |
+| **Production Build (Turbopack)**  | 100% successful prerendering              | Next.js Production Build (~16 s)       |
 
 ---
 
-## 5. Teknologiamatriisi ja Arkkitehtuurivalinnat
+## 4. Applicability and Organizational Use Cases
 
-Kokonaisuus on rakennettu modernille, tuotantotestatulle web-arkkitehtuurille:
+The system is designed to meet the demands of two operating environments: high-volume software delivery and demanding AI and platform engineering initiatives.
 
-| Kerros               | Teknologia                  | Perustelu ja Rooli Järjestelmässä                                                    |
-| :------------------- | :-------------------------- | :----------------------------------------------------------------------------------- |
-| **Framework**        | Next.js 16 (App Router)     | Server Actions poistavat erillisen backend-palvelimen; minimaalinen latenssi.        |
-| **Käyttöliittymä**   | React 19 + Tailwind CSS v4  | Concurrent Mode takaa sulavan kankaan päivityksen raskaissakin graafeissa.           |
-| **Kangasmoottori**   | `@xyflow/react` v12         | Alan standardi interaktiivisiin nodepohjaisiin arkkitehtuurikaavioihin.              |
-| **Tekoäly-SDK**      | Vercel AI SDK v7            | Tuotantotason SSE-striimaus, deterministinen tool-calling ja monimallireititys.      |
-| **Tietokanta & ORM** | Prisma v7 + libSQL / SQLite | Nolla paikallista infrastruktuuria; välitön migraatiopolku PostgreSQL:ään / Tursoon. |
-| **Validointi**       | Zod v4                      | Yhtenäinen validointisopimus API-reiteille, tekoälysyötteille ja graafimalleille.    |
-| **Testauskehys**     | Vitest v5 + Testing Library | Nopea natiivi TypeScript-testaus ilman raskaiden käännöskerrosten viiveitä.          |
+### 4.1 Client Delivery and Digital Product Development
+* **Improving margins and delivery speed in MVP projects:** The first functional prototype is ready for validation in days instead of weeks, accelerating time-to-value and reducing rework.
+* **Consistent delivery quality across team boundaries:** All teams and developers follow the same version-controlled quality rules (`.agents/rules/`), reducing code review overhead and keeping codebase maintainability high.
+* **Full source code ownership:** The output is standard, modern TypeScript/Next.js/React code with no vendor lock-in or third-party licensing fees.
 
----
-
-## 6. Strateginen Tiekartta ja Seuraavat Askeleet
-
-| Vaihe                 | Ominaisuus                                 | Kuvaus & Liiketoiminta-arvo                                                                                             |
-| :-------------------- | :----------------------------------------- | :---------------------------------------------------------------------------------------------------------------------- |
-| **Nykytila (Valmis)** | **Deterministinen MVP & Laatuportit**      | 4-tasoinen kangas, Zod-laatuportit, turvalevykirjoitus, 83 testiä, A-tietoturva.                                        |
-| **Q3/2026**           | **Autonominen E2E-korjaussykli**           | Playwright-integraatio: agentti ajaa selaintestit, havaitsee visuaaliset/loogiset viat ja korjaa koodin itsenäisesti.   |
-| **Q4/2026**           | **LangGraph Multi-Agent -orkestrointi**    | Roolitetut agentit (Data-insinööri, UI-suunnittelija, SecOps) työskentelevät rinnakkain yhteistä arkkitehtuuria vasten. |
-| **2027**              | **Pilvipohjainen Sandpack / WebContainer** | Täysin selainpohjainen suoritusympäristö reaaliaikaiseen koodin esikatseluun ennen paikallista vientiä.                 |
+### 4.2 Industrial and Professional-Grade AI Development
+* **Deterministic bridge between AI models and software engineering:** Language models do not act as unconstrained generators; their outputs are forced through strict Zod schemas and validated architecture nodes.
+* **Model and vendor independence:** Multi-model routing enables using any frontier model without changing application logic.
+* **Full auditability and compliance:** All AI actions, diff approvals, and file changes are recorded in version control, ensuring complete traceability even in regulated environments (such as the EU AI Act).
 
 ---
 
-## 7. Syventävä Dokumentaatio
+## 5. Technology Matrix and Architectural Choices
 
-Kokonaisuuden yksityiskohtaiset tekniset raportit:
+The suite is built on a modern, production-tested web architecture:
 
-* 📘 **[02-part1-agentic-development-system.md](./02-part1-agentic-development-system.md)** — *OSA 1: Agentic Fullstack Development System — Insinööristandardit & Metodologia* (Kohderyhmä: CTO, arkkitehdit, tietoturva)
-* 📗 **[03-part2-agentic-architect-platform.md](./03-part2-agentic-architect-platform.md)** — *OSA 2: Agentic Architect — Visuaalinen Tuotealusta & Arkkitehtuurikangas* (Kohderyhmä: CTO, tuotejohto, kehittäjät)
-* 📁 **[adr/](./adr/README.md)** — *Arkkitehtuuripäätökset (ADR) ja teknologiavalinnat*
+| Layer                | Technology                  | Rationale and Role in the System                                                    |
+| :------------------- | :-------------------------- | :---------------------------------------------------------------------------------- |
+| **Framework**        | Next.js 16 (App Router)     | Server Actions eliminate a separate backend server; minimal latency.                |
+| **User Interface**   | React 19 + Tailwind CSS v4  | Concurrent Mode ensures smooth canvas updates even on heavy graphs.                 |
+| **Canvas Engine**    | `@xyflow/react` v12         | Industry standard for interactive node-based architecture diagrams.                 |
+| **AI SDK**           | Vercel AI SDK v7            | Production-grade SSE streaming, deterministic tool-calling, and multi-model routing.|
+| **Database & ORM**   | Prisma v7 + libSQL / SQLite | Zero local infrastructure; immediate migration path to PostgreSQL / Turso.          |
+| **Validation**       | Zod v4                      | Unified validation contract for API routes, AI inputs, and graph models.            |
+| **Testing Framework**| Vitest v5 + Testing Library | Fast native TypeScript testing without heavy compilation layer overhead.            |
+
+---
+
+## 6. Strategic Roadmap and Next Steps
+
+| Phase                   | Feature                                   | Description & Business Value                                                                                       |
+| :---------------------- | :---------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| **Current (Completed)** | **Deterministic MVP & Quality Gates**     | 4-tier canvas, Zod quality gates, safe disk writes, 83 tests (19 suites), Grade A security.                        |
+| **Q3/2026**             | **Autonomous E2E Repair Loop**            | Playwright integration: the agent runs browser tests, detects visual/logic defects, and fixes code autonomously.   |
+| **Q4/2026**             | **LangGraph Multi-Agent Orchestration**   | Role-based agents (Data Engineer, UI Designer, SecOps) collaborate in parallel against a shared architecture.        |
+| **2027**                | **Cloud-Based Sandpack / WebContainer**   | Fully browser-based runtime environment for real-time code preview prior to local export.                          |
+
+---
+
+## 7. In-Depth Documentation
+
+Detailed technical reports for the suite:
+
+* 📘 **[02-part1-agentic-development-system.md](./02-part1-agentic-development-system.md)** — *PART 1: Agentic Fullstack Development System — Engineering Standards & Methodology* (Audience: CTO, architects, security)
+* 📗 **[03-part2-agentic-architect-platform.md](./03-part2-agentic-architect-platform.md)** — *PART 2: Agentic Architect — Visual Product Platform & Architecture Canvas* (Audience: CTO, product management, developers)
+* 📁 **[adr/](./adr/README.md)** — *Architecture Decision Records (ADR) and technology choices*
 
 ```text
 ┌───────────────────────────────────────────────────────────────────────────────────────────┐
-│  AGENTIC ENGINEERING SUITE — DOKUMENTAATIOSARJAN KOKONAISUUS                              │
+│  AGENTIC ENGINEERING SUITE — DOCUMENTATION SERIES OVERVIEW                                │
 ├───────────────────────────────────────────────────────────────────────────────────────────┤
-│  [01] Agentic Engineering Suite — Master Executive Brief [TÄMÄ DOKUMENTTI]                │
-│       Kohderyhmä: CEO, CTO, Hallitus · Yksikköekonomia, laatuportit, arvolupaus           │
+│  [01] Agentic Engineering Suite — Master Executive Brief [THIS DOCUMENT]                  │
+│       Audience: CEO, CTO, Board · Unit economics, quality gates, value proposition        │
 ├───────────────────────────────────────────────────────────────────────────────────────────┤
-│  [02] Part 1 — Agentic Fullstack Development System (Kehitysmoottori)                     │
-│       Kohderyhmä: CTO, Lead Architect · 18 agenttityökalua, muistiprotokolla, laatusykli  │
+│  [02] Part 1 — Agentic Fullstack Development System (Development Engine)                  │
+│       Audience: CTO, Lead Architect · 21 agent skills, memory protocol, quality loop      │
 ├───────────────────────────────────────────────────────────────────────────────────────────┤
-│  [03] Part 2 — Agentic Architect (Tuotealusta & Visuaalinen Kangas)                       │
-│       Kohderyhmä: CTO, Tuotejohto · 4-tasoinen kangas, 3x data gates, turvalevykirjoitus  │
+│  [03] Part 2 — Agentic Architect (Product Platform & Visual Canvas)                       │
+│       Audience: CTO, Product Management · 4-tier canvas, 3x data gates, safe disk writes  │
 ├───────────────────────────────────────────────────────────────────────────────────────────┤
-│  [Liitteet] Järjestelmätason Tietoturva-auditointi (OWASP Top 10) & ADR-kirjasto          │
+│  [Appendices] System-Level Security Audit (OWASP Top 10) & ADR Library                    │
 └───────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-*Agentic Engineering Suite &nbsp;·&nbsp; Arkkitehtuuri & Tekninen Toteutus: **Sami Rautanen** &nbsp;·&nbsp; Repositorio: [github.com/Samrude1/Agentic-Architect](https://github.com/Samrude1/Agentic-Architect) &nbsp;·&nbsp; Lisenssi: MIT*
+*Agentic Engineering Suite &nbsp;·&nbsp; Architecture & Technical Implementation: **Sami Rautanen** &nbsp;·&nbsp; Repository: [github.com/Samrude1/Agentic-Architect](https://github.com/Samrude1/Agentic-Architect) &nbsp;·&nbsp; License: MIT*

@@ -59,13 +59,13 @@ export function WorkspaceStatusBanners({
             </div>
             <div>
               <div className="text-xs font-bold text-foreground flex items-center gap-2">
-                <span>⚡ Ammattimainen koodin optimointityökalu käynnissä</span>
+                <span>⚡ Code optimization tool running</span>
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/30 uppercase tracking-wider">
                   Live Audit
                 </span>
               </div>
               <p className="text-[11px] text-muted-foreground mt-0.5 font-medium">
-                {optimizingStatus || "Skannataan koodipohjaa taustalla..."}
+                {optimizingStatus || "Scanning codebase in background..."}
               </p>
             </div>
           </div>
@@ -90,13 +90,13 @@ export function WorkspaceStatusBanners({
             </div>
             <div>
               <div className="text-xs font-bold text-foreground flex items-center gap-2">
-                <span>🛡️ OWASP Tietoturva-auditointi käynnissä</span>
+                <span>🛡️ OWASP Security Audit running</span>
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-600 dark:text-purple-400 font-semibold border border-purple-500/30 uppercase tracking-wider">
                   Live Security Check
                 </span>
               </div>
               <p className="text-[11px] text-muted-foreground mt-0.5 font-medium">
-                Tarkastetaan autentikaatio, syötevalidointi ja tietoturvariskit...
+                Checking authentication, input validation, and security risks...
               </p>
             </div>
           </div>
@@ -117,10 +117,10 @@ export function WorkspaceStatusBanners({
             </div>
             <div>
               <div className="text-xs font-bold text-foreground flex items-center gap-2 flex-wrap">
-                <span>⚡ Co-Pilot päivitti koodin:</span>
+                <span>⚡ Co-Pilot updated code:</span>
                 <span className="text-purple-400 font-extrabold">{agentCodeNotification.label}</span>
                 <span className="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-semibold">
-                  Odottaa tallennusta levylle
+                  Pending disk save
                 </span>
               </div>
               <p className="text-[11px] text-muted-foreground mt-0.5">{agentCodeNotification.summary}</p>
@@ -134,7 +134,7 @@ export function WorkspaceStatusBanners({
                 className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-9 px-4 flex items-center gap-1.5 shadow-md"
               >
                 <HardDrive className="h-3.5 w-3.5" />
-                <span>Tallenna muutokset levylle</span>
+                <span>Save changes to disk</span>
               </Button>
             ) : (
               <Button
@@ -142,7 +142,7 @@ export function WorkspaceStatusBanners({
                 size="sm"
                 className="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs h-9 px-4 flex items-center gap-1.5 shadow-md"
               >
-                <span>Siirry Gateen ja tallenna</span>
+                <span>Go to Gate & save</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             )}
@@ -150,7 +150,7 @@ export function WorkspaceStatusBanners({
               onClick={onDismissNotification}
               className="text-xs text-muted-foreground hover:text-foreground px-2 py-1.5 rounded-lg hover:bg-muted"
             >
-              Sulje
+              Dismiss
             </button>
           </div>
         </div>
