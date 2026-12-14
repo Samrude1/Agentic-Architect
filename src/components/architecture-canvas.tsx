@@ -82,11 +82,9 @@ export function ArchitectureCanvas({
     if (!selectedNodeId) return internalNodes;
     return internalNodes.map((n) => ({
       ...n,
-      style: {
-        ...n.style,
-        border: n.id === selectedNodeId ? "2px solid #a855f7" : undefined,
-        boxShadow: n.id === selectedNodeId ? "0 0 12px rgba(168, 85, 247, 0.4)" : undefined,
-      },
+      className: [n.className, n.id === selectedNodeId ? "react-flow-node-selected" : ""]
+        .filter(Boolean)
+        .join(" "),
     }));
   }, [internalNodes, selectedNodeId]);
 

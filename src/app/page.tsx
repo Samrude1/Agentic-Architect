@@ -10,7 +10,7 @@ export default async function Home() {
   const projects = await getProjects();
 
   return (
-    <div className="min-h-screen bg-muted/30 p-6 md:p-12">
+    <main className="min-h-screen bg-muted/30 p-6 md:p-12">
       <div className="mx-auto max-w-4xl space-y-12">
         {/* Header Hero */}
         <header className="text-center space-y-4 max-w-2xl mx-auto">
@@ -65,6 +65,6 @@ export default async function Home() {
           </section>
         )}
       </div>
-    </div>
+    </main>
   );
 }

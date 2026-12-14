@@ -100,8 +100,10 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
 
       {/* Center: View Mode Toggle Tabs (Responsive & Compact with scrollable fallback) */}
       <div className="flex items-center justify-center min-w-0 flex-1 px-1">
-        <div className="flex items-center bg-muted/60 p-0.5 sm:p-1 rounded-lg border border-border/50 text-xs font-medium overflow-x-auto max-w-full scrollbar-none gap-0.5 shrink-0">
+        <div role="tablist" aria-label="Työtilan näkymät" className="flex items-center bg-muted/60 p-0.5 sm:p-1 rounded-lg border border-border/50 text-xs font-medium overflow-x-auto max-w-full scrollbar-none gap-0.5 shrink-0">
           <button
+            role="tab"
+            aria-selected={activeTab === "canvas"}
             onClick={() => setActiveTab("canvas")}
             className={`flex items-center space-x-1 px-2 sm:px-2.5 py-1 rounded-md transition-all text-xs shrink-0 whitespace-nowrap ${
               activeTab === "canvas"
@@ -115,6 +117,8 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
           </button>
 
           <button
+            role="tab"
+            aria-selected={activeTab === "schema"}
             onClick={() => setActiveTab("schema")}
             className={`flex items-center space-x-1.5 px-2 sm:px-2.5 py-1 rounded-md transition-all text-xs shrink-0 whitespace-nowrap ${
               activeTab === "schema"
@@ -136,6 +140,8 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
           </button>
 
           <button
+            role="tab"
+            aria-selected={activeTab === "api"}
             onClick={() => setActiveTab("api")}
             className={`flex items-center space-x-1.5 px-2 sm:px-2.5 py-1 rounded-md transition-all text-xs shrink-0 whitespace-nowrap ${
               activeTab === "api"
@@ -157,6 +163,8 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
           </button>
 
           <button
+            role="tab"
+            aria-selected={activeTab === "ui"}
             onClick={() => setActiveTab("ui")}
             className={`flex items-center space-x-1.5 px-2 sm:px-2.5 py-1 rounded-md transition-all text-xs shrink-0 whitespace-nowrap ${
               activeTab === "ui"

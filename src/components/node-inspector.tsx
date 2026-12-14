@@ -86,11 +86,12 @@ Arvioi tämä komponentti osana kokonaisarkkitehtuuria:
       <div className="flex-1 p-4 overflow-y-auto space-y-4 text-base">
         {/* Label */}
         <div className="space-y-1.5">
-          <label className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+          <label htmlFor="node-label" className="text-sm font-semibold text-foreground flex items-center gap-1.5">
             <FileText className="h-4 w-4 text-muted-foreground" />
             Komponentin Nimi
           </label>
           <Input
+            id="node-label"
             value={label}
             onChange={(e) => setLabel(e.target.value)}
             placeholder="esim. PostgreSQL Database"
@@ -100,11 +101,12 @@ Arvioi tämä komponentti osana kokonaisarkkitehtuuria:
 
         {/* Tech */}
         <div className="space-y-1.5">
-          <label className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+          <label htmlFor="node-tech" className="text-sm font-semibold text-foreground flex items-center gap-1.5">
             <Cpu className="h-4 w-4 text-muted-foreground" />
             Teknologia / Työkalu
           </label>
           <Input
+            id="node-tech"
             value={tech}
             onChange={(e) => setTech(e.target.value)}
             placeholder="esim. Prisma / PostgreSQL"
@@ -114,8 +116,9 @@ Arvioi tämä komponentti osana kokonaisarkkitehtuuria:
 
         {/* Description */}
         <div className="space-y-1.5">
-          <label className="text-sm font-semibold text-foreground">Kuvaus & Rooli</label>
+          <label htmlFor="node-description" className="text-sm font-semibold text-foreground">Kuvaus & Rooli</label>
           <textarea
+            id="node-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Määritä komponentin tehtävä arkkitehtuurissa..."

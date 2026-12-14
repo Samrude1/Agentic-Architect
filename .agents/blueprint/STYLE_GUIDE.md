@@ -2,6 +2,8 @@
 
 This document is the official Single Source of Truth for the application's UI design, typography, and visual tokens. All developers and AI agents must follow these definitions. Ad-hoc styles, arbitrary hex codes, or unstyled components are strictly prohibited without updating this guide.
 
+> **Active Runtime Note (Tailwind CSS v4)**: The live application uses Tailwind CSS v4 `@theme inline` + OKLCH color tokens (`--background`, `--foreground`, `--primary`, `--muted`, `--border`, `--ring`, etc.) and accessible typography scale (`--text-xs` 14px → `--text-base` 17px) defined in `src/app/globals.css`. Canvas node selection uses `.react-flow-node-selected`.
+
 ---
 
 ## 1. Color System (CSS Custom Properties)

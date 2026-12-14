@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProjectById } from "@/app/actions/project";
 import { LazyArchitectureCanvas } from "@/components/lazy-architecture-canvas";
@@ -12,6 +13,18 @@ interface ProjectPageProps {
   }>;
 }
 
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const project = await getProjectById(id);
+  if (!project) {
+    return { title: "Projektia ei löytynyt" };
+  }
+  return {
+    title: project.name,
+    description: project.prompt?.slice(0, 160) || "Arkkitehtuuriprojekti",
+  };
+}
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const resolvedParams = await params;
   const project = await getProjectById(resolvedParams.id);
@@ -21,10 +34,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 p-8 h-screen flex flex-col">
+    <main className="mx-auto max-w-5xl space-y-8 p-8 h-screen flex flex-col">
       <div className="flex items-center justify-between flex-none">
         <div className="flex items-center space-x-4">
-          <Button variant="ghost" size="icon" render={<Link href="/" />} nativeButton={false}>
+          <Button variant="ghost" size="icon" aria-label="Takaisin etusivulle" render={<Link href="/" />} nativeButton={false}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
@@ -52,7 +65,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </div>
 
       <div className="space-y-4 flex-none">
-        <h3 className="text-xl font-bold">Liiketoimintavaatimus (Prompt)</h3>
+        <h2 className="text-xl font-bold">Liiketoimintavaatimus (Prompt)</h2>
         <div className="rounded-md bg-muted/40 p-4 text-base text-foreground/90 whitespace-pre-wrap leading-relaxed">
           {project.prompt || "Ei annettu kuvausta."}
         </div>
@@ -65,6 +78,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           initialArchitecture={project.architecture}
         />
       </div>
-    </div>
+    </main>
   );
 }

@@ -140,3 +140,8 @@
     @apply font-sans;
   }
 }
+
+.react-flow-node-selected {
+  border: 2px solid #a855f7 !important;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.4) !important;
+}

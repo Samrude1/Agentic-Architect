@@ -81,7 +81,7 @@ const updateGateCodeSchema = z.object({
 });
 
 const ChatRequestSchema = z.object({
-  messages: z.array(z.record(z.string(), z.unknown())).optional().default([]),
+  messages: z.array(z.record(z.string(), z.unknown())).max(60).optional().default([]),
   workspaceContext: z.record(z.string(), z.unknown()).optional(),
 });
 
